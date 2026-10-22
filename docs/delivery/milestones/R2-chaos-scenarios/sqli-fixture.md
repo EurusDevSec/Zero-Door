@@ -245,6 +245,11 @@ Phê duyệt trực tiếp: “Nghiệm thu và cho phép chốt ZER-41 khi CI �
 Publication thêm .gitattributes với pattern chỉ ZER-41, theo quy ước ZER-9/10 hiện có: giữ nguyên byte source đã build và raw evidence/checksum; whitespace trong output gốc được giữ, không sửa lịch sử để làm sạch diff.
 
 
+### Chốt ZER-41 — Git/Linear verified — 22/10/2026
+
+Hoàng đã nghiệm thu private profile. PR #29 https://github.com/EurusDevSec/Zero-Door/pull/29 merge lúc 11:18:38Z sau 18 job CI SUCCESS; job GHCR push-only SKIPPED đúng cấu hình. Main commit ab1003bd3bbba5684fccd34dfe6e9d68c0fe898f khớp toàn gói head 7db9d9f và ba hash app/Dockerfile/seed đã chạy runtime; 222 checksum runtime nguyên byte trong Git. Linear ZER-41 AC-01 checked, Done lúc 11:19:22Z, có comment nghiệm thu và link PR/evidence. ZER-13 và ZER-42 không đổi (đều In Progress theo readback hiện tại). Không thêm lab/model. Dirty ngoài gói giữ nguyên. Receipt publication chi tiết lưu scratch/zer13/codex-completion/publication-receipt.json; receipt chia sẻ bền ở comment Linear và PR. Bản nối checkpoint này để local, không tạo vòng publication tài liệu riêng.
+
+
 ## Gói tiếp theo cho Claude — ZER-42 và tích hợp ZER-13 AC-03/04 — 22/10/2026
 
 ### Kết quả và ranh giới
