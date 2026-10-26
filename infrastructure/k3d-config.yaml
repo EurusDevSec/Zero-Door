@@ -25,3 +25,20 @@ options:
       - arg: --disable=traefik
         nodeFilters:
           - server:0
+
+      # Both nodes share one 4-vCPU / 6GB WSL VM. These reservations partition
+      # scheduler allocatable, including sibling-node and host/runtime headroom.
+      # They are local-laptop scheduling budgets, not measured daemon RSS.
+      - arg: --kubelet-arg=kube-reserved=cpu=3000m,memory=4Gi
+        nodeFilters:
+          - server:0
+      - arg: --kubelet-arg=kube-reserved=cpu=1500m,memory=3Gi
+        nodeFilters:
+          - agent:0
+      # Reservations partition scheduling capacity only. A parent-pod memory
+      # cap would also squeeze filesystem cache inside nested k3d nodes.
+      # Individual pod limits and the 6GB WSL ceiling remain in force.
+      - arg: --kubelet-arg=enforce-node-allocatable=none
+        nodeFilters:
+          - server:0
+          - agent:0

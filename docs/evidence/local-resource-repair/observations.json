@@ -1,0 +1,1155 @@
+{
+  "baseline_revision": "7db9d9f9bc265b07a4cb361923ee535f707adeda",
+  "window": {
+    "first": "2026-10-26T10:25:41.499196+00:00",
+    "last": "2026-10-26T10:35:37.758107+00:00",
+    "elapsed_s": 596.2660000000033,
+    "samples": 15
+  },
+  "samples": [
+    {
+      "time": "2026-10-26T10:25:41.499196+00:00",
+      "elapsed_s": 0,
+      "host": {
+        "used_percent": 93,
+        "available_gib": 1.0306243896484375
+      },
+      "cpu_sum_core_percent": 50.489999999999995,
+      "container_mib": 3055.3140000000003,
+      "cpu_psi_avg60": 25.86,
+      "memory_psi_avg60": 1.53,
+      "io_psi_avg60": 3.77
+    },
+    {
+      "time": "2026-10-26T10:26:24.297896+00:00",
+      "elapsed_s": 42.7970000000023,
+      "host": {
+        "used_percent": 93,
+        "available_gib": 1.0909271240234375
+      },
+      "cpu_sum_core_percent": 21.93,
+      "container_mib": 3095.27,
+      "cpu_psi_avg60": 16.57,
+      "memory_psi_avg60": 0.73,
+      "io_psi_avg60": 1.81
+    },
+    {
+      "time": "2026-10-26T10:27:06.971734+00:00",
+      "elapsed_s": 85.46900000000096,
+      "host": {
+        "used_percent": 93,
+        "available_gib": 1.0481338500976562
+      },
+      "cpu_sum_core_percent": 11.07,
+      "container_mib": 3102.438,
+      "cpu_psi_avg60": 9.19,
+      "memory_psi_avg60": 0.36,
+      "io_psi_avg60": 0.89
+    },
+    {
+      "time": "2026-10-26T10:27:49.695248+00:00",
+      "elapsed_s": 128.20400000000154,
+      "host": {
+        "used_percent": 94,
+        "available_gib": 0.8976936340332031
+      },
+      "cpu_sum_core_percent": 13.15,
+      "container_mib": 3118.832,
+      "cpu_psi_avg60": 5.55,
+      "memory_psi_avg60": 0.17,
+      "io_psi_avg60": 0.44
+    },
+    {
+      "time": "2026-10-26T10:28:32.169774+00:00",
+      "elapsed_s": 170.6720000000023,
+      "host": {
+        "used_percent": 94,
+        "available_gib": 0.853759765625
+      },
+      "cpu_sum_core_percent": 25.95,
+      "container_mib": 3129.0820000000003,
+      "cpu_psi_avg60": 3.42,
+      "memory_psi_avg60": 0.08,
+      "io_psi_avg60": 0.21
+    },
+    {
+      "time": "2026-10-26T10:29:14.984397+00:00",
+      "elapsed_s": 213.48500000000058,
+      "host": {
+        "used_percent": 93,
+        "available_gib": 0.9724044799804688
+      },
+      "cpu_sum_core_percent": 22.96,
+      "container_mib": 3193.594,
+      "cpu_psi_avg60": 3.39,
+      "memory_psi_avg60": 0.03,
+      "io_psi_avg60": 0.1
+    },
+    {
+      "time": "2026-10-26T10:29:57.675900+00:00",
+      "elapsed_s": 256.1720000000023,
+      "host": {
+        "used_percent": 94,
+        "available_gib": 0.9470062255859375
+      },
+      "cpu_sum_core_percent": 18.41,
+      "container_mib": 3190.522,
+      "cpu_psi_avg60": 2.46,
+      "memory_psi_avg60": 0.01,
+      "io_psi_avg60": 0.04
+    },
+    {
+      "time": "2026-10-26T10:30:40.363472+00:00",
+      "elapsed_s": 298.8600000000006,
+      "host": {
+        "used_percent": 94,
+        "available_gib": 0.8874740600585938
+      },
+      "cpu_sum_core_percent": 13.96,
+      "container_mib": 3207.92,
+      "cpu_psi_avg60": 2.66,
+      "memory_psi_avg60": 0,
+      "io_psi_avg60": 0.01
+    },
+    {
+      "time": "2026-10-26T10:31:22.291510+00:00",
+      "elapsed_s": 340.7970000000023,
+      "host": {
+        "used_percent": 94,
+        "available_gib": 0.8887443542480469
+      },
+      "cpu_sum_core_percent": 8.19,
+      "container_mib": 3224.304,
+      "cpu_psi_avg60": 1.95,
+      "memory_psi_avg60": 0,
+      "io_psi_avg60": 0
+    },
+    {
+      "time": "2026-10-26T10:32:04.961589+00:00",
+      "elapsed_s": 383.46900000000096,
+      "host": {
+        "used_percent": 94,
+        "available_gib": 0.8522300720214844
+      },
+      "cpu_sum_core_percent": 12.76,
+      "container_mib": 3205.872,
+      "cpu_psi_avg60": 1.41,
+      "memory_psi_avg60": 0,
+      "io_psi_avg60": 0
+    },
+    {
+      "time": "2026-10-26T10:32:47.643980+00:00",
+      "elapsed_s": 426.14100000000326,
+      "host": {
+        "used_percent": 94,
+        "available_gib": 0.8619346618652344
+      },
+      "cpu_sum_core_percent": 23.17,
+      "container_mib": 3213.04,
+      "cpu_psi_avg60": 1.84,
+      "memory_psi_avg60": 0,
+      "io_psi_avg60": 0
+    },
+    {
+      "time": "2026-10-26T10:33:30.331783+00:00",
+      "elapsed_s": 468.82900000000154,
+      "host": {
+        "used_percent": 94,
+        "available_gib": 0.9387893676757812
+      },
+      "cpu_sum_core_percent": 27.54,
+      "container_mib": 3213.04,
+      "cpu_psi_avg60": 2.2,
+      "memory_psi_avg60": 0,
+      "io_psi_avg60": 0
+    },
+    {
+      "time": "2026-10-26T10:34:12.405532+00:00",
+      "elapsed_s": 510.9070000000029,
+      "host": {
+        "used_percent": 95,
+        "available_gib": 0.7006301879882812
+      },
+      "cpu_sum_core_percent": 11.32,
+      "container_mib": 3222.256,
+      "cpu_psi_avg60": 2,
+      "memory_psi_avg60": 0,
+      "io_psi_avg60": 0
+    },
+    {
+      "time": "2026-10-26T10:34:55.084802+00:00",
+      "elapsed_s": 553.594000000001,
+      "host": {
+        "used_percent": 94,
+        "available_gib": 0.8171234130859375
+      },
+      "cpu_sum_core_percent": 10.83,
+      "container_mib": 3231.452,
+      "cpu_psi_avg60": 1.55,
+      "memory_psi_avg60": 0,
+      "io_psi_avg60": 0
+    },
+    {
+      "time": "2026-10-26T10:35:37.758107+00:00",
+      "elapsed_s": 596.2660000000033,
+      "host": {
+        "used_percent": 95,
+        "available_gib": 0.6708869934082031
+      },
+      "cpu_sum_core_percent": 47.41,
+      "container_mib": 3197.66,
+      "cpu_psi_avg60": 1.67,
+      "memory_psi_avg60": 0,
+      "io_psi_avg60": 0
+    }
+  ],
+  "restart_deltas": [],
+  "final_not_ready": [],
+  "state_before_final_stop": {
+    "time": "2026-10-26T10:36:01.497720+00:00",
+    "pvc": [
+      [
+        "monitoring",
+        "elasticsearch-data",
+        "77dd28b6-44e0-402f-aca3-0f2c8dee3b79",
+        "pvc-77dd28b6-44e0-402f-aca3-0f2c8dee3b79"
+      ],
+      [
+        "monitoring",
+        "prometheus-prometheus-kube-prometheus-prometheus-db-prometheus-prometheus-kube-prometheus-prometheus-0",
+        "ae141e1f-312f-40c3-9efd-6a69801e4848",
+        "pvc-ae141e1f-312f-40c3-9efd-6a69801e4848"
+      ],
+      [
+        "zero-door",
+        "data-kafka-controller-0",
+        "26544729-8428-47ee-a197-7448e1f3ac78",
+        "pvc-26544729-8428-47ee-a197-7448e1f3ac78"
+      ]
+    ],
+    "deployments": [
+      {
+        "ns": "kube-system",
+        "name": "coredns",
+        "replicas": 1,
+        "uid": "964cf239-8ad0-4089-bcd3-eda1e0b6a60e",
+        "images": [
+          "rancher/mirrored-coredns-coredns:1.12.0"
+        ]
+      },
+      {
+        "ns": "kube-system",
+        "name": "local-path-provisioner",
+        "replicas": 1,
+        "uid": "0a3c55a5-003c-41fe-85fd-31091148a8ad",
+        "images": [
+          "rancher/local-path-provisioner:v0.0.30"
+        ]
+      },
+      {
+        "ns": "kube-system",
+        "name": "metrics-server",
+        "replicas": 1,
+        "uid": "99215ea8-ebc4-49fd-8373-3d04e732623a",
+        "images": [
+          "rancher/mirrored-metrics-server:v0.7.2"
+        ]
+      },
+      {
+        "ns": "kube-system",
+        "name": "traefik",
+        "replicas": 1,
+        "uid": "3f28613b-94ea-45b5-ac42-aa016c562d60",
+        "images": [
+          "docker.io/traefik:v3.7.14"
+        ]
+      },
+      {
+        "ns": "monitoring",
+        "name": "elasticsearch",
+        "replicas": 1,
+        "uid": "4f2cb705-d8d6-4278-90bc-ceefd54d23c1",
+        "images": [
+          "docker.elastic.co/elasticsearch/elasticsearch:8.13.0"
+        ]
+      },
+      {
+        "ns": "monitoring",
+        "name": "prometheus-grafana",
+        "replicas": 0,
+        "uid": "5c0415f6-597f-49d1-8faf-54364b08bc9e",
+        "images": [
+          "quay.io/kiwigrid/k8s-sidecar:2.14.1",
+          "quay.io/kiwigrid/k8s-sidecar:2.14.1",
+          "docker.io/grafana/grafana:13.2.4-distroless"
+        ]
+      },
+      {
+        "ns": "monitoring",
+        "name": "prometheus-kube-prometheus-operator",
+        "replicas": 1,
+        "uid": "7877a1c6-7594-44a9-9118-075d5bc48204",
+        "images": [
+          "quay.io/prometheus-operator/prometheus-operator:v0.94.1"
+        ]
+      },
+      {
+        "ns": "monitoring",
+        "name": "prometheus-kube-state-metrics",
+        "replicas": 1,
+        "uid": "31028e81-20df-4104-b5ea-85a80ff84e78",
+        "images": [
+          "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0"
+        ]
+      },
+      {
+        "ns": "target-app",
+        "name": "cartservice",
+        "replicas": 1,
+        "uid": "8cd9e24f-05b8-45bb-a842-f66ae2420d0f",
+        "images": [
+          "us-central1-docker.pkg.dev/google-samples/microservices-demo/cartservice:v0.10.5"
+        ]
+      },
+      {
+        "ns": "target-app",
+        "name": "checkoutservice",
+        "replicas": 1,
+        "uid": "5c1f8e0f-abe9-4a82-a76d-f84ac0744cf7",
+        "images": [
+          "us-central1-docker.pkg.dev/google-samples/microservices-demo/checkoutservice:v0.10.5"
+        ]
+      },
+      {
+        "ns": "target-app",
+        "name": "currencyservice",
+        "replicas": 1,
+        "uid": "dd585d53-0398-45fb-b514-dc8239252e7a",
+        "images": [
+          "us-central1-docker.pkg.dev/google-samples/microservices-demo/currencyservice:v0.10.5"
+        ]
+      },
+      {
+        "ns": "target-app",
+        "name": "emailservice",
+        "replicas": 1,
+        "uid": "d0e90b18-0d2e-4fd0-89c4-0e33e4c762f7",
+        "images": [
+          "us-central1-docker.pkg.dev/google-samples/microservices-demo/emailservice:v0.10.5"
+        ]
+      },
+      {
+        "ns": "target-app",
+        "name": "frontend",
+        "replicas": 1,
+        "uid": "b3a696e2-cb3f-4bc3-b807-ace82d3c4f3e",
+        "images": [
+          "us-central1-docker.pkg.dev/google-samples/microservices-demo/frontend:v0.10.5"
+        ]
+      },
+      {
+        "ns": "target-app",
+        "name": "paymentservice",
+        "replicas": 1,
+        "uid": "a0847341-2bc0-445d-b12f-627bb2989449",
+        "images": [
+          "us-central1-docker.pkg.dev/google-samples/microservices-demo/paymentservice:v0.10.5"
+        ]
+      },
+      {
+        "ns": "target-app",
+        "name": "productcatalogservice",
+        "replicas": 1,
+        "uid": "7431191e-ea13-4338-aba6-17e83172d56a",
+        "images": [
+          "us-central1-docker.pkg.dev/google-samples/microservices-demo/productcatalogservice:v0.10.5"
+        ]
+      },
+      {
+        "ns": "target-app",
+        "name": "redis-cart",
+        "replicas": 1,
+        "uid": "9c4ab813-a90d-4140-b09a-d45f6f1055a1",
+        "images": [
+          "redis:alpine"
+        ]
+      },
+      {
+        "ns": "target-app",
+        "name": "shippingservice",
+        "replicas": 1,
+        "uid": "6b4cd4fd-f099-4261-888b-d349a8d70d41",
+        "images": [
+          "us-central1-docker.pkg.dev/google-samples/microservices-demo/shippingservice:v0.10.5"
+        ]
+      },
+      {
+        "ns": "zero-door",
+        "name": "chaos-worker",
+        "replicas": 0,
+        "uid": "f3e16900-b585-486a-84c1-10bb66cec4f0",
+        "images": [
+          "chaos-worker:latest"
+        ]
+      },
+      {
+        "ns": "zero-door",
+        "name": "gaia",
+        "replicas": 0,
+        "uid": "e00d21d9-bdd5-4820-84a1-4b93b081b959",
+        "images": [
+          "zero-door/gaia:latest"
+        ]
+      },
+      {
+        "ns": "zero-door",
+        "name": "hephaestus",
+        "replicas": 0,
+        "uid": "898a458b-26a9-485d-a50e-bdf352736790",
+        "images": [
+          "zero-door/hephaestus:baseline-7db9d9f9bc26-2205e294287d"
+        ]
+      },
+      {
+        "ns": "zero-door",
+        "name": "nemesis",
+        "replicas": 0,
+        "uid": "d8ca18f4-904b-4cd2-8c43-950e7af6f390",
+        "images": [
+          "nemesis:latest"
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "name": "k3d-zero-door-agent-0",
+        "allocatable": {
+          "cpu": "2500m",
+          "ephemeral-storage": "1027046117185",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "memory": "3955316Ki",
+          "pods": "110"
+        }
+      },
+      {
+        "name": "k3d-zero-door-server-0",
+        "allocatable": {
+          "cpu": "1",
+          "ephemeral-storage": "1027046117185",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "memory": "1858164Ki",
+          "pods": "110"
+        }
+      }
+    ]
+  },
+  "verified_image": {
+    "image": "zero-door/hephaestus:baseline-7db9d9f9bc26-2205e294287d",
+    "revision": "7db9d9f9bc265b07a4cb361923ee535f707adeda",
+    "source_hashes": {
+      "/app/main.py": "d3acc796f6fd2cc8118687d1bf5f85f69fc20b35c698f9c4152e57a49c229e4a",
+      "/hephaestus/command_guard.py": "5a1c241619b75f4b70549d788ffa5553add71d08f286a614d926291836809287",
+      "/nemesis/command_guard.py": "abceffec7f73c5063a2100fc6b1d857ce6c61d1e165b650715841809bb42dd4d",
+      "/event_pipeline/__init__.py": "d9f668a9ea4218cfe61e859c7e6e64772604f1c81cc853047c2268de5b9f5482",
+      "/event_pipeline/adapters.py": "10ca7c699091c390c6ac1fec524bc5fbdfb64031fe8ac021a13d631259fa4ef9",
+      "/event_pipeline/audit.py": "b7ebc3195cd72c424e95f35f326fbab117dabc11ba319064305869720c5eb369",
+      "/event_pipeline/client.py": "b2c3057dfe74efa60b53eaaf80147f5685d2b177c0a02d7a65a43b451ec59b28",
+      "/event_pipeline/contract.py": "5c4a890e1cb4b72431a63641061f66b3887111afa2d54ea0e83332160cab7136",
+      "/event_pipeline/gateway.py": "74fef63be94c571b9f033bf9717931b1b2fe429b1c1e4bd8552c4e3eac93b4d9",
+      "/event_pipeline/store.py": "de30c0acd10679da38b3864c562e184fa4cddb16ee3c3a3d2befd31d68f157c6",
+      "/event_pipeline/telemetry.py": "d0cfcb9cf6d85c6109dabd86f396e76784443b1232db4510ac3bd7e247735fb3"
+    },
+    "image_id": "sha256:2205e294287d5b2d1bad3dea3f1c4eda5d2459314e03a31c5840a3f59d878991"
+  },
+  "final_offline": {
+    "host_used_percent": 77,
+    "host_available_gib": 3.586322784423828,
+    "nodes": [
+      {
+        "name": "/k3d-zero-door-server-0",
+        "running": false,
+        "restart": "no"
+      },
+      {
+        "name": "/k3d-zero-door-agent-0",
+        "running": false,
+        "restart": "no"
+      },
+      {
+        "name": "/k3d-zero-door-serverlb",
+        "running": false,
+        "restart": "no"
+      }
+    ],
+    "same_docker_volume_names": true
+  },
+  "final_running_six_gb": {
+    "authorization": "Cho phép 6GB và restart để kiểm lại",
+    "config": {
+      "backup": "C:\\Users\\ACER\\.wslconfig.zero-door-backup-20261026T174905",
+      "before": "[wsl2]\r\nmemory=7GB\r\nprocessors=4\r\nswap=2GB\r\n",
+      "after": "[wsl2]\r\nmemory=6GB\r\nprocessors=4\r\nswap=2GB\r\n"
+    },
+    "samples": [
+      {
+        "time": "2026-10-26T11:03:08.362912+00:00",
+        "elapsed_s": 0,
+        "host": {
+          "used_percent": 89,
+          "available_gib": 1.6030807495117188
+        },
+        "cpu_sum_core_percent": 8.2,
+        "container_mib": 3997.304,
+        "cpu_psi_avg60": 14.72,
+        "memory_psi_avg60": 0.58,
+        "io_psi_avg60": 16.21
+      },
+      {
+        "time": "2026-10-26T11:03:53.161522+00:00",
+        "elapsed_s": 44.7970000000023,
+        "host": {
+          "used_percent": 89,
+          "available_gib": 1.6283493041992188
+        },
+        "cpu_sum_core_percent": 8.780000000000001,
+        "container_mib": 3998.328,
+        "cpu_psi_avg60": 8.17,
+        "memory_psi_avg60": 0.28,
+        "io_psi_avg60": 8.76
+      },
+      {
+        "time": "2026-10-26T11:04:35.415693+00:00",
+        "elapsed_s": 87.06200000000172,
+        "host": {
+          "used_percent": 90,
+          "available_gib": 1.4482421875
+        },
+        "cpu_sum_core_percent": 22.71,
+        "container_mib": 3988.0879999999997,
+        "cpu_psi_avg60": 5.04,
+        "memory_psi_avg60": 0.16,
+        "io_psi_avg60": 4.43
+      },
+      {
+        "time": "2026-10-26T11:05:17.439108+00:00",
+        "elapsed_s": 129.07800000000134,
+        "host": {
+          "used_percent": 91,
+          "available_gib": 1.3304824829101562
+        },
+        "cpu_sum_core_percent": 14,
+        "container_mib": 3989.112,
+        "cpu_psi_avg60": 3.63,
+        "memory_psi_avg60": 0.07,
+        "io_psi_avg60": 27.21
+      },
+      {
+        "time": "2026-10-26T11:06:02.783529+00:00",
+        "elapsed_s": 174.4220000000023,
+        "host": {
+          "used_percent": 92,
+          "available_gib": 1.1811866760253906
+        },
+        "cpu_sum_core_percent": 8.51,
+        "container_mib": 4004.4719999999998,
+        "cpu_psi_avg60": 2.6,
+        "memory_psi_avg60": 5.13,
+        "io_psi_avg60": 45.62
+      },
+      {
+        "time": "2026-10-26T11:06:56.426500+00:00",
+        "elapsed_s": 228.06200000000172,
+        "host": {
+          "used_percent": 92,
+          "available_gib": 1.1080207824707031
+        },
+        "cpu_sum_core_percent": 9.59,
+        "container_mib": 3991.16,
+        "cpu_psi_avg60": 2.58,
+        "memory_psi_avg60": 7.82,
+        "io_psi_avg60": 46.4
+      },
+      {
+        "time": "2026-10-26T11:07:47.814949+00:00",
+        "elapsed_s": 279.45300000000134,
+        "host": {
+          "used_percent": 93,
+          "available_gib": 1.0769767761230469
+        },
+        "cpu_sum_core_percent": 18.98,
+        "container_mib": 3996.3199999999997,
+        "cpu_psi_avg60": 1.68,
+        "memory_psi_avg60": 6.29,
+        "io_psi_avg60": 37.44
+      }
+    ],
+    "restart_deltas": [],
+    "final_not_ready": [],
+    "state": {
+      "time": "2026-10-26T11:08:28.365937+00:00",
+      "pvc": [
+        [
+          "monitoring",
+          "elasticsearch-data",
+          "77dd28b6-44e0-402f-aca3-0f2c8dee3b79",
+          "pvc-77dd28b6-44e0-402f-aca3-0f2c8dee3b79"
+        ],
+        [
+          "monitoring",
+          "prometheus-prometheus-kube-prometheus-prometheus-db-prometheus-prometheus-kube-prometheus-prometheus-0",
+          "ae141e1f-312f-40c3-9efd-6a69801e4848",
+          "pvc-ae141e1f-312f-40c3-9efd-6a69801e4848"
+        ],
+        [
+          "zero-door",
+          "data-kafka-controller-0",
+          "26544729-8428-47ee-a197-7448e1f3ac78",
+          "pvc-26544729-8428-47ee-a197-7448e1f3ac78"
+        ]
+      ],
+      "deployments": [
+        {
+          "ns": "kube-system",
+          "name": "coredns",
+          "replicas": 1,
+          "uid": "964cf239-8ad0-4089-bcd3-eda1e0b6a60e",
+          "images": [
+            "rancher/mirrored-coredns-coredns:1.12.0"
+          ]
+        },
+        {
+          "ns": "kube-system",
+          "name": "local-path-provisioner",
+          "replicas": 1,
+          "uid": "0a3c55a5-003c-41fe-85fd-31091148a8ad",
+          "images": [
+            "rancher/local-path-provisioner:v0.0.30"
+          ]
+        },
+        {
+          "ns": "kube-system",
+          "name": "metrics-server",
+          "replicas": 1,
+          "uid": "99215ea8-ebc4-49fd-8373-3d04e732623a",
+          "images": [
+            "rancher/mirrored-metrics-server:v0.7.2"
+          ]
+        },
+        {
+          "ns": "kube-system",
+          "name": "traefik",
+          "replicas": 1,
+          "uid": "3f28613b-94ea-45b5-ac42-aa016c562d60",
+          "images": [
+            "docker.io/traefik:v3.7.14"
+          ]
+        },
+        {
+          "ns": "monitoring",
+          "name": "elasticsearch",
+          "replicas": 1,
+          "uid": "4f2cb705-d8d6-4278-90bc-ceefd54d23c1",
+          "images": [
+            "docker.elastic.co/elasticsearch/elasticsearch:8.13.0"
+          ]
+        },
+        {
+          "ns": "monitoring",
+          "name": "prometheus-grafana",
+          "replicas": 0,
+          "uid": "5c0415f6-597f-49d1-8faf-54364b08bc9e",
+          "images": [
+            "quay.io/kiwigrid/k8s-sidecar:2.14.1",
+            "quay.io/kiwigrid/k8s-sidecar:2.14.1",
+            "docker.io/grafana/grafana:13.2.4-distroless"
+          ]
+        },
+        {
+          "ns": "monitoring",
+          "name": "prometheus-kube-prometheus-operator",
+          "replicas": 1,
+          "uid": "7877a1c6-7594-44a9-9118-075d5bc48204",
+          "images": [
+            "quay.io/prometheus-operator/prometheus-operator:v0.94.1"
+          ]
+        },
+        {
+          "ns": "monitoring",
+          "name": "prometheus-kube-state-metrics",
+          "replicas": 1,
+          "uid": "31028e81-20df-4104-b5ea-85a80ff84e78",
+          "images": [
+            "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0"
+          ]
+        },
+        {
+          "ns": "target-app",
+          "name": "cartservice",
+          "replicas": 1,
+          "uid": "8cd9e24f-05b8-45bb-a842-f66ae2420d0f",
+          "images": [
+            "us-central1-docker.pkg.dev/google-samples/microservices-demo/cartservice:v0.10.5"
+          ]
+        },
+        {
+          "ns": "target-app",
+          "name": "checkoutservice",
+          "replicas": 1,
+          "uid": "5c1f8e0f-abe9-4a82-a76d-f84ac0744cf7",
+          "images": [
+            "us-central1-docker.pkg.dev/google-samples/microservices-demo/checkoutservice:v0.10.5"
+          ]
+        },
+        {
+          "ns": "target-app",
+          "name": "currencyservice",
+          "replicas": 1,
+          "uid": "dd585d53-0398-45fb-b514-dc8239252e7a",
+          "images": [
+            "us-central1-docker.pkg.dev/google-samples/microservices-demo/currencyservice:v0.10.5"
+          ]
+        },
+        {
+          "ns": "target-app",
+          "name": "emailservice",
+          "replicas": 1,
+          "uid": "d0e90b18-0d2e-4fd0-89c4-0e33e4c762f7",
+          "images": [
+            "us-central1-docker.pkg.dev/google-samples/microservices-demo/emailservice:v0.10.5"
+          ]
+        },
+        {
+          "ns": "target-app",
+          "name": "frontend",
+          "replicas": 1,
+          "uid": "b3a696e2-cb3f-4bc3-b807-ace82d3c4f3e",
+          "images": [
+            "us-central1-docker.pkg.dev/google-samples/microservices-demo/frontend:v0.10.5"
+          ]
+        },
+        {
+          "ns": "target-app",
+          "name": "paymentservice",
+          "replicas": 1,
+          "uid": "a0847341-2bc0-445d-b12f-627bb2989449",
+          "images": [
+            "us-central1-docker.pkg.dev/google-samples/microservices-demo/paymentservice:v0.10.5"
+          ]
+        },
+        {
+          "ns": "target-app",
+          "name": "productcatalogservice",
+          "replicas": 1,
+          "uid": "7431191e-ea13-4338-aba6-17e83172d56a",
+          "images": [
+            "us-central1-docker.pkg.dev/google-samples/microservices-demo/productcatalogservice:v0.10.5"
+          ]
+        },
+        {
+          "ns": "target-app",
+          "name": "redis-cart",
+          "replicas": 1,
+          "uid": "9c4ab813-a90d-4140-b09a-d45f6f1055a1",
+          "images": [
+            "redis:alpine"
+          ]
+        },
+        {
+          "ns": "target-app",
+          "name": "shippingservice",
+          "replicas": 1,
+          "uid": "6b4cd4fd-f099-4261-888b-d349a8d70d41",
+          "images": [
+            "us-central1-docker.pkg.dev/google-samples/microservices-demo/shippingservice:v0.10.5"
+          ]
+        },
+        {
+          "ns": "zero-door",
+          "name": "chaos-worker",
+          "replicas": 0,
+          "uid": "f3e16900-b585-486a-84c1-10bb66cec4f0",
+          "images": [
+            "chaos-worker:latest"
+          ]
+        },
+        {
+          "ns": "zero-door",
+          "name": "gaia",
+          "replicas": 0,
+          "uid": "e00d21d9-bdd5-4820-84a1-4b93b081b959",
+          "images": [
+            "zero-door/gaia:latest"
+          ]
+        },
+        {
+          "ns": "zero-door",
+          "name": "hephaestus",
+          "replicas": 0,
+          "uid": "898a458b-26a9-485d-a50e-bdf352736790",
+          "images": [
+            "zero-door/hephaestus:baseline-7db9d9f9bc26-2205e294287d"
+          ]
+        },
+        {
+          "ns": "zero-door",
+          "name": "nemesis",
+          "replicas": 0,
+          "uid": "d8ca18f4-904b-4cd2-8c43-950e7af6f390",
+          "images": [
+            "nemesis:latest"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "name": "k3d-zero-door-agent-0",
+          "allocatable": {
+            "cpu": "2500m",
+            "ephemeral-storage": "1027046117185",
+            "hugepages-1Gi": "0",
+            "hugepages-2Mi": "0",
+            "memory": "2923108Ki",
+            "pods": "110"
+          }
+        },
+        {
+          "name": "k3d-zero-door-server-0",
+          "allocatable": {
+            "cpu": "1",
+            "ephemeral-storage": "1027046117185",
+            "hugepages-1Gi": "0",
+            "hugepages-2Mi": "0",
+            "memory": "1874532Ki",
+            "pods": "110"
+          }
+        }
+      ]
+    }
+  },
+  "final_scheduler_only": {
+    "state": {
+      "time": "2026-10-26T11:22:28.214606+00:00",
+      "pvc": [
+        [
+          "monitoring",
+          "elasticsearch-data",
+          "77dd28b6-44e0-402f-aca3-0f2c8dee3b79",
+          "pvc-77dd28b6-44e0-402f-aca3-0f2c8dee3b79"
+        ],
+        [
+          "monitoring",
+          "prometheus-prometheus-kube-prometheus-prometheus-db-prometheus-prometheus-kube-prometheus-prometheus-0",
+          "ae141e1f-312f-40c3-9efd-6a69801e4848",
+          "pvc-ae141e1f-312f-40c3-9efd-6a69801e4848"
+        ],
+        [
+          "zero-door",
+          "data-kafka-controller-0",
+          "26544729-8428-47ee-a197-7448e1f3ac78",
+          "pvc-26544729-8428-47ee-a197-7448e1f3ac78"
+        ]
+      ],
+      "deployments": [
+        {
+          "ns": "kube-system",
+          "name": "coredns",
+          "replicas": 1,
+          "uid": "964cf239-8ad0-4089-bcd3-eda1e0b6a60e",
+          "images": [
+            "rancher/mirrored-coredns-coredns:1.12.0"
+          ]
+        },
+        {
+          "ns": "kube-system",
+          "name": "local-path-provisioner",
+          "replicas": 1,
+          "uid": "0a3c55a5-003c-41fe-85fd-31091148a8ad",
+          "images": [
+            "rancher/local-path-provisioner:v0.0.30"
+          ]
+        },
+        {
+          "ns": "kube-system",
+          "name": "metrics-server",
+          "replicas": 1,
+          "uid": "99215ea8-ebc4-49fd-8373-3d04e732623a",
+          "images": [
+            "rancher/mirrored-metrics-server:v0.7.2"
+          ]
+        },
+        {
+          "ns": "kube-system",
+          "name": "traefik",
+          "replicas": 1,
+          "uid": "3f28613b-94ea-45b5-ac42-aa016c562d60",
+          "images": [
+            "docker.io/traefik:v3.7.14"
+          ]
+        },
+        {
+          "ns": "monitoring",
+          "name": "elasticsearch",
+          "replicas": 1,
+          "uid": "4f2cb705-d8d6-4278-90bc-ceefd54d23c1",
+          "images": [
+            "docker.elastic.co/elasticsearch/elasticsearch:8.13.0"
+          ]
+        },
+        {
+          "ns": "monitoring",
+          "name": "prometheus-grafana",
+          "replicas": 0,
+          "uid": "5c0415f6-597f-49d1-8faf-54364b08bc9e",
+          "images": [
+            "quay.io/kiwigrid/k8s-sidecar:2.14.1",
+            "quay.io/kiwigrid/k8s-sidecar:2.14.1",
+            "docker.io/grafana/grafana:13.2.4-distroless"
+          ]
+        },
+        {
+          "ns": "monitoring",
+          "name": "prometheus-kube-prometheus-operator",
+          "replicas": 1,
+          "uid": "7877a1c6-7594-44a9-9118-075d5bc48204",
+          "images": [
+            "quay.io/prometheus-operator/prometheus-operator:v0.94.1"
+          ]
+        },
+        {
+          "ns": "monitoring",
+          "name": "prometheus-kube-state-metrics",
+          "replicas": 1,
+          "uid": "31028e81-20df-4104-b5ea-85a80ff84e78",
+          "images": [
+            "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0"
+          ]
+        },
+        {
+          "ns": "target-app",
+          "name": "cartservice",
+          "replicas": 1,
+          "uid": "8cd9e24f-05b8-45bb-a842-f66ae2420d0f",
+          "images": [
+            "us-central1-docker.pkg.dev/google-samples/microservices-demo/cartservice:v0.10.5"
+          ]
+        },
+        {
+          "ns": "target-app",
+          "name": "checkoutservice",
+          "replicas": 1,
+          "uid": "5c1f8e0f-abe9-4a82-a76d-f84ac0744cf7",
+          "images": [
+            "us-central1-docker.pkg.dev/google-samples/microservices-demo/checkoutservice:v0.10.5"
+          ]
+        },
+        {
+          "ns": "target-app",
+          "name": "currencyservice",
+          "replicas": 1,
+          "uid": "dd585d53-0398-45fb-b514-dc8239252e7a",
+          "images": [
+            "us-central1-docker.pkg.dev/google-samples/microservices-demo/currencyservice:v0.10.5"
+          ]
+        },
+        {
+          "ns": "target-app",
+          "name": "emailservice",
+          "replicas": 1,
+          "uid": "d0e90b18-0d2e-4fd0-89c4-0e33e4c762f7",
+          "images": [
+            "us-central1-docker.pkg.dev/google-samples/microservices-demo/emailservice:v0.10.5"
+          ]
+        },
+        {
+          "ns": "target-app",
+          "name": "frontend",
+          "replicas": 1,
+          "uid": "b3a696e2-cb3f-4bc3-b807-ace82d3c4f3e",
+          "images": [
+            "us-central1-docker.pkg.dev/google-samples/microservices-demo/frontend:v0.10.5"
+          ]
+        },
+        {
+          "ns": "target-app",
+          "name": "paymentservice",
+          "replicas": 1,
+          "uid": "a0847341-2bc0-445d-b12f-627bb2989449",
+          "images": [
+            "us-central1-docker.pkg.dev/google-samples/microservices-demo/paymentservice:v0.10.5"
+          ]
+        },
+        {
+          "ns": "target-app",
+          "name": "productcatalogservice",
+          "replicas": 1,
+          "uid": "7431191e-ea13-4338-aba6-17e83172d56a",
+          "images": [
+            "us-central1-docker.pkg.dev/google-samples/microservices-demo/productcatalogservice:v0.10.5"
+          ]
+        },
+        {
+          "ns": "target-app",
+          "name": "redis-cart",
+          "replicas": 1,
+          "uid": "9c4ab813-a90d-4140-b09a-d45f6f1055a1",
+          "images": [
+            "redis:alpine"
+          ]
+        },
+        {
+          "ns": "target-app",
+          "name": "shippingservice",
+          "replicas": 1,
+          "uid": "6b4cd4fd-f099-4261-888b-d349a8d70d41",
+          "images": [
+            "us-central1-docker.pkg.dev/google-samples/microservices-demo/shippingservice:v0.10.5"
+          ]
+        },
+        {
+          "ns": "zero-door",
+          "name": "chaos-worker",
+          "replicas": 0,
+          "uid": "f3e16900-b585-486a-84c1-10bb66cec4f0",
+          "images": [
+            "chaos-worker:latest"
+          ]
+        },
+        {
+          "ns": "zero-door",
+          "name": "gaia",
+          "replicas": 0,
+          "uid": "e00d21d9-bdd5-4820-84a1-4b93b081b959",
+          "images": [
+            "zero-door/gaia:latest"
+          ]
+        },
+        {
+          "ns": "zero-door",
+          "name": "hephaestus",
+          "replicas": 0,
+          "uid": "898a458b-26a9-485d-a50e-bdf352736790",
+          "images": [
+            "zero-door/hephaestus:baseline-7db9d9f9bc26-2205e294287d"
+          ]
+        },
+        {
+          "ns": "zero-door",
+          "name": "nemesis",
+          "replicas": 0,
+          "uid": "d8ca18f4-904b-4cd2-8c43-950e7af6f390",
+          "images": [
+            "nemesis:latest"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "name": "k3d-zero-door-agent-0",
+          "allocatable": {
+            "cpu": "2500m",
+            "ephemeral-storage": "1027046117185",
+            "hugepages-1Gi": "0",
+            "hugepages-2Mi": "0",
+            "memory": "2923108Ki",
+            "pods": "110"
+          }
+        },
+        {
+          "name": "k3d-zero-door-server-0",
+          "allocatable": {
+            "cpu": "1",
+            "ephemeral-storage": "1027046117185",
+            "hugepages-1Gi": "0",
+            "hugepages-2Mi": "0",
+            "memory": "1874532Ki",
+            "pods": "110"
+          }
+        }
+      ]
+    },
+    "samples": [
+      {
+        "time": "2026-10-26T11:19:08.219498+00:00",
+        "elapsed_s": 0,
+        "host": {
+          "used_percent": 93,
+          "available_gib": 1.0003242492675781
+        },
+        "cpu_core_percent": 30.990000000000002,
+        "container_mib": 3312.228,
+        "cpu_psi_avg60": 5.53,
+        "memory_psi_avg60": 3.76,
+        "io_psi_avg60": 10.19
+      },
+      {
+        "time": "2026-10-26T11:19:50.996976+00:00",
+        "elapsed_s": 42.78099999999904,
+        "host": {
+          "used_percent": 92,
+          "available_gib": 1.1796112060546875
+        },
+        "cpu_core_percent": 23.5,
+        "container_mib": 3320.42,
+        "cpu_psi_avg60": 3.56,
+        "memory_psi_avg60": 1.82,
+        "io_psi_avg60": 5.19
+      },
+      {
+        "time": "2026-10-26T11:20:34.245409+00:00",
+        "elapsed_s": 86.03099999999904,
+        "host": {
+          "used_percent": 91,
+          "available_gib": 1.3413238525390625
+        },
+        "cpu_core_percent": 11.18,
+        "container_mib": 3327.5879999999997,
+        "cpu_psi_avg60": 3.06,
+        "memory_psi_avg60": 0.9,
+        "io_psi_avg60": 2.57
+      },
+      {
+        "time": "2026-10-26T11:21:16.919713+00:00",
+        "elapsed_s": 128.70300000000134,
+        "host": {
+          "used_percent": 92,
+          "available_gib": 1.2497901916503906
+        },
+        "cpu_core_percent": 20.97,
+        "container_mib": 3320.42,
+        "cpu_psi_avg60": 2.61,
+        "memory_psi_avg60": 0.44,
+        "io_psi_avg60": 1.27
+      },
+      {
+        "time": "2026-10-26T11:21:59.635037+00:00",
+        "elapsed_s": 171.4220000000023,
+        "host": {
+          "used_percent": 97,
+          "available_gib": 0.3504447937011719
+        },
+        "cpu_core_percent": 35.65,
+        "container_mib": 3323.492,
+        "cpu_psi_avg60": 2.04,
+        "memory_psi_avg60": 0.21,
+        "io_psi_avg60": 2.03
+      }
+    ],
+    "restart_deltas": [],
+    "not_ready": [],
+    "parent_memory_limits": {
+      "server": 6214488064,
+      "agent": 6214488064,
+      "meaning": "physical VM capacity, not smaller scheduler-allocatable cap"
+    },
+    "index_refresh": "TIMEOUT_CANCELLED_OWN_TREE; graph freshness not asserted",
+    "windows_process_working_set_mib": {
+      "vmmemWSL": 5238.46484375,
+      "chrome": 2135.765625,
+      "Zalo": 956.57421875,
+      "ChatGPT": 1113.77734375,
+      "note": "process-group working sets may share pages; do not sum as exact physical memory"
+    }
+  }
+}
