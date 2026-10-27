@@ -74,6 +74,24 @@ type ResultDetails struct {
 	// SQLi carries the SQLi executor's bounded raw observation (plane F). It is never an effect verdict; the
 	// H-plane evaluator decides EFFECT_EVALUATED from it. omitempty keeps every legacy result byte-identical.
 	SQLi *SQLiObservation `json:"sqli,omitempty"`
+	// HTTPLoad carries the ZER-43 L7 HTTP-load executor's bounded raw summary (plane F), populated only when the
+	// command is routed through the monitored ingress. It is never an effect verdict; the independent reconciler
+	// decides effect from a business probe plus Traefik raw. omitempty keeps every legacy result byte-identical.
+	HTTPLoad *HTTPLoadObservation `json:"httpLoad,omitempty"`
+}
+
+// HTTPLoadObservation is the ZER-43 L7 HTTP-load executor's bounded raw summary (plane F). It carries the neutral
+// per-request correlation prefix, the finite attempt/failure counts and the load-window start/finish stamps so an
+// independent reconciler can match Traefik access-log lines (whose neutral User-Agent is zd-l7/<prefix>-<seq>) to
+// this command. It carries no effect verdict, variant, fault schedule, expected answer or H ground truth; a
+// SUCCESS status on the result describes request execution only, never fault effect or recovery.
+type HTTPLoadObservation struct {
+	Route             string `json:"route"`
+	CorrelationPrefix string `json:"correlationPrefix"`
+	Attempts          int    `json:"attempts"`
+	Failures          int    `json:"failures"`
+	StartedAt         string `json:"startedAt"`
+	FinishedAt        string `json:"finishedAt"`
 }
 
 // ---- Executor Interface ----

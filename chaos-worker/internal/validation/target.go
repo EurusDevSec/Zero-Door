@@ -14,6 +14,33 @@ const sqliSearchPath = "/fixture/catalog/search"
 // service/namespace/port; the executor separately binds it to the operator-pinned Service IP.
 const sqliIngressAuthority = "zer41-private-ingress.zd-sqli-lab.svc.cluster.local:8000"
 
+// httpRouteHost is the monitored Traefik ingress Service DNS (ZER-43): the single L7 HTTP-load route admission
+// accepts. The Traefik access log and traefik_service_* metrics observe this exact backend, so a load that goes
+// through it is measurable on the real transaction path (host port 8080 -> k3d LB -> Traefik :80; in cluster the
+// Service is reached on the default port 80). It never fronts kube-system as a target: the logical backend stays
+// target-app/frontend. Admission accepts no other host/path/port and never silently falls back to the direct
+// frontend Service, and the executor independently rechecks the policy-pinned route before sending.
+const httpRouteHost = "traefik.kube-system.svc.cluster.local"
+
+// ValidateHTTPRoute accepts only the approved monitored ingress route for an L7 HTTP-load command: http, the exact
+// Traefik Service DNS authority on the default port 80, root path, no credentials/query/fragment/encoded path and
+// an all-lowercase canonical spelling. It returns the canonical base URL (the executor issues GET to it and adds
+// only a neutral correlation User-Agent). It validates both the configured policy endpoint and a command's target
+// URL; admission then requires the two to be identical. It is a separate, additive capability: the legacy
+// direct-frontend parser (parsed) is unchanged and this never widens it.
+func ValidateHTTPRoute(raw string) (string, error) {
+	u, err := url.Parse(raw)
+	if err != nil || u == nil || u.Scheme != "http" || u.User != nil || u.Opaque != "" ||
+		u.RawQuery != "" || u.ForceQuery || u.Fragment != "" || u.RawPath != "" ||
+		strings.ContainsAny(raw, "\\%\r\n\t ?#") || strings.ToLower(raw) != raw ||
+		u.Hostname() != httpRouteHost ||
+		(u.Host != httpRouteHost && u.Host != httpRouteHost+":80") ||
+		(u.Port() != "" && u.Port() != "80") || (u.Path != "" && u.Path != "/") {
+		return "", fmt.Errorf("HTTP_ROUTE")
+	}
+	return "http://" + httpRouteHost + "/", nil
+}
+
 // ValidateSQLiEndpoint accepts only the approved in-cluster ingress profile for the fixture search path: http,
 // no credentials/query/fragment and the exact Service DNS authority/port/path. It returns the canonical base
 // URL (the executor appends the single `category` query parameter it builds from the catalog). It validates both

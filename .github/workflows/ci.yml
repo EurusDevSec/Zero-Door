@@ -175,6 +175,8 @@ jobs:
           python -B tests/test_sqli_action_state.py
           python -B tests/test_hephaestus_consumer.py
           python -B docs/evidence/ZER-41/check_manifest.py
+      - name: Verify ZER-43 monitored HTTP-load route parity and offline reconciler
+        run: python -B tests/test_http_route.py
       - name: Verify SQLi executor admission, effect evaluator and guard parity offline
         run: |
           python -B tests/test_sqli_executor.py
@@ -185,6 +187,7 @@ jobs:
           python -m pip install --require-hashes -r tests/requirements-command-tools.lock
           bandit -r services/sqli-fixture -lll -iii
           bandit infrastructure/scripts/sqli_executor_runtime.py -lll -iii
+          bandit docs/evidence/ZER-43/runtime-prep/http_route_reconciler.py -lll -iii
       - name: Set up image builder once
         if: matrix.agent == 'nemesis'
         uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3

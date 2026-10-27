@@ -92,6 +92,30 @@ SQLI_TEMPLATE_IDS = frozenset({"disclose-restricted", "benign-apparel", "benign-
 # Exact private-ingress profile verified by ZER-41 runtime-02; no other service/namespace/port is admitted.
 SQLI_INGRESS_AUTHORITY = "zer41-private-ingress.zd-sqli-lab.svc.cluster.local:8000"
 
+# ZER-43 monitored L7 HTTP-load route (parity with chaos-worker internal/validation.ValidateHTTPRoute). The
+# single route admission accepts: the Traefik ingress Service DNS on default port 80, root path. It fronts the
+# logical target-app/frontend backend; kube-system is never a target.
+HTTP_ROUTE_HOST = "traefik.kube-system.svc.cluster.local"
+HTTP_ROUTE_URL = "http://traefik.kube-system.svc.cluster.local/"
+
+
+def http_route_valid(raw):
+    """Mirror of validation.ValidateHTTPRoute: the exact monitored Traefik ingress route only."""
+    try:
+        # urlsplit strips leading C0 controls; reject the original spelling before parsing.
+        if not isinstance(raw, str) or any(ord(c) <= 32 or ord(c) == 127 for c in raw):
+            raise ValueError()
+        u = urlsplit(raw)
+        if (not isinstance(raw, str) or raw != raw.lower() or any(c in raw for c in "\\%\r\n\t ?#") or u.scheme != "http" or
+                u.username is not None or u.password is not None or u.hostname != HTTP_ROUTE_HOST or
+                u.port not in (None, 80) or u.path not in ("", "/") or u.query or u.fragment):
+            raise ValueError()
+        if u.netloc not in {HTTP_ROUTE_HOST, HTTP_ROUTE_HOST + ":80"}:
+            raise ValueError()
+        return HTTP_ROUTE_URL
+    except (ValueError, TypeError, AttributeError):
+        raise Refused("HTTP_ROUTE")
+
 
 def sqli_endpoint_valid(raw):
     """Mirror of validation.ValidateSQLiEndpoint: exact private ingress authority and search path only."""
@@ -207,7 +231,7 @@ class Ledger:
 
 class CommandGuard:
     def __init__(self, policy):
-        fields(policy, {"version", "enabled", "context", "targets", "maxDurationSec", "maxConcurrency", "rps"}, {"sqli"})
+        fields(policy, {"version", "enabled", "context", "targets", "maxDurationSec", "maxConcurrency", "rps"}, {"sqli", "httpRoute"})
         if policy["version"] != "zd-guard/1" or type(policy["enabled"]) is not bool:
             raise Refused("POLICY_CONFIG", 503)
         context_valid(policy["context"])
@@ -232,6 +256,12 @@ class CommandGuard:
             sqli_endpoint_valid(sqli["endpoint"])
             integer(sqli["maxSends"], 1, SQLI_MAX_SENDS)
             integer(sqli["maxCommandSec"], 1, SQLI_PER_COMMAND_SEC)
+        if "httpRoute" in policy:
+            http_route = policy["httpRoute"]
+            fields(http_route, {"enabled", "endpoint"})
+            if type(http_route["enabled"]) is not bool:
+                raise Refused("HTTP_ROUTE_POLICY", 503)
+            http_route_valid(http_route["endpoint"])
         self.policy = policy
 
     @classmethod
@@ -272,6 +302,16 @@ class CommandGuard:
     def command(self, body, request_id):
         if type(body) is dict and body.get("attackType") == "SQLI":
             return self.sqli_command(body, request_id)
+        # ZER-43: an HTTP_FLOOD whose targetURL canonicalizes to the monitored ingress route takes the opt-in
+        # httpRoute branch. The two authorities are disjoint, so a legacy direct-frontend command (empty URL or the
+        # frontend Service URL) never enters here, and an ingress route never reaches the legacy resolver below.
+        if type(body) is dict and body.get("attackType") == "HTTP_FLOOD" and isinstance(body.get("targetURL"), str):
+            try:
+                http_route_valid(body["targetURL"])
+            except Refused:
+                pass
+            else:
+                return self.http_route_command(body, request_id)
         fields(body, {"attackType", "targetService"}, {"targetNamespace", "targetURL", "durationSec", "intensity", "concurrency"})
         if type(body["attackType"]) is not str or body["attackType"] not in {"HTTP_FLOOD", "CPU_STRESS", "MEMORY_STRESS", "POD_KILL"}:
             raise Refused("COMMAND_TYPE")
@@ -325,6 +365,35 @@ class CommandGuard:
                 "parameters": {"duration": duration, "intensity": "LOW", "concurrency": SQLI_CONCURRENCY,
                                "customParams": {"template": template}},
                 "safetyLimits": {"maxDuration": max_sec, "allowedNamespaces": [SQLI_NAMESPACE]}}
+
+    def http_route_command(self, body, request_id):
+        """Admit one ingress-routed HTTP_FLOOD operator request into a signed command. The endpoint comes from the
+        opt-in httpRoute policy capability, never the operator, so this cannot be pointed anywhere but the single
+        monitored route; the logical backend stays target-app/frontend. Produces the same HTTP_FLOOD command shape
+        the Go guard re-admits (admitHTTPRoute), with empty customParams and the single target-app namespace."""
+        cap = self.policy.get("httpRoute")
+        if not cap or not cap["enabled"]:
+            raise Refused("HTTP_ROUTE_DISABLED", 409)
+        fields(body, {"attackType", "targetURL"}, {"targetNamespace", "targetService", "durationSec", "intensity", "concurrency"})
+        if body["attackType"] != "HTTP_FLOOD":
+            raise Refused("COMMAND_TYPE")
+        namespace, service = body.get("targetNamespace", "target-app"), body.get("targetService", "frontend")
+        if namespace != "target-app" or service != "frontend":
+            raise Refused("HTTP_ROUTE_TARGET")
+        endpoint = http_route_valid(body["targetURL"])
+        if endpoint != http_route_valid(cap["endpoint"]):
+            raise Refused("HTTP_ROUTE_NOT_ALLOWED")
+        duration = integer(body.get("durationSec", 30), 1, 86400)
+        concurrency = integer(body.get("concurrency", 1), 1, 10000)
+        intensity = body.get("intensity", "LOW")
+        if type(intensity) is not str or intensity not in {"LOW", "MEDIUM", "HIGH"}:
+            raise Refused("INTENSITY")
+        return {"commandId": identifier(request_id), "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                "source": "nemesis", "context": dict(self.policy["context"]), "attackType": "HTTP_FLOOD",
+                "target": {"namespace": namespace, "service": service, "url": endpoint},
+                "parameters": {"duration": min(duration, self.policy["maxDurationSec"]), "intensity": intensity,
+                               "concurrency": min(concurrency, self.policy["maxConcurrency"]), "customParams": {}},
+                "safetyLimits": {"maxDuration": self.policy["maxDurationSec"], "allowedNamespaces": ["target-app"]}}
 
     def signer(self):
         key = read_key(os.environ.get("ZD_COMMAND_SIGNER_FILE", ""), "fault")
