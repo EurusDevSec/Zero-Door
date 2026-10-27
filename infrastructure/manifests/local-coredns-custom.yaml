@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: coredns-custom
+  namespace: kube-system
+  labels:
+    app.kubernetes.io/part-of: zero-door
+    zero-door.local/baseline-fix: metadata-dns
+data:
+  zero-door-local-metadata.override: |
+    # Local lab has no GCP metadata DNS. Return a truthful negative answer
+    # for this exact name; every other query follows the existing pipeline.
+    template IN ANY metadata.google.internal {
+      match "^metadata[.]google[.]internal[.]$"
+      rcode NXDOMAIN
+      fallthrough
+    }
+  zero-door-local-optional-services.override: |
+    # These optional services are absent in the approved 9-service profile.
+    # Exact host names and their exact TXT service-config names only.
+    template IN ANY adservice recommendationservice {
+      match "^(adservice|recommendationservice)[.]$"
+      rcode NXDOMAIN
+      fallthrough
+    }
+    template IN TXT adservice recommendationservice {
+      match "^_grpc_config[.](adservice|recommendationservice)[.]$"
+      rcode NXDOMAIN
+      fallthrough
+    }
