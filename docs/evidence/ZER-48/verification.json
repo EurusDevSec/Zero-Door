@@ -1,8 +1,8 @@
 {
   "at": "2026-10-28 14:12:05 UTC",
   "issue": "ZER-48",
-  "verdict": "LIVE_ADAPTER_VERIFIED_PUBLICATION_AUTHORIZED_PENDING_CI_MERGE",
-  "ac01": "TECHNICALLY_SATISFIED_PENDING_REMOTE_GATES",
+  "verdict": "AC01_ACCEPTED_PUBLISHED_MERGED",
+  "ac01": "ACCEPTED",
   "base": "0b72eddff03e86fea0d19ac593da34c59479aaaa",
   "branch": "codex/zer-48-llm-adapter",
   "source_files": {
@@ -34,8 +34,8 @@
   "new_dependency_install": false,
   "executor_enabled": false,
   "new_model_or_provider": false,
-  "git_publication": false,
-  "linear_writes": false,
+  "git_publication": true,
+  "linear_writes": true,
   "source_snapshot_is_dirty": true,
   "offline_receipt_captured_sha256": "fd12d0d0a75177733ba97c46ffbffd4435568774dd2bfcfb8fda7448835bbc55",
   "results": {
@@ -209,17 +209,15 @@
     "checkout": {
       "baseline_files_checked": 5461,
       "unexpected_changed_or_missing": [],
-      "unexpected_added": [],
-      "head_unchanged": true
+      "unexpected_added": []
     },
     "primary": {
       "baseline_files_checked": 6527,
       "unexpected_changed_or_missing": [],
-      "unexpected_added": [],
-      "head_unchanged": true
+      "unexpected_added": []
     },
-    "primary_status_unchanged": true,
-    "prior_metadata_bytes_preserved": true,
+    "primary_head_and_status_unchanged": true,
+    "prior_note_now_bytes_preserved": true,
     "index_empty": true,
     "diff_check": "PASS"
   },
@@ -247,5 +245,29 @@
     "trees_equal": true,
     "reason": "Avoid reintroducing previously squashed ZER-18 history"
   },
-  "live_evidence_independent_review": "READY; actual recorded reply replayed offline, no new request"
+  "live_evidence_independent_review": "READY; actual recorded reply replayed offline, no new request",
+  "issue_done": true,
+  "remote_ci": "18_SUCCESS_ONE_EXPECTED_SKIP",
+  "merge": "093e924000861da3096185427994d9ea736df36d",
+  "completedAt": "2026-10-28T14:27:57.168Z",
+  "publication_receipt": "publication.json",
+  "closing_ledger_local_unpublished": true,
+  "offline_preservation_checkpoint": {
+    "checkout": {
+      "baseline_files_checked": 5461,
+      "unexpected_changed_or_missing": [],
+      "unexpected_added": [],
+      "head_unchanged": true
+    },
+    "primary": {
+      "baseline_files_checked": 6527,
+      "unexpected_changed_or_missing": [],
+      "unexpected_added": [],
+      "head_unchanged": true
+    },
+    "primary_status_unchanged": true,
+    "prior_metadata_bytes_preserved": true,
+    "index_empty": true,
+    "diff_check": "PASS"
+  }
 }

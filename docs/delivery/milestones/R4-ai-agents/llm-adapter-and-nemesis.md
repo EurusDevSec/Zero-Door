@@ -2,6 +2,10 @@
 
 [Runtime-04](../../../evidence/ZER-19/runtime-04/README.md) và review độc lập xác nhận AC02/03 trong phạm vi SQLi-only:1inference gpt-6-luna/216+26tokens/3.211s/0.0000346USDestimate; observation→LLMplan→validate→executor→result,1benign-apparel send200/0restrictedRows,3HTTP200/1TCPdenied,MAX_ROUNDS1. CleanupCLEAN:namespace và2topic absent,sharedspec/UID/restart giữ nguyên,3PVCBound. AC01 dùng ZER48/PR34;132Python+37Bash kiểm sản phẩm và44helper kiểm offline đã đạt. 9productpins và43runtimepins khớp. Hoàng duyệt publication có điều kiện tại [gói](../../../evidence/ZER-19/publication-package.md); commit/PR/CI/review/merge và ownerconditionalacceptance còn là gate trước Done. Giữ raw01–03 NOT_MET/UNKNOWN; không formal benchmark/healing/KPI/G3/G4/live-cancel claim, không thêm lab/model/issue khác.
 
+## ZER-48 — published, AC01 accepted — 28/10/2026
+
+[PR34](https://github.com/EurusDevSec/Zero-Door/pull/34) merge093e924,18CIjobs đạt, independent reviewREADY exacthead62d637b/40files/source5pins; mergetree khớp. Hoàng conditionalacceptance đủgate; Linear đọc lạiZER48Done/AC01checked. [Receipt](../../../evidence/ZER-48/publication.json) giữ actual1call/162+22tokens/4.625s/0.0000272USDestimate,144testlượt/review/hash/CI/provenance. Khônglab/deploy/nextissue. ParentZER19AC02/03 chưa được đóng; consumerintegration/G3/G4/KPI/end-to-end giữ riêng. Dirtyhandoff/queue/R3/16/17/18/primaryR nguyên; closingledger local, technicalevidence đã merge. Checkpoint dưới là lịch sử.
+
 ## ZER-48 — live adapter verified, đang publication — 28/10/2026
 
 Hoàng duyệt toàn bộ gói hoàn tất. [Live receipt](../../../evidence/ZER-48/live-receipt.json):1call/1attempt, NORMAL/health01,162+22tokens,4.625s,0.0000272USDestimate; source5pins và trace joins khớp, không retry/lab/deploy.144test lượt+review READY offline; review live evidence đã đối chiếu schema/model/usage/IDs/caps. **AC01 kỹ thuật đủ; chưa Done trước remoteCI/review/merge và acceptance.**
@@ -15,6 +19,52 @@ Hoàng đổi người thực hiện từ Claude sang Codex và yêu cầu làm 
 AC01 **chưa đủ Done** vì mới OFFLINE_SIMULATED;0provider/lab calls, chưa publication/Linear write. [Gói hoàn tất chờ duyệt](../../../evidence/ZER-48/completion-proposal.md) gồm đúng1inference lành tính/1attempt/256output/20s timeout/25s call/30s overall,0.005USDreservation-estimate và publication có điều kiện nếu đủ gate. Không tự thử lại hoặc mở issue tiếp theo. Hướng dẫn giao Claude dưới đây là checkpoint lịch sử; Codex đã tiếp nhận theo yêu cầu mới.
 
 Exact file/action allowlist và hash: [verification](../../../evidence/ZER-48/verification.json), [source pins](../../../evidence/ZER-48/source-hashes.json). Code5paths, evidenceZER48, prefixnote/NOW; metadata gói mới không cuốn dirty trước. Graph/PDG không đủ, source/direct probes được dùng; G3 vẫnNOT_VERIFIED, không G4/KPI/end-to-end claim. Thông báo một lần qua app đã được đặt theo yêu cầu Hoàng, không bảo đảm đánh thức khi thiết bị ngủ.
+
+<a id="goi-giao-claude-zer-48"></a>
+
+## Gói giao Claude — chỉ ZER-48, 28/10/2026
+
+Hoàng yêu cầu Codex lấy các issue kế tiếp để Hoàng giao Claude làm; đây là gói thực hiện đầu tiên, không phải lệnh đã gửi sang phiên Claude. Codex đã kết thúc phần ghi tài liệu chuẩn bị, không sửa code. Claude tiếp nhận một writer trên checkout này; Codex review khi Hoàng mang kết quả về. Các issue sau nằm ở [hàng đợi R4](README.md), không tự mở cùng lúc.
+
+### Outcome và AC sống
+
+[ZER-48 — Dựng LLM adapter và trace dùng chung](https://linear.app/zero-door/issue/ZER-48/dung-llm-adapter-va-trace-dung-chung), parent ZER-19; project f6343559-080f-465f-aa7a-eda6074de51f, team865d41a7-ef26-474c-a9f8-36e781569fc8. Read-back 2026-10-28 13:02:31 UTC. Prerequisite ZER-36/37 đều Done. Tại lúc chuẩn bị, ZER-48 vẫn Backlog: gói tài liệu chưa phải thực hiện hay Ready/Done acceptance.
+
+> AC-01 (R4-T01-S01): Dựng adapter async dùng chung: schema, model/prompt version, usage, timeout. Interface và trace thật; quota/cost được cộng theo run.
+
+Giữ AC này đầy đủ. ZER-48 chỉ cung cấp AC01 cho parent; không tự nghiệm thu Nemesis AC02/03, Gaia, Hephaestus hoặc G3/G4. R0 đã chứng minh backend riêng, chưa chứng minh adapter R4 mới.
+
+### Checkout, tài liệu bắt buộc và scope
+
+Làm tại C:/Users/ACER/.codex/worktrees/zer-46-publication/zero_door. HEAD đọc lại 0b72eddff03e86fea0d19ac593da34c59479aaaa; tree tương ứng main merge33001a34e4e0283fee4c2b710ab3abb4a4bd0a94. Đây là checkpoint, Claude phải kiểm HEAD/dirty hiện tại trước sửa; không chạy trên primary R còn mã cũ/dirty.
+
+Đọc theo thứ tự:
+1. AGENTS.md tại checkout; [agent safeguards primary](R:/_Projects/Eurus_Workspace/zero_door/docs/runbooks/agent-safeguards.md) bắt buộc kể cả sau mất context.
+2. docs/delivery/README.md, NOW.md, WORKFLOW.md; .agent/rules/CONTEXT.md và .agent/workflows/session_memory.md chỉ làm ngữ cảnh, xác minh với Git/source.
+3. [SCOPE primary — quyết định SQLi-only28/10](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/SCOPE.md), note này và AC sống ZER-48/ZER-19 qua named connection linear_zero_door. Không dùng connector S-cool; thiếu công cụ không là lý do thay auth/tokens. Nếu không đọc live được, nêu rõ đang dùng snapshot ngày trên.
+4. docs/evidence/ZER-36/{README.md,verification.md,live-receipt.json,retest.json}; infrastructure/scripts/verify-llm-backend.py và .sh; docs/evidence/ZER-37/ và agent-orchestrator/event_pipeline/contract.py cho trace/schema. Chỉ mở dữ liệu liên quan, không dump raw thư mục hoặc credentials.
+5. docs/evidence/R3-G3/README.md để giữ ranh giới component/integration.
+
+Chỉ dùng Bash cho terminal. Giữ nguyên toàn bộ dirty ZER-16/17/18, R3-G3, NOW và primary R; không reset/checkout/stage tất cả hoặc copy code primary sang đây. Khi cần nhánh/checkout, kiểm current refs và ownership trước, không làm mất dirty work. Không index refresh nặng chỉ để có graph đẹp; graph đang trỏ primary cũ/incomplete, dùng source trực tiếp khi graph không đáp ứng.
+
+Trước edit, Claude ghi exact file/action allowlist và hashes vào phạm vi phiên trong note này. Vùng ứng viên: helper adapter nhỏ dùng chung trong agent-orchestrator/, tests adapter/consumer trực tiếp, dependency/Docker COPY chỉ khi adapter thật sự cần, docs/evidence/ZER-48/, note này và checkpoint NOW. Chọn đường dẫn/module cụ thể sau đọc mã; đây không phải quyền sửa mọi agent/CI hoặc đại tu kiến trúc. Không bật executor, sửa writer/fixture/guard hoặc thay raw cũ cho ZER-48.
+
+### Gói thực hiện đủ để review
+
+- Tận dụng backend/interface/giới hạn đã chọn ở R0 và contract R1. Xây adapter async nhỏ, injectable transport/clock cho kiểm offline; không framework agent/RAG/model mới. CLI probe R0 không tự trở thành async adapter hay bằng chứng integration.
+- Validate cấu trúc đầu vào/đầu ra, refusal/incomplete/malformed/thiếu evidence; backend/model/prompt/config version có provenance. Không bịa immutable revision, request ID, usage hoặc trace provider không trả.
+- Trace join được theo run/trial/incident/call phù hợp contract; tách kết quả LLM, RULES fallback và UNKNOWN. Không dùng field tự khai để vượt source/auth boundary; không ghi key/header Authorization/cookie vào argv/log/artifact.
+- Giới hạn timeout/deadline, attempts, cancel và run call/token/cost budget; retry không vượt trần và không nhân retry SDK với wrapper. Không retry auth/quota/budget/refusal chỉ để lấy PASS. Accounting theo run, kể cả failed/timeout attempt; usage không biết giữ UNKNOWN, không coi bằng0 hoặc suy hết quota từ một header.
+- Test offline hành vi thật ở ranh giới: async không chặn luồng khác; schema/refusal/incomplete; timeout/cancel;429 tạm thời so với hard quota; bounded attempts và exhausted budget; nhiều call cộng usage/budget; trace/version/join; thiếu usage và secret redaction. Dùng fake transport hoặc loopback server do test sở hữu, không tự gọi provider/Kafka/Kubernetes hoặc lab. Không nhân test để tăng số lượng.
+- Tự review source và consumer/import/packaging trực tiếp, sửa gom finding rồi retest phần ảnh hưởng. Chạy trên dependency pin hiện hành phù hợp, không tự cài model/dependency toàn máy. Test fixtures/mock phải mang nhãn offline, không gọi là inference thật.
+
+Phần code/test/offline trong gói được Hoàng giao Claude sau khi nhận prompt: làm xuyên suốt, không hỏi lại sau từng sửa nhỏ. Với model/lab/publication, chỉ thực hiện khi có quyền cụ thể tương ứng còn hiệu lực. Quyền probe R0 đã dùng và quyền publication R3 không tự cho phép lượt mới. Nếu chưa có quyền inference, hoàn tất code/test/review offline trước, rồi chuẩn bị **một gói xác minh adapter mới** có model/endpoint, số call/attempt/token, thời lượng/deadline, accounting/stop và cleanup cụ thể để Hoàng duyệt; không gửi request thử hoặc đòi lỗi429/provider outage thật. Không cần Kubernetes hoặc SQLi load cho xác minh adapter nếu AC không đòi hỏi.
+
+### Bàn giao và điểm dừng
+
+Bàn giao một gói: HEAD/base/dirty và allowlist, diff/source hashes, AC → case → expected/actual/verdict, lệnh/log kiểm, initial failures và fixes/retest, trace mẫu đã che bí mật, số gọi model thật (0 nếu chưa được phép), giới hạn còn lại. Lưu evidence ZER-48 và handoff trong note này, NOW chỉ trỏ next action; không tạo các file handoff mới sau mỗi checkpoint.
+
+**Offline đạt chưa đủ Done cho AC có trace thật.** Receipt inference lịch sử R0 không thay lượt qua adapter mới. Không tự claim G3/G4/end-to-end/KPI hoặc chọn checkpoint trung gian làm PASS. Nếu bị chặn, kết luận đúng nguyên nhân/phần đã xong/phần thiếu trong một gói; không tự retry lab/model. Publication/CI/review/merge/Hoàng acceptance theo WORKFLOW trước Done, trong quyền được giao. Kết thúc riêng ZER-48; không tự mở ZER-19/49/50 hoặc chuyển cả hàng đợi sang In Progress.
 
 # Issue — LLM adapter chung và Nemesis
 
