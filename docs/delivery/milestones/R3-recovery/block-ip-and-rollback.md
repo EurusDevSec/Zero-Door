@@ -1,5 +1,11 @@
 # Issue — Block IP thực thi được và rollback đúng phiên bản
 
+## Phạm vi hiện hành và bước kế tiếp — 28/10/2026
+
+Theo [SCOPE](../../SCOPE.md), ZER-17 chỉ block IP/TTL/benign cho SQLi; giữ yêu cầu nguồn R3-T02-S01/S02. ZER-47/R3-T02-S03/S04 chuyển bổ sung, chưa đạt rollback. **Gói tiếp theo ZER-46:** audit source/contract từ trusted IP/anti-spoof và private fixture đã nghiệm thu; xác định enforcement point chặn đúng nguồn mà không chặn Traefik/benign. Chốt allowlist source/test và runtime envelope trước triển khai; chưa có quyền chạy probe, thay policy/restart hoặc gọi healer/model từ lượt đổi scope. Không lặp SQLi executor đã đủ evidence. Thực hiện/review/sửa/retest trọn gói, một issue tại một thời điểm; không dùng deadline để bỏ TTL, persistence/restart hoặc cleanup.
+
+Phạm vi phiên thu hẹp: HEAD9567830020954bf3f30fd5a74240747be0c8ec1c, branch zer-42-bounded-sqli; dirty giữ nguyên ngoài12file delivery trong scratch/scope-sqli-20261028/intake.json. Chỉ docs + Linear scope/state/dependency; không lab/code/Git publication. AC live đọc cùng parent/sub-issue ngày28/10; source/evidence hiện có chưa đủ để gọi ZER-46 Ready/Done.
+
 [Milestone R3](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R3-recovery/README.md) · [Checkpoint](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/NOW.md)
 
 **Issue Linear:** [ZER-17](https://linear.app/zero-door/issue/ZER-17/block-ip-thuc-thi-djuoc-va-rollback-djung-phien-ban). Nguồn đối chiếu: `R3-T02`. Ghi chú này giữ yêu cầu kỹ thuật và bàn giao; AC/trạng thái/lịch hiện hành đọc issue Linear.

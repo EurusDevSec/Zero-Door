@@ -1,5 +1,9 @@
 # Issue — DDoS L7 và cạn tài nguyên đúng mục tiêu
 
+## Handoff đổi phạm vi — 28/10/2026
+
+Hoàng yêu cầu dừng ZER-43 và chuyển ZER-14/43/44/45 cùng ZER-15 sang bổ sung theo [SCOPE](../../SCOPE.md). Không thực hiện phiên chẩn đoán 60 phút từng đề xuất; mọi proposal/runtime phía dưới là lịch sử, không cấp quyền chạy mới. Giữ runtime07 AC NOT_MET, resource rollback đã kiểm nhưng overall cleanup INCOMPLETE do business0/3. Không thay raw evidence, không mở thêm DNS/CPU/load. Gói này chỉ sửa tài liệu và metadata Linear, chưa commit/push/merge.
+
 [Milestone R2](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R2-chaos-scenarios/README.md) · [Checkpoint](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/NOW.md)
 
 **Issue Linear:** [ZER-14](https://linear.app/zero-door/issue/ZER-14/ddos-l7-va-can-tai-nguyen-djung-muc-tieu). Nguồn đối chiếu: `R2-T02`. Ghi chú này giữ yêu cầu kỹ thuật và bàn giao; AC/trạng thái/lịch hiện hành đọc issue Linear.

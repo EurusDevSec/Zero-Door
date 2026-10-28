@@ -1,5 +1,9 @@
 # Milestone R4 — Tác tử và LLM
 
+## Scope28/10 — LLM trên SQLi
+
+Theo [SCOPE](../../SCOPE.md), giữ adapter/trace LLM thật cho ba tác tử, guard/fallback và B0/B1/B2 trên SQLi + C0; không vector khác. ZER-22 xử lý bằng quyết định không giữ claim RQ2, không xây B3. Không khẳng định ưu thế multi-agent hoặc chẩn đoán nhiều loại sự cố từ một fixture. Đọc AC sống đã thu hẹp, không suy Done từ việc đổi scope.
+
 [Tổng quan](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/README.md) · [Checkpoint](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/NOW.md)
 
 ## Điều kiện nghiệm thu tích hợp

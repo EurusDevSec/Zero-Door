@@ -1,5 +1,9 @@
 # Milestone R2 — Ba kịch bản Chaos
 
+## Scope28/10 — SQLi-only
+
+Theo [SCOPE](../../SCOPE.md), G2 của đợt thu hẹp chỉ đánh giá effect/route/IP/benign/guard/cleanup SQLi trên fixture đã duyệt; không phát lại để tái tạo các AC đã nghiệm thu. ZER-14/15/43/44/45 chuyển bổ sung, giữ AC chưa đạt. ZER-13/41/42 Done là bằng chứng đầu vào; vẫn phải đối chiếu tích hợp đúng profile trước kết luận gate, chưa tự đánh G2 PASS trong lượt đổi scope. Gate ba-vector nguồn dưới đây không được báo đã đạt.
+
 [Tổng quan](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/README.md) · [Checkpoint](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/NOW.md)
 
 ## Điều kiện nghiệm thu tích hợp

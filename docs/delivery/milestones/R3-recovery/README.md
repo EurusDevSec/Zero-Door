@@ -1,5 +1,9 @@
 # Milestone R3 — Phục hồi và block IP
 
+## Scope28/10 — containment SQLi
+
+Theo [SCOPE](../../SCOPE.md), giữ block IP/TTL/gỡ chặn/benign ZER-17/46, state và probe độc lập ZER-16, bounded consumer/retry/restart/missing ZER-18. Scale/HPA/multi-replica/PodKill và bad-release rollback ZER-47 chuyển bổ sung. G3 hiện hành cần bằng chứng đúng toàn bộ phần còn giữ; API_ACCEPTED không là RECOVERY_VERIFIED. Gate tổng nguồn bên dưới là lịch sử, không được báo đã đạt.
+
 [Tổng quan](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/README.md) · [Checkpoint](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/NOW.md)
 
 ## Điều kiện nghiệm thu tích hợp

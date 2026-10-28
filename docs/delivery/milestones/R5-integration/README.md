@@ -1,5 +1,9 @@
 # Milestone R5 — Tích hợp và pilot
 
+## Scope28/10 — end-to-end và pilot SQLi
+
+Theo [SCOPE](../../SCOPE.md), ZER-23 chỉ SQLi/C0, benign/failure/stop/cancel/cleanup; ZER-24 giữ pilot, protocol và tái tính, không War Game4h (ZER-54 bổ sung). Giữ B0/B1/B2/BM theo protocol, bỏ B3/claim RQ2, khóa số lặp trước formal. G5 vẫn yêu cầu core/phép đo hợp lệ và bàn giao dataset/runbook; không lấy run ngắn thay uptime99.9% hoặc PASS4h.
+
 [Tổng quan](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/README.md) · [Checkpoint](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/NOW.md)
 
 ## Điều kiện nghiệm thu tích hợp

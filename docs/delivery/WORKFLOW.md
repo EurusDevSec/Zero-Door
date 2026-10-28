@@ -1,5 +1,7 @@
 # Cách làm việc và nghiệm thu
 
+**Điều chỉnh phạm vi 28/10/2026:** [SCOPE](SCOPE.md) khóa SQLi-only theo yêu cầu Hoàng, thay quyết định ba-vector. Gate/AC hiện hành chỉ tính phần còn giữ; yêu cầu chuyển bổ sung vẫn ghi chưa đáp ứng nguồn, không thành PASS/Done. Trước chọn/giao việc phải đọc quyết định này; không mở lại ZER-43 hoặc gây thêm fault chỉ vì note lịch sử yêu cầu. Quy tắc review/evidence/guard và quyền thực thi không thay.
+
 [Tổng quan](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/README.md) · [Checkpoint](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/NOW.md)
 
 ## Nguồn chuẩn và đơn vị công việc
@@ -16,7 +18,7 @@ Mỗi milestone có gate nghiệm thu tích hợp. Issue có outcome riêng; ch�
 
 ## Bắt đầu và kết thúc một phiên
 
-1. Đọc NOW, issue Linear được giao và đúng ghi chú kỹ thuật. Chỉ mở reference cần thiết; không hydration lại cả repo.
+1. Đầu phiên/sau mất ngữ cảnh, đọc [agent-safeguards](../runbooks/agent-safeguards.md) trước khi lập kế hoạch, review, sửa hoặc vận hành; đọc lại khi hướng dẫn thay đổi. Sau đó đọc NOW, issue Linear được giao và đúng ghi chú kỹ thuật. Chỉ mở reference cần thiết; không hydration lại cả repo.
 2. Ghi ID/URL issue, thời điểm đọc AC, prerequisite thật, HEAD/dirty và phạm vi chính xác gồm file mã, test/probe mới và thao tác. Chưa có issue thì ghi rõ phần chuẩn bị được người dùng cho phép, không tự tuyên bố Ready.
 3. Một bên ghi trên một checkout; bên kia đọc/review. Muốn làm đồng thời cần checkout/file ownership và handoff rõ. Giữ dirty work ngoài scope; không `git add .`.
 4. Kiểm chứng theo hành vi và AC. Bàn giao vào ghi chú issue: revision/dirty diff, command/scenario, time/timezone, môi trường, expected/actual, artifact, giới hạn, phần chưa đạt và next action.
@@ -52,6 +54,18 @@ Ready khi outcome, scope, AC, quyết định bắt buộc, prerequisite, metada
 
 Quan hệ blocked-by phải là prerequisite contract/evidence thật, không do thứ tự milestone/ngày hay cùng người làm. Bản nháp event contract không cần chờ lab/LLM; sửa consumer chờ contract khóa. B3 và vòng phản biện chỉ phát sinh khi điều kiện tương ứng có thật.
 
+## Chọn issue tiếp theo và kiểm gate milestone
+
+Trước khi đề xuất hoặc giao gói kế tiếp, đọc gate của milestone đang làm và rà các issue còn mở trong milestone đó trên Linear. Với từng nhóm còn thiếu, phân biệt: chưa có đầu ra; đã có evidence nhưng thiếu review/nghiệm thu; metadata chưa phản ánh công việc; hoặc đang chờ quyết định/quyền. Không chọn việc chỉ vì nó tiêu thụ đầu ra vừa hoàn thành, số issue liền nhau hoặc nằm sẵn trong NOW.
+
+- Mặc định ưu tiên khép các khoảng trống của milestone hiện tại theo phụ thuộc thật và chỉ đạo mới nhất của Hoàng. Nếu một nhánh bị chặn, tiếp tục phần độc lập còn lại; không tự bỏ cả milestone hoặc làm lại bằng chứng đã đủ chỉ để bảng trạng thái đẹp hơn.
+- Đọc AC và contract của issue được chọn **cùng issue cha**, rồi đối chiếu prerequisite liên quan. `blockedBy` rỗng ở sub-issue hoặc trạng thái `Todo` không thay cho kiểm Ready; parent có thể giữ yêu cầu ngữ nghĩa mà sub-issue chưa lặp lại. Nêu thiếu sót mapping nếu có, không tự sửa relations ngoài quyền.
+- Tách **soạn nháp độc lập**, **khóa/nghiệm thu thiết kế**, và **triển khai/chạy thật**. Một bản nháp được phép chuẩn bị sớm không tự được nâng thành ưu tiên chính, contract đã khóa hoặc quyền triển khai. Ví dụ event/evidence cần cả định nghĩa KPI và ranh giới ground truth/đối chứng; thiếu vế sau thì chỉ được ghi đề xuất còn mở.
+- Chuyển trọng tâm sang milestone sau cần đối chiếu gate hiện tại với evidence và kết luận nghiệm thu; không suy gate đạt từ số issue Done hoặc phần trăm tiến độ. Nếu Hoàng chọn chuẩn bị song song trước gate, ghi rõ phạm vi draft, phần còn mở của milestone hiện tại và điều chưa được phép khóa/thực thi. Không tạo dependency cứng giả chỉ từ thứ tự R0/R1.
+- Kết luận ngắn trước giao việc: ưu tiên nào, vì sao ưu tiên hơn các phần còn mở, prerequisite đã đủ ở mức nào và đầu ra/phạm vi được thực hiện. Chi tiết lưu ở ghi chú issue; NOW chỉ trỏ quyết định hiện hành. Không cần dựng thêm board/checklist phê duyệt cho mỗi lượt.
+
+**Bài học audit ngày 18/10/2026:** sau ZER-32, chuỗi “ZER-37 → ZER-38” chỉ mô tả consumer của định nghĩa KPI, chưa là quyết định ưu tiên đã rà toàn R0. ZER-9 còn yêu cầu đầu ra ZER-8 về ground truth/đối chứng; quyền chuẩn bị draft ZER-37 trước lab/LLM không thay điều kiện đó. Phải rà source ledger, nghiệm thu lab, backend LLM và RQ theo G0 trước khi đề xuất chuyển trọng tâm. Không dùng bài học này để phủ nhận nghiệm thu tài liệu ZER-32 hoặc bắt mọi bản nháp phải chờ toàn bộ R0.
+
 ## Done và gate
 
 Issue sửa mã chỉ Done khi **review + kiểm chứng + merge + Hoàng chấp nhận**. Đây là điều kiện nghiệm thu, không cấp quyền commit/push/merge. Evidence phải khớp revision cuối; sửa mã sau review thì kiểm tra lại phần bị ảnh hưởng và consumer liên quan.
@@ -64,7 +78,7 @@ Milestone cần bằng chứng tích hợp riêng, không đóng vì tất cả 
 
 - Đường thật: attack effect → Gaia detect → transport → healer action → probe nghiệp vụ độc lập. Inject alert chỉ là kiểm tra thành phần.
 - Tách API_ACCEPTED, ACTION_COMPLETED và RECOVERY_VERIFIED. FAILED/PARTIAL/timeout/missing không thành recovery hay uptime 100%.
-- Ba vector, scale up/down, block IP/benign traffic, rollback release tốt và cleanup/restart/HPA cần evidence phù hợp scope.
+- Phạm vi hiện hành SQLi-only cần effect, block IP/benign traffic/TTL, cleanup và restart liên quan có evidence thật. Ba-vector/scale/rollback/HPA nguồn đã chuyển bổ sung theo SCOPE28/10; không ghi đã đạt hoặc tự phục hồi chúng vào hàng đợi.
 - Tách legacy/pilot/formal; giữ mọi failure, ground truth boundary, model/prompt/config/version, usage/cost và đối chứng. Không bắt AI thắng để báo cáo đạt.
 - Test/QA theo thay đổi thực tế; không nhân ma trận tenant/browser hoặc bộ checks S-cool không liên quan.
 

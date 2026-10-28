@@ -1,5 +1,9 @@
 # Thiết kế nghiên cứu và đối chứng
 
+## Phạm vi đánh giá hiện hành — 28/10/2026
+
+Theo [SCOPE](../SCOPE.md), chỉ SQLi fixture C5 và đối chứng lành tính C0/control hiện có; không thêm vector/payload hoặc tải C1–C4. Giữ B0/B1/B2 và BM theo protocol/cam kết, cùng dữ liệu/guard; không B3 và không giữ claim RQ2 về ưu thế chia vai trò. RQ1 thu hẹp thành đo kết quả containment, hành động đúng/thừa, thời gian và cost của LLM so với rules/controller trên fixture này; RQ3 về guard/fallback trong cùng phạm vi. Không còn claim phân biệt triệu chứng nhiều nguyên nhân. Ngưỡng/mẫu số/failure/khóa protocol trước formal vẫn bắt buộc; không đủ mẫu thì kết luận giới hạn tương ứng. Phần sau là thiết kế ba-vector nguồn để truy vết, không là scope thực thi mới và không chứng minh đã đáp ứng thuyết minh gốc.
+
 [Phạm vi](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/SCOPE.md) · [Tổng quan](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/README.md)
 
 ## Giá trị nghiên cứu và cách chứng minh
