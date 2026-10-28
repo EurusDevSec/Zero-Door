@@ -212,3 +212,16 @@ Giới hạn:7BoutiqueHTTP không đạt business; originalaggregateINCOMPLETE g
 ### ZER-46 publication đã khép — 28/10/2026
 
 PR #31: https://github.com/EurusDevSec/Zero-Door/pull/31 ; merge6bf7d558d569b75af8d85ab108984d1ecd96623d,18CIjobsđạt, independentpublicationreviewREADY. Merge tree khớp head73ebead;12sourcepins/1796evidenceblobs giữ byte. Hoàng duyệt publication và đóngDonekhiđủgate; Linear read-back Done/AC01+02checked. Canonical runtime09 và publication.json dưới docs/evidence/ZER-46/. Không chạy thêm lab hoặc mở issue tiếp; parentZER17riêng/BoutiqueNOT_MET/không KPI,LLM,end-to-endPASS. PrimaryHEAD9567830 cùng unrelateddirtywork giữ nguyên; publication ở checkout/branchriêng.
+
+### ZER-17 — đối chiếu đủ AC cha, 28/10/2026
+
+Hoàng giao tiếp tục riêng ZER-17. [Ma trận AC→evidence](../../../evidence/ZER-17/README.md) đối chiếu AC01/02 sống trên Linear với source/runtime09 của PR31 đã merge6bf7d55. Checkout publication HEAD73ebead/branchzer-46-containment-evidence, tracked tree sạch trước phiên; scope/hash trước sửa tại scratch/zer17/scope.json. Chỉ sửa evidence ZER17, note này và NOW; không ứng dụng/test/lab/model/Git publication, không tác động primaryR.
+
+Kiểm lại1795artifact SHA256,12source pins,324raw receipt thành công và29HTTP/access joins; merge tree khớp head đã review. K3s node-args/controller hook, trusted IP/anti-spoof, blockA/benignBCRUD trước-sau fixture/writer restart, TTL180/replay/expiry và API+mount+namespaceUID+actual writer cleanup đủ AC01/02. Endpoint reset409, order reset không xóa policy; runner cleanup pin ownership/UID/scope/CAS, TTL độc lập. Dùng lại review độc lập/CI/merge của đúng source, không tạo thêm review hoặc runtime giả.
+
+Kết luận kỹ thuật: đủ hai AC hiện hành, chưa tự Done; chờ Hoàng acceptance riêng issue cha. Boutique NOT_MET/aggregate cleanup INCOMPLETE giữ nguyên; không production/KPI/LLM/end-to-end PASS. Rollback/scale/HPA ngoài đợt SQLi vẫn chưa nghiệm thu. ZER16/18 và gateR3 còn riêng; không mở issue kế tiếp trong gói này.
+
+
+### ZER-17 — owner acceptance và read-back hoàn tất — 28/10/2026
+
+Hoàng chấp nhận trực tiếp: “Chấp nhận nghiệm thu ZER-17 và chuyển Done”. Linear read-back Done tại 2026-10-28T09:51:50.797Z, AC01/02 checked; AC03/04 bổ sung vẫn unchecked. [Receipt](../../../evidence/ZER-17/verification.json) và [ma trận](../../../evidence/ZER-17/README.md) đã cập nhật. Không thêm mã/lab/Git publication, không đổi evidence ZER46 hoặc primaryR. ZER16/18 và gateR3 còn riêng; chưa mở issue kế tiếp.
