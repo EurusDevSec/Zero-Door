@@ -1,3 +1,7 @@
+## Nghiệm thu và publication hoàn tất — 28/10/2026
+
+[PR32](https://github.com/EurusDevSec/Zero-Door/pull/32) đã merge `2f489e61c38a33c2d5cce03580e0462df84dd206`;18CI jobs đạt, review độc lập READY trên đúng head, merge tree khớp head review. Hoàng đã duyệt publication và conditional acceptance; Linear ZER16 đã đọc lại Done tại 2026-10-28T10:29:25.198Z, AC01 checked. [Publication receipt](publication.json) giữ gate/commit/review/CI. Không có thêm lab hoặc deployment; production observer/consumer/LLM/end-to-end/KPI và gateR3 không được chấp nhận. BoutiqueNOT_MET giữ nguyên. Báo cáo component và toàn bộ raw/source provenance dưới đây được giữ; các checkpoint chờ publication bên dưới là lịch sử.
+
 ## Publication đã được Hoàng duyệt — 28/10/2026
 
 Hoàng duyệt publication ZER-16 và Done khi đủ gate; [authorization](publication-authorization.json) giữ exact reply/proposal hash. Đang chuẩn bị commit/PR; remote CI/merge/Done còn chờ, không có thêm lab. Các trạng thái PREPARED/NOT_AUTHORIZED dưới đây là checkpoint trước approval.

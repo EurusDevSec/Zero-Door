@@ -1,10 +1,10 @@
 {
   "at": "2026-10-28T10:14:56.339588+00:00",
   "issue": "ZER-16",
-  "status": "PUBLICATION_AUTHORIZED_PENDING_CI_MERGE",
+  "status": "COMPONENT_ACCEPTED_PUBLISHED_MERGED",
   "base": "6bf7d558d569b75af8d85ab108984d1ecd96623d",
   "branch": "codex/zer-16-recovery-state",
-  "ac01": "COMPONENT_TECHNICALLY_VERIFIED_REVIEWED_PENDING_PUBLICATION_ACCEPTANCE",
+  "ac01": "ACCEPTED",
   "test_runs": {
     "action-state-nemesis": 14,
     "action-state-hephaestus": 14,
@@ -33,9 +33,9 @@
   "index_empty": true,
   "new_lab_requests": 0,
   "new_deployment": false,
-  "remote_ci": "NOT_RUN",
-  "merge": "NOT_DONE",
-  "issue_done": false,
+  "remote_ci": "18_SUCCESS_EXPECTED_PUBLISH_SKIP",
+  "merge": "2f489e61c38a33c2d5cce03580e0462df84dd206",
+  "issue_done": true,
   "graph_pdg_coverage": false,
   "limits": [
     "Derived replay is not historical events",
@@ -44,5 +44,6 @@
     "No formal recovery/production/LLM/end-to-end/KPI/G3 claim"
   ],
   "publication_authorized": true,
-  "conditional_owner_acceptance": "Duyệt publication ZER-16 và Done khi đủ gate"
+  "conditional_owner_acceptance": "Duyệt publication ZER-16 và Done khi đủ gate",
+  "completedAt": "2026-10-28T10:29:25.198Z"
 }
