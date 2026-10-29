@@ -2,6 +2,10 @@
 
 [Gói nghiệm thu chức năng](../../../evidence/ZER-20/README.md): reuse ZER-49/50 đã merge/Hoàng chấp nhận, không tự đóng cha từ child Done.63 existing tests (18Gaia+23Healer+22adapter),59subcases PASS trên mỗi dependency pin; JSON/timeout/429/missing/enum/refusal/fallback không tạo action ngoài allowlist hoặc AI success giả. Lỗi harness socketpair Windows ban đầu giữ nguyên; đã sửa riêng harness và chạy lại, không sửa product. HEADa917843/branchzer-20-gaia-hephaestus-acceptance; 38dirtyhash cũ giữ nguyên,0provider/lab/build/publication/Linearwrite. Review độc lập READY_PARENT_FUNCTIONAL_ACCEPTANCE, không còn blocker kỹ thuật. Next: xin Hoàng nghiệm thu/publication/đóng riêng ZER-20 theo gate. Không claim tích hợp SQLi/G3/G4/H/KPI. Checkpoint dưới là lịch sử.
 
+## ZER-50 — đã xuất bản và khép gói — 29/10/2026
+
+[PR #37](https://github.com/EurusDevSec/Zero-Door/pull/37) merge a917843ff38e6a207539d98c9ba46e4f7f688eaa; CI 18/18 PASS trên head ac76128a0522120c0f74e629d39b85d1d48f7d47, review cuối APPROVE. Hoàng đã chấp nhận kết quả; Linear Zero Door đọc lại ZER-50 Done. [Receipt đóng phiên](../../../evidence/ZER-50/publication.json) là checkpoint sau merge; không chạy thêm lab/model, không đóng issue cha hoặc gate nghiên cứu.31dirtyhash ngoài phạm vi và2dirtysuffix cũ giữ nguyên. Checkpoint dưới là lịch sử.
+
 ## ZER-50 — runtime chức năng đạt, chờ publication — 29/10/2026
 
 [Raw/review/evidence](../../../evidence/ZER-50/runtime-01/README.md): một lượt được Hoàng duyệt,2modelcalls/9HTTP/2TCP/1dispatch/1replace;C0NO_ACTION/BENIGN4.375s, C1BLOCK_IP2.594s→guard→A403+B200/201/200/200/404→ACTION_COMPLETED/SUCCESS.1513+94tokens/estimate0.0001983USD.78snapshotpins/191rawcommands đã đối chiếu; review độc lập READY_TECHNICAL_FUNCTIONAL_SCOPE.290.735s,ownedprocessesreaped,namespaceabsent/sharedinventorypreserved,CLEAN.0lượt runtime bổ sung. Source/tests trước đó23Healer×2pins+16runner+54regression/baselinePASS. HEAD39d1bb7/branchzer-50-hephaestus-guard;31dirty ngoài2notes giữ nguyên. Next chỉ còn publication/CI/review/merge/Hoàngacceptance; chưa được cấp quyềnpublication/Linear/merge. Không mở parent20/G3/G4/Hrecovery/KPI. Checkpoint dưới là lịch sử.

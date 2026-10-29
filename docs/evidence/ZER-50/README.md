@@ -1,3 +1,7 @@
+# ZER-50 — publication hoàn tất
+
+29/10/2026: Hoàng chấp nhận kết quả chức năng và duyệt publication/conditional merge/đóng riêng ZER-50. [PR #37](https://github.com/EurusDevSec/Zero-Door/pull/37) đã merge lúc 2026-10-29T16:37:54Z, head ac76128a0522120c0f74e629d39b85d1d48f7d47, merge a917843ff38e6a207539d98c9ba46e4f7f688eaa. [CI](https://github.com/EurusDevSec/Zero-Door/actions/runs/40912059166) 18/18 job PASS; final review APPROVE đúng head; Linear Zero Door đọc lại Done. Ghi nhận đóng phiên: [publication.json](publication.json). Raw runtime-01 giữ nguyên; không chạy thêm model/lab;31hash ngoài phạm vi và hai dirty suffix cũ bảo toàn. Đây là nghiệm thu chức năng ZER-50, không đóng parent20/G3/G4/Havailability/KPI. Các checkpoint dưới là lịch sử.
+
 # Current conclusion — technical functional PASS, publication pending
 
 29/10/2026: [native runtime-01](runtime-01/README.md) completed exactly once under direct approval and independently reviewed READY_TECHNICAL_FUNCTIONAL_SCOPE. C0benignNO_ACTION/noAPI;C1BLOCKguard/nativeA403+benignCRUD verified.2modelcalls/9HTTP/2TCP/1dispatch,CLEAN.78snapshotpins/191rawreceipts checked. No extra lab/model required for accepted functional scope. Publication/CI/merge/Hoangacceptance still pending; no Done/parent/G3/G4/Hrecovery claim. The preparation section below records the earlier checkpoint.
