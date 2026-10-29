@@ -1,0 +1,18 @@
+{
+  "verdict": "APPROVE",
+  "head": "26d8c2926fc4042111d3823a8c0b148216b110fb",
+  "reviewer": "/root/zer50_review",
+  "findings": [],
+  "checks": {
+    "paths": 19,
+    "full_files": 17,
+    "owned_note_prefixes": 2,
+    "committed_artifact_hashes": 15,
+    "source_pins": 23,
+    "reused_hashes": 362,
+    "dirty_preserved": 38,
+    "index": "empty",
+    "notes": "prefix plus base; prior dirty suffix excluded"
+  },
+  "scope": "Functional parent acceptance only; CI remains separate merge gate; no tests/model/lab run or external posting during review"
+}

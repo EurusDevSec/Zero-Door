@@ -1,18 +1,57 @@
 {
   "issue": "ZER-20",
-  "timestamp_utc": "2026-10-29T16:59:29.403546+00:00",
-  "state": "OWNER_ACCEPTED_AUTHORIZED_PENDING_PUBLICATION",
-  "owner_reply": "được",
-  "authorization_context": "Direct reply accepting the reviewed parent functional result and approving commit/PR, CI, conditional merge and Done for ZER-20 only.",
-  "owner_acceptance": true,
-  "commit_push_pr": true,
-  "merge_if_ci_and_final_review_pass": true,
-  "linear_done_after_merge": true,
-  "base": "a917843ff38e6a207539d98c9ba46e4f7f688eaa",
-  "branch": "zer-20-gaia-hephaestus-acceptance",
+  "timestamp_utc": "2026-10-29T17:13:34.206732+00:00",
+  "state": "DONE_OWNER_ACCEPTED_PUBLISHED_MERGED",
+  "pr": "https://github.com/EurusDevSec/Zero-Door/pull/38",
+  "head": "26d8c2926fc4042111d3823a8c0b148216b110fb",
+  "merge": "a593885e15dc474b83590c4dcf1b214395492fcf",
+  "merged_at": "2026-10-29T17:12:35Z",
+  "ci": {
+    "run": 40917071733,
+    "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40917071733",
+    "conclusion": "success",
+    "passed_validation_jobs": 18,
+    "ghcr_publish": "skipped on PR by existing workflow",
+    "initial_attempt": "failure: one pre-existing controller-claim assertion; sibling pin cancelled by matrix fail-fast",
+    "rerun": "one failed/cancelled-jobs rerun at the same commit; final CI outcome is the merge gate",
+    "cause_limit": "Consistent with existing fake-time boundary; exact root cause not proven without raw trial timestamps."
+  },
+  "final_review": {
+    "verdict": "APPROVE",
+    "head": "26d8c2926fc4042111d3823a8c0b148216b110fb",
+    "reviewer": "/root/zer50_review",
+    "findings": [],
+    "checks": {
+      "paths": 19,
+      "full_files": 17,
+      "owned_note_prefixes": 2,
+      "committed_artifact_hashes": 15,
+      "source_pins": 23,
+      "reused_hashes": 362,
+      "dirty_preserved": 38,
+      "index": "empty",
+      "notes": "prefix plus base; prior dirty suffix excluded"
+    },
+    "scope": "Functional parent acceptance only; CI remains separate merge gate; no tests/model/lab run or external posting during review"
+  },
+  "linear_readback": {
+    "id": "ZER-20",
+    "uuid": "df291dfe-cc06-4e8c-81ad-4debed8470b4",
+    "url": "https://linear.app/zero-door/issue/ZER-20/gaia-va-hephaestus-co-quyet-djinh-llm-djuoc-gioi-han",
+    "status": "Done",
+    "statusType": "completed",
+    "completedAt": "2026-10-29T17:13:19.084Z",
+    "projectId": "f6343559-080f-465f-aa7a-eda6074de51f",
+    "teamId": "865d41a7-ef26-474c-a9f8-36e781569fc8"
+  },
+  "owner_acceptance": "Direct reply được approving reviewed parent functional result and conditional publication/closure package.",
   "extra_model_lab_runs": 0,
-  "scope": "Parent functional AC acceptance only; no integrated SQLi/G3/G4/H/KPI claim.",
-  "independent_review": "independent-review.md",
   "preserved_dirty_paths": 38,
-  "credential_pattern_scan_hits": 0
+  "preserved_note_suffixes": true,
+  "product_changes": 0,
+  "limits": [
+    "Parent functional acceptance; child component evidence reused.",
+    "No integrated SQLi/Gaia/Kafka/Healer run, G3/G4, H availability or KPI claim."
+  ],
+  "record_boundary": "Local post-merge closure receipt; committed publication.json records pre-commit owner approval. External PR/CI/Linear readback supports closure."
 }

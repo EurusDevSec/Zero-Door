@@ -1,3 +1,7 @@
+## ZER-20 — đã xuất bản và nghiệm thu cha — 30/10/2026
+
+[PR #38](https://github.com/EurusDevSec/Zero-Door/pull/38) merge a593885e15dc474b83590c4dcf1b214395492fcf; CI18/18 validation jobs PASS trên head 26d8c2926fc4042111d3823a8c0b148216b110fb; final review APPROVE. Hoàng đã chấp nhận, Linear Zero Door đọc lại ZER-20 Done. [Receipt](../../../evidence/ZER-20/publication.json); không thêm model/lab/product,38dirtyhash/2dirtysuffix cũ giữ nguyên. Không đóng G3/G4/H/KPI hoặc suy thành integrated SQLi. Checkpoint dưới là lịch sử.
+
 ## ZER-20 — đối chiếu AC cha và lỗi/fallback offline — 29/10/2026
 
 [Gói nghiệm thu chức năng](../../../evidence/ZER-20/README.md): reuse ZER-49/50 đã merge/Hoàng chấp nhận, không tự đóng cha từ child Done.63 existing tests (18Gaia+23Healer+22adapter),59subcases PASS trên mỗi dependency pin; JSON/timeout/429/missing/enum/refusal/fallback không tạo action ngoài allowlist hoặc AI success giả. Lỗi harness socketpair Windows ban đầu giữ nguyên; đã sửa riêng harness và chạy lại, không sửa product. HEADa917843/branchzer-20-gaia-hephaestus-acceptance; 38dirtyhash cũ giữ nguyên,0provider/lab/build/publication/Linearwrite. Review độc lập READY_PARENT_FUNCTIONAL_ACCEPTANCE, không còn blocker kỹ thuật. Next: xin Hoàng nghiệm thu/publication/đóng riêng ZER-20 theo gate. Không claim tích hợp SQLi/G3/G4/H/KPI. Checkpoint dưới là lịch sử.

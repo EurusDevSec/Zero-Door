@@ -1,0 +1,1960 @@
+﻿2026-10-29T17:00:16.2037319Z Current runner version: '2.338.0'
+2026-10-29T17:00:16.2055426Z ##[group]Runner Image Provisioner
+2026-10-29T17:00:16.2056107Z Hosted Compute Agent
+2026-10-29T17:00:16.2056496Z Version: 20261021.618
+2026-10-29T17:00:16.2056979Z Commit: 21505ad2541d5be6135ed84fc33697146cf75b8e
+2026-10-29T17:00:16.2057460Z Build Date: 2026-10-21T00:45:21Z
+2026-10-29T17:00:16.2057903Z Worker ID: {91acf615-027a-43a0-807b-517be520c5ad}
+2026-10-29T17:00:16.2058392Z Region: centralus
+2026-10-29T17:00:16.2058761Z Cloud: Azure
+2026-10-29T17:00:16.2059140Z ##[endgroup]
+2026-10-29T17:00:16.2060251Z ##[group]Operating System
+2026-10-29T17:00:16.2060898Z Ubuntu
+2026-10-29T17:00:16.2061332Z 24.04.5
+2026-10-29T17:00:16.2061676Z LTS
+2026-10-29T17:00:16.2062044Z ##[endgroup]
+2026-10-29T17:00:16.2062456Z ##[group]Runner Image
+2026-10-29T17:00:16.2062854Z Image: ubuntu-24.04
+2026-10-29T17:00:16.2063252Z Version: 20261025.353.1
+2026-10-29T17:00:16.2064126Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261025.353/images/ubuntu/Ubuntu2404-Readme.md
+2026-10-29T17:00:16.2065117Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261025.353
+2026-10-29T17:00:16.2065725Z ##[endgroup]
+2026-10-29T17:00:16.2066533Z ##[group]GITHUB_TOKEN Permissions
+2026-10-29T17:00:16.2067846Z Contents: read
+2026-10-29T17:00:16.2068270Z Metadata: read
+2026-10-29T17:00:16.2068679Z Packages: read
+2026-10-29T17:00:16.2069048Z ##[endgroup]
+2026-10-29T17:00:16.2070502Z Secret source: Actions
+2026-10-29T17:00:16.2071310Z Cache mode: write
+2026-10-29T17:00:16.2071828Z Prepare workflow directory
+2026-10-29T17:00:16.2326164Z Prepare all required actions
+2026-10-29T17:00:16.2359402Z Getting action download info
+2026-10-29T17:00:16.4674472Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-10-29T17:00:16.5564291Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-10-29T17:00:16.7448331Z Complete job name: Guard entrypoints on production dependency pins (hephaestus)
+2026-10-29T17:00:16.8012563Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-10-29T17:00:16.8013104Z with:
+2026-10-29T17:00:16.8013363Z   repository: EurusDevSec/Zero-Door
+2026-10-29T17:00:16.8015555Z   token: ***
+2026-10-29T17:00:16.8015804Z   ssh-strict: true
+2026-10-29T17:00:16.8016057Z   ssh-user: git
+2026-10-29T17:00:16.8016317Z   persist-credentials: true
+2026-10-29T17:00:16.8016599Z   clean: true
+2026-10-29T17:00:16.8016857Z   sparse-checkout-cone-mode: true
+2026-10-29T17:00:16.8017158Z   fetch-depth: 1
+2026-10-29T17:00:16.8017412Z   fetch-tags: false
+2026-10-29T17:00:16.8017677Z   show-progress: true
+2026-10-29T17:00:16.8017936Z   lfs: false
+2026-10-29T17:00:16.8018175Z   submodules: false
+2026-10-29T17:00:16.8018436Z   set-safe-directory: true
+2026-10-29T17:00:16.8018777Z   allow-unsafe-pr-checkout: false
+2026-10-29T17:00:16.8019151Z ##[endgroup]
+2026-10-29T17:00:17.0411469Z Syncing repository: EurusDevSec/Zero-Door
+2026-10-29T17:00:17.0413049Z ##[group]Getting Git version info
+2026-10-29T17:00:17.0413664Z Working directory is '/home/runner/work/Zero-Door/Zero-Door'
+2026-10-29T17:00:17.0414438Z [command]/usr/bin/git version
+2026-10-29T17:00:17.0496316Z git version 2.56.0
+2026-10-29T17:00:17.0509474Z ##[endgroup]
+2026-10-29T17:00:17.0519919Z Temporarily overriding HOME='/home/runner/work/_temp/fcc4167c-69a2-4e63-859b-0db015c72746' before making global git config changes
+2026-10-29T17:00:17.0521952Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-29T17:00:17.0523659Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Zero-Door/Zero-Door
+2026-10-29T17:00:17.0569599Z Deleting the contents of '/home/runner/work/Zero-Door/Zero-Door'
+2026-10-29T17:00:17.0572679Z ##[group]Initializing the repository
+2026-10-29T17:00:17.0575896Z [command]/usr/bin/git init /home/runner/work/Zero-Door/Zero-Door
+2026-10-29T17:00:17.0680837Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-10-29T17:00:17.0682039Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-10-29T17:00:17.0683070Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-10-29T17:00:17.0683919Z hint: call:
+2026-10-29T17:00:17.0684350Z hint:
+2026-10-29T17:00:17.0684904Z hint: 	git config --global init.defaultBranch <name>
+2026-10-29T17:00:17.0685527Z hint:
+2026-10-29T17:00:17.0686108Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-10-29T17:00:17.0687071Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-10-29T17:00:17.0687887Z hint:
+2026-10-29T17:00:17.0688326Z hint: 	git branch -m <name>
+2026-10-29T17:00:17.0688830Z hint:
+2026-10-29T17:00:17.0689462Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-10-29T17:00:17.0693059Z Initialized empty Git repository in /home/runner/work/Zero-Door/Zero-Door/.git/
+2026-10-29T17:00:17.0701395Z [command]/usr/bin/git remote add origin https://github.com/EurusDevSec/Zero-Door
+2026-10-29T17:00:17.0744041Z ##[endgroup]
+2026-10-29T17:00:17.0744831Z ##[group]Disabling automatic garbage collection
+2026-10-29T17:00:17.0747187Z [command]/usr/bin/git config --local gc.auto 0
+2026-10-29T17:00:17.0789645Z ##[endgroup]
+2026-10-29T17:00:17.0790785Z ##[group]Setting up auth
+2026-10-29T17:00:17.0791718Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-29T17:00:17.0814798Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-29T17:00:17.1158333Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-29T17:00:17.1197422Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-29T17:00:17.1401317Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-29T17:00:17.1439032Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-29T17:00:17.1640270Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-10-29T17:00:17.1778300Z ##[endgroup]
+2026-10-29T17:00:17.1778794Z ##[group]Fetching the repository
+2026-10-29T17:00:17.1787835Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a625ef21b5221b4a1ec203a1269610d417dbf223:refs/remotes/pull/38/merge
+2026-10-29T17:00:19.1106185Z From https://github.com/EurusDevSec/Zero-Door
+2026-10-29T17:00:19.1107882Z  * [new ref]         a625ef21b5221b4a1ec203a1269610d417dbf223 -> pull/38/merge
+2026-10-29T17:00:19.1111361Z ##[endgroup]
+2026-10-29T17:00:19.1112559Z ##[group]Determining the checkout info
+2026-10-29T17:00:19.1113864Z ##[endgroup]
+2026-10-29T17:00:19.1115433Z [command]/usr/bin/git sparse-checkout disable
+2026-10-29T17:00:19.1172608Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-10-29T17:00:19.1208126Z ##[group]Checking out the ref
+2026-10-29T17:00:19.1210042Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/38/merge
+2026-10-29T17:00:19.5377628Z Note: switching to 'refs/remotes/pull/38/merge'.
+2026-10-29T17:00:19.5378035Z 
+2026-10-29T17:00:19.5378256Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-10-29T17:00:19.5378758Z changes and commit them, and you can discard any commits you make in this
+2026-10-29T17:00:19.5379270Z state without impacting any branches by switching back to a branch.
+2026-10-29T17:00:19.5379705Z 
+2026-10-29T17:00:19.5379945Z If you want to create a new branch to retain commits you create, you may
+2026-10-29T17:00:19.5381110Z do so (now or later) by using -c with the switch command. Example:
+2026-10-29T17:00:19.5381381Z 
+2026-10-29T17:00:19.5381504Z   git switch -c <new-branch-name>
+2026-10-29T17:00:19.5381687Z 
+2026-10-29T17:00:19.5381815Z Or undo this operation with:
+2026-10-29T17:00:19.5381994Z 
+2026-10-29T17:00:19.5382098Z   git switch -
+2026-10-29T17:00:19.5382253Z 
+2026-10-29T17:00:19.5382475Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-10-29T17:00:19.5382804Z 
+2026-10-29T17:00:19.5383136Z HEAD is now at a625ef2 Merge 26d8c2926fc4042111d3823a8c0b148216b110fb into a917843ff38e6a207539d98c9ba46e4f7f688eaa
+2026-10-29T17:00:19.5438976Z ##[endgroup]
+2026-10-29T17:00:19.5489039Z [command]/usr/bin/git log -1 --format=%H
+2026-10-29T17:00:19.5521066Z a625ef21b5221b4a1ec203a1269610d417dbf223
+2026-10-29T17:00:19.5827089Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-10-29T17:00:19.5827361Z with:
+2026-10-29T17:00:19.5827528Z   python-version: 3.11.9
+2026-10-29T17:00:19.5827710Z   check-latest: false
+2026-10-29T17:00:19.5829187Z   token: ***
+2026-10-29T17:00:19.5829347Z   update-environment: true
+2026-10-29T17:00:19.5829526Z   allow-prereleases: false
+2026-10-29T17:00:19.5829715Z   freethreaded: false
+2026-10-29T17:00:19.5829876Z ##[endgroup]
+2026-10-29T17:00:19.6774355Z ##[group]Installed versions
+2026-10-29T17:00:19.6790753Z Version 3.11.9 was not found in the local cache
+2026-10-29T17:00:19.6927254Z (node:2086) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-10-29T17:00:19.6927799Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-10-29T17:00:20.7366687Z Version 3.11.9 is available for downloading
+2026-10-29T17:00:20.7367772Z Download from "https://github.com/actions/python-versions/releases/download/3.11.9-9947079978/python-3.11.9-linux-24.04-x64.tar.gz"
+2026-10-29T17:00:21.3504710Z Extract downloaded archive
+2026-10-29T17:00:21.3624754Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/28f2b625-7b23-4bee-aed7-8052f1d662d1 -f /home/runner/work/_temp/33f6bc3f-48aa-49b1-a3f1-056f77ffc16b
+2026-10-29T17:00:22.9815542Z Execute installation script
+2026-10-29T17:00:22.9919956Z Check if Python hostedtoolcache folder exist...
+2026-10-29T17:00:22.9920229Z Create Python 3.11.9 folder
+2026-10-29T17:00:22.9933503Z Copy Python binaries to hostedtoolcache folder
+2026-10-29T17:00:23.3936779Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-10-29T17:00:23.3984210Z Upgrading pip...
+2026-10-29T17:00:24.9009151Z Looking in links: /tmp/tmpjct1xlsg
+2026-10-29T17:00:24.9013971Z Requirement already satisfied: setuptools in /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/site-packages (65.5.0)
+2026-10-29T17:00:24.9018728Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/site-packages (24.0)
+2026-10-29T17:00:25.7973728Z Collecting pip
+2026-10-29T17:00:25.8654415Z Downloading pip-26.2.2-py3-none-any.whl.metadata (4.6 kB)
+2026-10-29T17:00:25.8847115Z Downloading pip-26.2.2-py3-none-any.whl (1.8 MB)
+2026-10-29T17:00:25.9619956Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 24.7 MB/s eta 0:00:00
+2026-10-29T17:00:25.9620295Z 
+2026-10-29T17:00:25.9879512Z Installing collected packages: pip
+2026-10-29T17:00:25.9880813Z Attempting uninstall: pip
+2026-10-29T17:00:25.9894066Z Found existing installation: pip 24.0
+2026-10-29T17:00:26.0135535Z Uninstalling pip-24.0:
+2026-10-29T17:00:26.0175758Z Successfully uninstalled pip-24.0
+2026-10-29T17:00:27.0017267Z Successfully installed pip-26.2.2
+2026-10-29T17:00:27.0496111Z Create complete file
+2026-10-29T17:00:27.0528501Z Successfully set up CPython (3.11.9)
+2026-10-29T17:00:27.0529322Z ##[endgroup]
+2026-10-29T17:00:27.0734008Z ##[group]Run python -m pip install --require-hashes -r tests/requirements-command-hephaestus.lock
+2026-10-29T17:00:27.0734485Z [36;1mpython -m pip install --require-hashes -r tests/requirements-command-hephaestus.lock[0m
+2026-10-29T17:00:27.0756961Z shell: /usr/bin/bash -e {0}
+2026-10-29T17:00:27.0757122Z env:
+2026-10-29T17:00:27.0757299Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-10-29T17:00:27.0757574Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.9/x64/lib/pkgconfig
+2026-10-29T17:00:27.0757843Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-10-29T17:00:27.0758077Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-10-29T17:00:27.0758312Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-10-29T17:00:27.0758550Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.9/x64/lib
+2026-10-29T17:00:27.0758750Z ##[endgroup]
+2026-10-29T17:00:27.3273390Z Ignoring colorama: markers 'sys_platform == "win32"' don't match your environment
+2026-10-29T17:00:27.3906324Z Collecting annotated-doc==0.0.5 (from -r tests/requirements-command-hephaestus.lock (line 3))
+2026-10-29T17:00:27.4515896Z   Downloading annotated_doc-0.0.5-py3-none-any.whl (5.3 kB)
+2026-10-29T17:00:27.4816612Z Collecting annotated-types==0.8.0 (from -r tests/requirements-command-hephaestus.lock (line 9))
+2026-10-29T17:00:27.4938906Z   Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+2026-10-29T17:00:27.5201656Z Collecting anyio==4.15.1 (from -r tests/requirements-command-hephaestus.lock (line 15))
+2026-10-29T17:00:27.5319346Z   Downloading anyio-4.15.1-py3-none-any.whl (132 kB)
+2026-10-29T17:00:27.5734109Z Collecting certifi==2026.10.18 (from -r tests/requirements-command-hephaestus.lock (line 24))
+2026-10-29T17:00:27.5856174Z   Downloading certifi-2026.10.18-py3-none-any.whl (134 kB)
+2026-10-29T17:00:27.8071193Z Collecting cffi==2.1.1 (from -r tests/requirements-command-hephaestus.lock (line 34))
+2026-10-29T17:00:27.8200989Z   Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+2026-10-29T17:00:27.9493995Z Collecting charset-normalizer==3.5.2 (from -r tests/requirements-command-hephaestus.lock (line 138))
+2026-10-29T17:00:27.9622454Z   Downloading charset_normalizer-3.5.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (269 kB)
+2026-10-29T17:00:28.1314540Z Collecting click==8.5.0 (from -r tests/requirements-command-hephaestus.lock (line 314))
+2026-10-29T17:00:28.1439492Z   Downloading click-8.5.0-py3-none-any.whl (125 kB)
+2026-10-29T17:00:28.3443052Z Collecting cryptography==50.0.2 (from -r tests/requirements-command-hephaestus.lock (line 328))
+2026-10-29T17:00:28.3572418Z   Downloading cryptography-50.0.2-cp311-abi3-manylinux_2_34_x86_64.whl (4.8 MB)
+2026-10-29T17:00:28.4595191Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 45.4 MB/s  0:00:00
+2026-10-29T17:00:28.4770148Z Collecting distro==1.9.0 (from -r tests/requirements-command-hephaestus.lock (line 391))
+2026-10-29T17:00:28.4892907Z   Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+2026-10-29T17:00:28.5048751Z Collecting dnspython==2.9.0 (from -r tests/requirements-command-hephaestus.lock (line 395))
+2026-10-29T17:00:28.5172652Z   Downloading dnspython-2.9.0-py3-none-any.whl (354 kB)
+2026-10-29T17:00:28.5355399Z Collecting elastic-transport==8.19.0 (from -r tests/requirements-command-hephaestus.lock (line 401))
+2026-10-29T17:00:28.5478088Z   Downloading elastic_transport-8.19.0-py3-none-any.whl (65 kB)
+2026-10-29T17:00:28.5834901Z Collecting elasticsearch==8.13.0 (from -r tests/requirements-command-hephaestus.lock (line 405))
+2026-10-29T17:00:28.5966484Z   Downloading elasticsearch-8.13.0-py3-none-any.whl (451 kB)
+2026-10-29T17:00:28.6301224Z Collecting email-validator==2.3.0 (from -r tests/requirements-command-hephaestus.lock (line 409))
+2026-10-29T17:00:28.6422866Z   Downloading email_validator-2.3.0-py3-none-any.whl (35 kB)
+2026-10-29T17:00:28.6714963Z Collecting fastapi==0.111.0 (from -r tests/requirements-command-hephaestus.lock (line 415))
+2026-10-29T17:00:28.6837672Z   Downloading fastapi-0.111.0-py3-none-any.whl (91 kB)
+2026-10-29T17:00:28.7008048Z Collecting fastapi-cli==0.0.32 (from -r tests/requirements-command-hephaestus.lock (line 421))
+2026-10-29T17:00:28.7130079Z   Downloading fastapi_cli-0.0.32-py3-none-any.whl (14 kB)
+2026-10-29T17:00:28.7368858Z Collecting google-auth==2.62.0 (from -r tests/requirements-command-hephaestus.lock (line 427))
+2026-10-29T17:00:28.7492155Z   Downloading google_auth-2.62.0-py3-none-any.whl (267 kB)
+2026-10-29T17:00:28.7721858Z Collecting h11==0.16.0 (from -r tests/requirements-command-hephaestus.lock (line 433))
+2026-10-29T17:00:28.7844846Z   Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-10-29T17:00:28.8042715Z Collecting httpcore==1.0.9 (from -r tests/requirements-command-hephaestus.lock (line 440))
+2026-10-29T17:00:28.8165080Z   Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-10-29T17:00:28.8450830Z Collecting httptools==0.9.0 (from -r tests/requirements-command-hephaestus.lock (line 446))
+2026-10-29T17:00:28.8576345Z   Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (499 kB)
+2026-10-29T17:00:28.8768511Z Collecting httpx==0.28.1 (from -r tests/requirements-command-hephaestus.lock (line 568))
+2026-10-29T17:00:28.8891375Z   Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+2026-10-29T17:00:28.9052863Z Collecting idna==3.20 (from -r tests/requirements-command-hephaestus.lock (line 575))
+2026-10-29T17:00:28.9175326Z   Downloading idna-3.20-py3-none-any.whl (69 kB)
+2026-10-29T17:00:28.9343882Z Collecting jinja2==3.1.6 (from -r tests/requirements-command-hephaestus.lock (line 584))
+2026-10-29T17:00:28.9466732Z   Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-10-29T17:00:28.9756149Z Collecting kafka-python==2.0.2 (from -r tests/requirements-command-hephaestus.lock (line 590))
+2026-10-29T17:00:28.9877889Z   Downloading kafka_python-2.0.2-py2.py3-none-any.whl (246 kB)
+2026-10-29T17:00:29.0098308Z Collecting kubernetes==28.1.0 (from -r tests/requirements-command-hephaestus.lock (line 596))
+2026-10-29T17:00:29.0225878Z   Downloading kubernetes-28.1.0-py2.py3-none-any.whl (1.6 MB)
+2026-10-29T17:00:29.0287234Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 297.0 MB/s  0:00:00
+2026-10-29T17:00:29.0462871Z Collecting markdown-it-py==4.2.0 (from -r tests/requirements-command-hephaestus.lock (line 603))
+2026-10-29T17:00:29.0584632Z   Downloading markdown_it_py-4.2.0-py3-none-any.whl (91 kB)
+2026-10-29T17:00:29.0967272Z Collecting markupsafe==3.0.4 (from -r tests/requirements-command-hephaestus.lock (line 609))
+2026-10-29T17:00:29.1090590Z   Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-10-29T17:00:29.1406836Z Collecting mdurl==0.1.2 (from -r tests/requirements-command-hephaestus.lock (line 764))
+2026-10-29T17:00:29.1529150Z   Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+2026-10-29T17:00:29.1681245Z Collecting oauthlib==4.0.0 (from -r tests/requirements-command-hephaestus.lock (line 770))
+2026-10-29T17:00:29.1802691Z   Downloading oauthlib-4.0.0-py3-none-any.whl (159 kB)
+2026-10-29T17:00:29.2118041Z Collecting openai==1.35.5 (from -r tests/requirements-command-hephaestus.lock (line 777))
+2026-10-29T17:00:29.2281778Z   Downloading openai-1.35.5-py3-none-any.whl (327 kB)
+2026-10-29T17:00:29.3894919Z Collecting orjson==3.13.0 (from -r tests/requirements-command-hephaestus.lock (line 781))
+2026-10-29T17:00:29.4021401Z   Downloading orjson-3.13.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (130 kB)
+2026-10-29T17:00:29.4235464Z Collecting pyasn1==0.6.4 (from -r tests/requirements-command-hephaestus.lock (line 844))
+2026-10-29T17:00:29.4357647Z   Downloading pyasn1-0.6.4-py3-none-any.whl (84 kB)
+2026-10-29T17:00:29.4629275Z Collecting pyasn1-modules==0.4.2 (from -r tests/requirements-command-hephaestus.lock (line 850))
+2026-10-29T17:00:29.4754201Z   Downloading pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+2026-10-29T17:00:29.4912937Z Collecting pycparser==3.11 (from -r tests/requirements-command-hephaestus.lock (line 856))
+2026-10-29T17:00:29.5033653Z   Downloading pycparser-3.11-py3-none-any.whl (51 kB)
+2026-10-29T17:00:29.5619797Z Collecting pydantic==2.7.4 (from -r tests/requirements-command-hephaestus.lock (line 862))
+2026-10-29T17:00:29.5753177Z   Downloading pydantic-2.7.4-py3-none-any.whl (409 kB)
+2026-10-29T17:00:30.0338266Z Collecting pydantic-core==2.18.4 (from -r tests/requirements-command-hephaestus.lock (line 870))
+2026-10-29T17:00:30.0468572Z   Downloading pydantic_core-2.18.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.0 MB)
+2026-10-29T17:00:30.0601405Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 157.0 MB/s  0:00:00
+2026-10-29T17:00:30.0788417Z Collecting pygments==2.21.0 (from -r tests/requirements-command-hephaestus.lock (line 953))
+2026-10-29T17:00:30.0915018Z   Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+2026-10-29T17:00:30.0967173Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 270.1 MB/s  0:00:00
+2026-10-29T17:00:30.1127419Z Collecting python-dateutil==2.9.0.post0 (from -r tests/requirements-command-hephaestus.lock (line 959))
+2026-10-29T17:00:30.1253546Z   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+2026-10-29T17:00:30.1555815Z Collecting python-dotenv==1.2.4 (from -r tests/requirements-command-hephaestus.lock (line 965))
+2026-10-29T17:00:30.1678615Z   Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+2026-10-29T17:00:30.1842746Z Collecting python-multipart==0.0.32 (from -r tests/requirements-command-hephaestus.lock (line 971))
+2026-10-29T17:00:30.1964248Z   Downloading python_multipart-0.0.32-py3-none-any.whl (30 kB)
+2026-10-29T17:00:30.2229496Z Collecting pyyaml==6.0.3 (from -r tests/requirements-command-hephaestus.lock (line 977))
+2026-10-29T17:00:30.2353618Z   Downloading pyyaml-6.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (806 kB)
+2026-10-29T17:00:30.2396105Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 806.6/806.6 kB 222.0 MB/s  0:00:00
+2026-10-29T17:00:30.2702359Z Collecting requests==2.34.2 (from -r tests/requirements-command-hephaestus.lock (line 1056))
+2026-10-29T17:00:30.2826607Z   Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+2026-10-29T17:00:30.3115493Z Collecting requests-oauthlib==2.0.0 (from -r tests/requirements-command-hephaestus.lock (line 1063))
+2026-10-29T17:00:30.3240038Z   Downloading requests_oauthlib-2.0.0-py2.py3-none-any.whl (24 kB)
+2026-10-29T17:00:30.3472824Z Collecting rich==15.0.0 (from -r tests/requirements-command-hephaestus.lock (line 1069))
+2026-10-29T17:00:30.3598131Z   Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+2026-10-29T17:00:30.3787295Z Collecting rich-toolkit==0.20.6 (from -r tests/requirements-command-hephaestus.lock (line 1076))
+2026-10-29T17:00:30.3909008Z   Downloading rich_toolkit-0.20.6-py3-none-any.whl (39 kB)
+2026-10-29T17:00:30.4062351Z Collecting shellingham==1.5.4 (from -r tests/requirements-command-hephaestus.lock (line 1082))
+2026-10-29T17:00:30.4183081Z   Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+2026-10-29T17:00:30.4340530Z Collecting six==1.17.0 (from -r tests/requirements-command-hephaestus.lock (line 1088))
+2026-10-29T17:00:30.4461893Z   Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+2026-10-29T17:00:30.4805572Z Collecting sniffio==1.3.1 (from -r tests/requirements-command-hephaestus.lock (line 1095))
+2026-10-29T17:00:30.4931427Z   Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+2026-10-29T17:00:30.5137769Z Collecting starlette==0.37.2 (from -r tests/requirements-command-hephaestus.lock (line 1099))
+2026-10-29T17:00:30.5265682Z   Downloading starlette-0.37.2-py3-none-any.whl (71 kB)
+2026-10-29T17:00:30.5481173Z Collecting tqdm==4.70.1 (from -r tests/requirements-command-hephaestus.lock (line 1105))
+2026-10-29T17:00:30.5603368Z   Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+2026-10-29T17:00:30.5802890Z Collecting typer==0.27.3 (from -r tests/requirements-command-hephaestus.lock (line 1109))
+2026-10-29T17:00:30.5925111Z   Downloading typer-0.27.3-py3-none-any.whl (123 kB)
+2026-10-29T17:00:30.6101328Z Collecting typing-extensions==4.16.0 (from -r tests/requirements-command-hephaestus.lock (line 1115))
+2026-10-29T17:00:30.6223686Z   Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-10-29T17:00:30.6771953Z Collecting ujson==6.0.0 (from -r tests/requirements-command-hephaestus.lock (line 1126))
+2026-10-29T17:00:30.6894433Z   Downloading ujson-6.0.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (56 kB)
+2026-10-29T17:00:30.7084250Z Collecting urllib3==1.26.20 (from -r tests/requirements-command-hephaestus.lock (line 1249))
+2026-10-29T17:00:30.7206655Z   Downloading urllib3-1.26.20-py2.py3-none-any.whl (144 kB)
+2026-10-29T17:00:30.7433795Z Collecting uvicorn==0.30.1 (from -r tests/requirements-command-hephaestus.lock (line 1257))
+2026-10-29T17:00:30.7558399Z   Downloading uvicorn-0.30.1-py3-none-any.whl (62 kB)
+2026-10-29T17:00:30.7880563Z Collecting uvloop==0.23.0 (from -r tests/requirements-command-hephaestus.lock (line 1265))
+2026-10-29T17:00:30.8004664Z   Downloading uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.0 MB)
+2026-10-29T17:00:30.8411345Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 94.6 MB/s  0:00:00
+2026-10-29T17:00:30.8928433Z Collecting watchfiles==1.3.0 (from -r tests/requirements-command-hephaestus.lock (line 1330))
+2026-10-29T17:00:30.9057222Z   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+2026-10-29T17:00:30.9254582Z Collecting websocket-client==1.9.2 (from -r tests/requirements-command-hephaestus.lock (line 1367))
+2026-10-29T17:00:30.9375994Z   Downloading websocket_client-1.9.2-py3-none-any.whl (95 kB)
+2026-10-29T17:00:31.0417565Z Collecting websockets==17.2 (from -r tests/requirements-command-hephaestus.lock (line 1373))
+2026-10-29T17:00:31.0548350Z   Downloading websockets-17.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (225 kB)
+2026-10-29T17:00:31.1672097Z Installing collected packages: kafka-python, websockets, websocket-client, uvloop, urllib3, ujson, typing-extensions, tqdm, sniffio, six, shellingham, pyyaml, python-multipart, python-dotenv, pygments, pycparser, pyasn1, orjson, oauthlib, mdurl, markupsafe, idna, httptools, h11, dnspython, distro, click, charset-normalizer, certifi, annotated-types, annotated-doc, uvicorn, requests, python-dateutil, pydantic-core, pyasn1-modules, markdown-it-py, jinja2, httpcore, email-validator, elastic-transport, cffi, anyio, watchfiles, starlette, rich, requests-oauthlib, pydantic, httpx, elasticsearch, cryptography, typer, rich-toolkit, openai, google-auth, kubernetes, fastapi-cli, fastapi
+2026-10-29T17:00:34.8841425Z 
+2026-10-29T17:00:34.8864773Z Successfully installed annotated-doc-0.0.5 annotated-types-0.8.0 anyio-4.15.1 certifi-2026.10.18 cffi-2.1.1 charset-normalizer-3.5.2 click-8.5.0 cryptography-50.0.2 distro-1.9.0 dnspython-2.9.0 elastic-transport-8.19.0 elasticsearch-8.13.0 email-validator-2.3.0 fastapi-0.111.0 fastapi-cli-0.0.32 google-auth-2.62.0 h11-0.16.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.28.1 idna-3.20 jinja2-3.1.6 kafka-python-2.0.2 kubernetes-28.1.0 markdown-it-py-4.2.0 markupsafe-3.0.4 mdurl-0.1.2 oauthlib-4.0.0 openai-1.35.5 orjson-3.13.0 pyasn1-0.6.4 pyasn1-modules-0.4.2 pycparser-3.11 pydantic-2.7.4 pydantic-core-2.18.4 pygments-2.21.0 python-dateutil-2.9.0.post0 python-dotenv-1.2.4 python-multipart-0.0.32 pyyaml-6.0.3 requests-2.34.2 requests-oauthlib-2.0.0 rich-15.0.0 rich-toolkit-0.20.6 shellingham-1.5.4 six-1.17.0 sniffio-1.3.1 starlette-0.37.2 tqdm-4.70.1 typer-0.27.3 typing-extensions-4.16.0 ujson-6.0.0 urllib3-1.26.20 uvicorn-0.30.1 uvloop-0.23.0 watchfiles-1.3.0 websocket-client-1.9.2 websockets-17.2
+2026-10-29T17:00:35.0242149Z ##[group]Run python -B tests/check_agent_dependencies.py hephaestus
+2026-10-29T17:00:35.0242466Z [36;1mpython -B tests/check_agent_dependencies.py hephaestus[0m
+2026-10-29T17:00:35.0263141Z shell: /usr/bin/bash -e {0}
+2026-10-29T17:00:35.0263299Z env:
+2026-10-29T17:00:35.0263460Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-10-29T17:00:35.0263710Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.9/x64/lib/pkgconfig
+2026-10-29T17:00:35.0264067Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-10-29T17:00:35.0264279Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-10-29T17:00:35.0264495Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-10-29T17:00:35.0264717Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.9/x64/lib
+2026-10-29T17:00:35.0264903Z ##[endgroup]
+2026-10-29T17:00:35.0809324Z {
+2026-10-29T17:00:35.0809568Z   "agent": "hephaestus",
+2026-10-29T17:00:35.0809787Z   "versions": {
+2026-10-29T17:00:35.0809983Z     "annotated-doc": "0.0.5",
+2026-10-29T17:00:35.0810139Z     "annotated-types": "0.8.0",
+2026-10-29T17:00:35.0810282Z     "anyio": "4.15.1",
+2026-10-29T17:00:35.0810411Z     "certifi": "2026.10.18",
+2026-10-29T17:00:35.0810542Z     "cffi": "2.1.1",
+2026-10-29T17:00:35.0810848Z     "charset-normalizer": "3.5.2",
+2026-10-29T17:00:35.0811001Z     "click": "8.5.0",
+2026-10-29T17:00:35.0811131Z     "cryptography": "50.0.2",
+2026-10-29T17:00:35.0811282Z     "dnspython": "2.9.0",
+2026-10-29T17:00:35.0811422Z     "email-validator": "2.3.0",
+2026-10-29T17:00:35.0811564Z     "fastapi": "0.111.0",
+2026-10-29T17:00:35.0811696Z     "fastapi-cli": "0.0.32",
+2026-10-29T17:00:35.0811834Z     "google-auth": "2.62.0",
+2026-10-29T17:00:35.0811965Z     "h11": "0.16.0",
+2026-10-29T17:00:35.0812087Z     "httpcore": "1.0.9",
+2026-10-29T17:00:35.0812216Z     "httptools": "0.9.0",
+2026-10-29T17:00:35.0812343Z     "httpx": "0.28.1",
+2026-10-29T17:00:35.0812464Z     "idna": "3.20",
+2026-10-29T17:00:35.0812589Z     "jinja2": "3.1.6",
+2026-10-29T17:00:35.0812717Z     "kafka-python": "2.0.2",
+2026-10-29T17:00:35.0812860Z     "kubernetes": "28.1.0",
+2026-10-29T17:00:35.0813001Z     "markdown-it-py": "4.2.0",
+2026-10-29T17:00:35.0813142Z     "markupsafe": "3.0.4",
+2026-10-29T17:00:35.0813273Z     "mdurl": "0.1.2",
+2026-10-29T17:00:35.0813398Z     "oauthlib": "4.0.0",
+2026-10-29T17:00:35.0813525Z     "orjson": "3.13.0",
+2026-10-29T17:00:35.0813649Z     "pyasn1": "0.6.4",
+2026-10-29T17:00:35.0813779Z     "pyasn1-modules": "0.4.2",
+2026-10-29T17:00:35.0813916Z     "pycparser": "3.11",
+2026-10-29T17:00:35.0814044Z     "pydantic": "2.7.4",
+2026-10-29T17:00:35.0814192Z     "pydantic-core": "2.18.4",
+2026-10-29T17:00:35.0814330Z     "pygments": "2.21.0",
+2026-10-29T17:00:35.0814472Z     "python-dateutil": "2.9.0.post0",
+2026-10-29T17:00:35.0814629Z     "python-dotenv": "1.2.4",
+2026-10-29T17:00:35.0814775Z     "python-multipart": "0.0.32",
+2026-10-29T17:00:35.0814918Z     "pyyaml": "6.0.3",
+2026-10-29T17:00:35.0815044Z     "requests": "2.34.2",
+2026-10-29T17:00:35.0815182Z     "requests-oauthlib": "2.0.0",
+2026-10-29T17:00:35.0815323Z     "rich": "15.0.0",
+2026-10-29T17:00:35.0815448Z     "rich-toolkit": "0.20.6",
+2026-10-29T17:00:35.0815589Z     "shellingham": "1.5.4",
+2026-10-29T17:00:35.0815726Z     "six": "1.17.0",
+2026-10-29T17:00:35.0815849Z     "starlette": "0.37.2",
+2026-10-29T17:00:35.0815980Z     "typer": "0.27.3",
+2026-10-29T17:00:35.0816113Z     "typing-extensions": "4.16.0",
+2026-10-29T17:00:35.0816260Z     "ujson": "6.0.0",
+2026-10-29T17:00:35.0816383Z     "urllib3": "1.26.20",
+2026-10-29T17:00:35.0816509Z     "uvicorn": "0.30.1",
+2026-10-29T17:00:35.0816635Z     "uvloop": "0.23.0",
+2026-10-29T17:00:35.0816764Z     "watchfiles": "1.3.0",
+2026-10-29T17:00:35.0816903Z     "websocket-client": "1.9.2",
+2026-10-29T17:00:35.0817060Z     "websockets": "17.2"
+2026-10-29T17:00:35.0817248Z   },
+2026-10-29T17:00:35.0817397Z   "python": "3.11.9 (main, Jul 15 2024, 21:50:42) [GCC 13.2.0]",
+2026-10-29T17:00:35.0817860Z   "executable": "/opt/hostedtoolcache/Python/3.11.9/x64/bin/python",
+2026-10-29T17:00:35.0818059Z   "platform": "linux",
+2026-10-29T17:00:35.0818190Z   "uvloop_skipped": false,
+2026-10-29T17:00:35.0818375Z   "limits": "Dependency equality only; not a Docker/runtime receipt"
+2026-10-29T17:00:35.0818567Z }
+2026-10-29T17:00:35.1164397Z ##[group]Run python -B tests/check_guard_manifests.py
+2026-10-29T17:00:35.1164662Z [36;1mpython -B tests/check_guard_manifests.py[0m
+2026-10-29T17:00:35.1183699Z shell: /usr/bin/bash -e {0}
+2026-10-29T17:00:35.1183845Z env:
+2026-10-29T17:00:35.1184003Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-10-29T17:00:35.1184259Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.9/x64/lib/pkgconfig
+2026-10-29T17:00:35.1184505Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-10-29T17:00:35.1184735Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-10-29T17:00:35.1184949Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-10-29T17:00:35.1185171Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.9/x64/lib
+2026-10-29T17:00:35.1185359Z ##[endgroup]
+2026-10-29T17:00:35.3829947Z chaos-worker.yaml OpenAPI field/type PASS 5 resources
+2026-10-29T17:00:35.3830375Z nemesis-deployment.yaml OpenAPI field/type PASS 5 resources
+2026-10-29T17:00:35.3830999Z hephaestus-deployment.yaml OpenAPI field/type PASS 7 resources
+2026-10-29T17:00:35.3831407Z command-guard-config.yaml OpenAPI field/type PASS 1 resources
+2026-10-29T17:00:35.4546373Z ##[group]Run python -B tests/test_command_guards.py
+2026-10-29T17:00:35.4546734Z [36;1mpython -B tests/test_command_guards.py[0m
+2026-10-29T17:00:35.4547019Z [36;1mpython -B tests/test_command_modes.py[0m
+2026-10-29T17:00:35.4547327Z [36;1mpython -B tests/test_command_guard_integration.py[0m
+2026-10-29T17:00:35.4547633Z [36;1mpython -B tests/test_event_agents.py[0m
+2026-10-29T17:00:35.4565751Z shell: /usr/bin/bash -e {0}
+2026-10-29T17:00:35.4565894Z env:
+2026-10-29T17:00:35.4566050Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-10-29T17:00:35.4566297Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.9/x64/lib/pkgconfig
+2026-10-29T17:00:35.4566538Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-10-29T17:00:35.4566755Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-10-29T17:00:35.4566969Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-10-29T17:00:35.4567210Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.9/x64/lib
+2026-10-29T17:00:35.4567406Z ##[endgroup]
+2026-10-29T17:00:35.8566442Z test_ledger_concurrency_restart_conflict_and_unknown (__main__.GuardTests.test_ledger_concurrency_restart_conflict_and_unknown) ... ok
+2026-10-29T17:00:35.9066212Z test_ledger_disk_error_is_visible_before_dispatch (__main__.GuardTests.test_ledger_disk_error_is_visible_before_dispatch) ... ok
+2026-10-29T17:00:35.9067122Z test_mac_matches_independent_public_fixture (__main__.GuardTests.test_mac_matches_independent_public_fixture) ... ok
+2026-10-29T17:00:35.9070158Z test_operator_caps_and_exact_target (__main__.GuardTests.test_operator_caps_and_exact_target) ... ok
+2026-10-29T17:00:35.9073024Z test_policy_invalid_and_unknown_context_fail_closed (__main__.GuardTests.test_policy_invalid_and_unknown_context_fail_closed) ... ok
+2026-10-29T17:00:35.9075136Z test_schema_duplicate_nonfinite_trailing_depth_and_size (__main__.GuardTests.test_schema_duplicate_nonfinite_trailing_depth_and_size) ... ok
+2026-10-29T17:00:35.9078330Z test_url_confusion_route_port_protocol_userinfo (__main__.GuardTests.test_url_confusion_route_port_protocol_userinfo) ... ok
+2026-10-29T17:00:35.9078747Z 
+2026-10-29T17:00:35.9078902Z ----------------------------------------------------------------------
+2026-10-29T17:00:35.9079244Z Ran 7 tests in 0.347s
+2026-10-29T17:00:35.9079373Z 
+2026-10-29T17:00:35.9079447Z OK
+2026-10-29T17:00:35.9805530Z test_allowed_proposals_and_production_executor_disabled (__main__.ModeTests.test_allowed_proposals_and_production_executor_disabled) ... ok
+2026-10-29T17:00:35.9811055Z test_blocked_context_source_manual_fallback_and_no_action (__main__.ModeTests.test_blocked_context_source_manual_fallback_and_no_action) ... ok
+2026-10-29T17:00:35.9811993Z test_rules_wrapper_uses_trusted_context_before_locked_adapter (__main__.ModeTests.test_rules_wrapper_uses_trusted_context_before_locked_adapter) ... ok
+2026-10-29T17:00:35.9812489Z 
+2026-10-29T17:00:35.9812638Z ----------------------------------------------------------------------
+2026-10-29T17:00:35.9813152Z Ran 3 tests in 0.003s
+2026-10-29T17:00:35.9813236Z 
+2026-10-29T17:00:35.9813288Z OK
+2026-10-29T17:00:36.3808744Z test_actual_route_publishes_signed_capped_command_once_after_restart (__main__.EntrypointTests.test_actual_route_publishes_signed_capped_command_once_after_restart) ... /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/site-packages/starlette/formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+2026-10-29T17:00:36.3809510Z   import multipart
+2026-10-29T17:00:36.4271239Z <frozen importlib._bootstrap>:1047: ImportWarning: _SixMetaPathImporter.find_spec() not found; falling back to find_module()
+2026-10-29T17:00:36.4296211Z <frozen importlib._bootstrap>:673: ImportWarning: _SixMetaPathImporter.exec_module() not found; falling back to load_module()
+2026-10-29T17:00:36.5283417Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:36.5284407Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:36.5284689Z 
+2026-10-29T17:00:36.5284790Z         Read more about it in the
+2026-10-29T17:00:36.5285196Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:36.5285583Z         
+2026-10-29T17:00:36.5285773Z   @app.on_event("startup")
+2026-10-29T17:00:36.5291321Z /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/site-packages/fastapi/applications.py:4495: DeprecationWarning: 
+2026-10-29T17:00:36.5291953Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:36.5292213Z 
+2026-10-29T17:00:36.5292310Z         Read more about it in the
+2026-10-29T17:00:36.5292721Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:36.5293123Z         
+2026-10-29T17:00:36.5293337Z   return self.router.on_event(event_type)
+2026-10-29T17:00:36.5308857Z 2026-10-29 17:00:36,530 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:36.6362303Z <frozen importlib._bootstrap>:1047: ImportWarning: _SixMetaPathImporter.find_spec() not found; falling back to find_module()
+2026-10-29T17:00:36.6480513Z <frozen importlib._bootstrap>:1047: ImportWarning: _SixMetaPathImporter.find_spec() not found; falling back to find_module()
+2026-10-29T17:00:36.6818135Z <frozen importlib._bootstrap>:1047: ImportWarning: _SixMetaPathImporter.find_spec() not found; falling back to find_module()
+2026-10-29T17:00:36.7266597Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:36.7267087Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:36.7267250Z 
+2026-10-29T17:00:36.7267314Z         Read more about it in the
+2026-10-29T17:00:36.7267586Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:36.7267837Z         
+2026-10-29T17:00:36.7267996Z   @app.on_event("startup")
+2026-10-29T17:00:36.7268327Z /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/site-packages/fastapi/applications.py:4495: DeprecationWarning: 
+2026-10-29T17:00:36.7268695Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:36.7268851Z 
+2026-10-29T17:00:36.7268914Z         Read more about it in the
+2026-10-29T17:00:36.7269160Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:36.7269405Z         
+2026-10-29T17:00:36.7269533Z   return self.router.on_event(event_type)
+2026-10-29T17:00:36.7269837Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:36.7270164Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:36.7270314Z 
+2026-10-29T17:00:36.7270373Z         Read more about it in the
+2026-10-29T17:00:36.7270985Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:36.7271579Z         
+2026-10-29T17:00:36.7271700Z   @app.on_event("shutdown")
+2026-10-29T17:00:36.7299647Z 2026-10-29 17:00:36,729 - asyncio - [WARNING] - Executing <Task finished name='Task-1' coro=<EntrypointTests.asyncSetUp() done, defined at /home/runner/work/Zero-Door/Zero-Door/tests/test_command_guard_integration.py:33> result=None created at /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/asyncio/runners.py:100> took 0.613 seconds
+2026-10-29T17:00:37.0778573Z 2026-10-29 17:00:37,077 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 200 OK"
+2026-10-29T17:00:37.0846605Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:37.0847121Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.0847315Z 
+2026-10-29T17:00:37.0847380Z         Read more about it in the
+2026-10-29T17:00:37.0847966Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.0848214Z         
+2026-10-29T17:00:37.0848335Z   @app.on_event("startup")
+2026-10-29T17:00:37.0867640Z 2026-10-29 17:00:37,086 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:37.0898374Z 2026-10-29 17:00:37,089 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 200 OK"
+2026-10-29T17:00:37.0916342Z 2026-10-29 17:00:37,091 - nemesis-agent - [WARNING] - Command refused: ID_CONFLICT
+2026-10-29T17:00:37.0931111Z 2026-10-29 17:00:37,092 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:37.0958705Z 2026-10-29 17:00:37,095 - nemesis-agent - [WARNING] - Command refused: ID_CONFLICT
+2026-10-29T17:00:37.0974297Z 2026-10-29 17:00:37,097 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:37.1172579Z ok
+2026-10-29T17:00:37.1244606Z test_bad_schema_target_and_id_no_effects (__main__.EntrypointTests.test_bad_schema_target_and_id_no_effects) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:37.1245205Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.1245376Z 
+2026-10-29T17:00:37.1245445Z         Read more about it in the
+2026-10-29T17:00:37.1245723Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.1245979Z         
+2026-10-29T17:00:37.1246109Z   @app.on_event("startup")
+2026-10-29T17:00:37.1257825Z 2026-10-29 17:00:37,125 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:37.1292188Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:37.1292797Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.1293072Z 
+2026-10-29T17:00:37.1293188Z         Read more about it in the
+2026-10-29T17:00:37.1293601Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.1293985Z         
+2026-10-29T17:00:37.1294177Z   @app.on_event("startup")
+2026-10-29T17:00:37.1294626Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:37.1295185Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.1295422Z 
+2026-10-29T17:00:37.1295515Z         Read more about it in the
+2026-10-29T17:00:37.1295882Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.1296267Z         
+2026-10-29T17:00:37.1296450Z   @app.on_event("shutdown")
+2026-10-29T17:00:37.1324928Z 2026-10-29 17:00:37,132 - nemesis-agent - [WARNING] - Command refused: DUPLICATE_KEY
+2026-10-29T17:00:37.1327351Z 2026-10-29 17:00:37,132 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 400 Bad Request"
+2026-10-29T17:00:37.1332011Z 2026-10-29 17:00:37,133 - nemesis-agent - [WARNING] - Command refused: NONFINITE
+2026-10-29T17:00:37.1333812Z 2026-10-29 17:00:37,133 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 400 Bad Request"
+2026-10-29T17:00:37.1337724Z 2026-10-29 17:00:37,133 - nemesis-agent - [WARNING] - Command refused: PAYLOAD_DEPTH
+2026-10-29T17:00:37.1339452Z 2026-10-29 17:00:37,133 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 400 Bad Request"
+2026-10-29T17:00:37.1344293Z 2026-10-29 17:00:37,134 - nemesis-agent - [WARNING] - Command refused: PAYLOAD_SIZE
+2026-10-29T17:00:37.1347031Z 2026-10-29 17:00:37,134 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 413 Request Entity Too Large"
+2026-10-29T17:00:37.1365087Z 2026-10-29 17:00:37,136 - nemesis-agent - [WARNING] - Command refused: TARGET_SERVICE
+2026-10-29T17:00:37.1379963Z 2026-10-29 17:00:37,137 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 400 Bad Request"
+2026-10-29T17:00:37.1392957Z 2026-10-29 17:00:37,139 - nemesis-agent - [WARNING] - Command refused: TARGET_URL
+2026-10-29T17:00:37.1406690Z 2026-10-29 17:00:37,140 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 400 Bad Request"
+2026-10-29T17:00:37.1419325Z 2026-10-29 17:00:37,141 - nemesis-agent - [WARNING] - Command refused: INTEGER_RANGE
+2026-10-29T17:00:37.1434782Z 2026-10-29 17:00:37,143 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 400 Bad Request"
+2026-10-29T17:00:37.1448198Z 2026-10-29 17:00:37,144 - nemesis-agent - [WARNING] - Command refused: INTEGER_RANGE
+2026-10-29T17:00:37.1461994Z 2026-10-29 17:00:37,146 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 400 Bad Request"
+2026-10-29T17:00:37.1474792Z 2026-10-29 17:00:37,147 - nemesis-agent - [WARNING] - Command refused: INTEGER_RANGE
+2026-10-29T17:00:37.1489948Z 2026-10-29 17:00:37,148 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 400 Bad Request"
+2026-10-29T17:00:37.1503157Z 2026-10-29 17:00:37,150 - nemesis-agent - [WARNING] - Command refused: SCHEMA_FIELDS
+2026-10-29T17:00:37.1516916Z 2026-10-29 17:00:37,151 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 400 Bad Request"
+2026-10-29T17:00:37.1529314Z 2026-10-29 17:00:37,152 - nemesis-agent - [WARNING] - Command refused: COMMAND_TYPE
+2026-10-29T17:00:37.1544842Z 2026-10-29 17:00:37,154 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 400 Bad Request"
+2026-10-29T17:00:37.1557794Z 2026-10-29 17:00:37,155 - nemesis-agent - [WARNING] - Command refused: INTENSITY
+2026-10-29T17:00:37.1576655Z 2026-10-29 17:00:37,157 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 400 Bad Request"
+2026-10-29T17:00:37.1584685Z 2026-10-29 17:00:37,158 - nemesis-agent - [WARNING] - Command refused: TARGET_SERVICE
+2026-10-29T17:00:37.1599188Z 2026-10-29 17:00:37,159 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 400 Bad Request"
+2026-10-29T17:00:37.1611777Z 2026-10-29 17:00:37,161 - nemesis-agent - [WARNING] - Command refused: TARGET_URL
+2026-10-29T17:00:37.1625144Z 2026-10-29 17:00:37,162 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 400 Bad Request"
+2026-10-29T17:00:37.1637660Z 2026-10-29 17:00:37,163 - nemesis-agent - [WARNING] - Command refused: TARGET_URL
+2026-10-29T17:00:37.1652365Z 2026-10-29 17:00:37,165 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 400 Bad Request"
+2026-10-29T17:00:37.1664623Z 2026-10-29 17:00:37,166 - nemesis-agent - [WARNING] - Command refused: TARGET_URL
+2026-10-29T17:00:37.1677820Z 2026-10-29 17:00:37,167 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 400 Bad Request"
+2026-10-29T17:00:37.1689946Z 2026-10-29 17:00:37,168 - nemesis-agent - [WARNING] - Command refused: TARGET_URL
+2026-10-29T17:00:37.1704472Z 2026-10-29 17:00:37,170 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 400 Bad Request"
+2026-10-29T17:00:37.1716537Z 2026-10-29 17:00:37,171 - nemesis-agent - [WARNING] - Command refused: COMMAND_ID
+2026-10-29T17:00:37.1729606Z 2026-10-29 17:00:37,172 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 400 Bad Request"
+2026-10-29T17:00:37.1738788Z ok
+2026-10-29T17:00:37.1812451Z test_benchmark_model_scenario_generation_is_blocked_in_all_groups (__main__.EntrypointTests.test_benchmark_model_scenario_generation_is_blocked_in_all_groups) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:37.1813206Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.1813363Z 
+2026-10-29T17:00:37.1813427Z         Read more about it in the
+2026-10-29T17:00:37.1813676Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.1813911Z         
+2026-10-29T17:00:37.1814173Z   @app.on_event("startup")
+2026-10-29T17:00:37.1823177Z 2026-10-29 17:00:37,182 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:37.1857477Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:37.1857989Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.1858218Z 
+2026-10-29T17:00:37.1858306Z         Read more about it in the
+2026-10-29T17:00:37.1858661Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.1859016Z         
+2026-10-29T17:00:37.1859193Z   @app.on_event("startup")
+2026-10-29T17:00:37.1859594Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:37.1860089Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.1860317Z 
+2026-10-29T17:00:37.1860401Z         Read more about it in the
+2026-10-29T17:00:37.1860809Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.1861175Z         
+2026-10-29T17:00:37.1861354Z   @app.on_event("shutdown")
+2026-10-29T17:00:37.1886428Z 2026-10-29 17:00:37,188 - nemesis-agent - [WARNING] - Command refused: BENCHMARK_SCENARIO_LLM_DISABLED
+2026-10-29T17:00:37.1901264Z 2026-10-29 17:00:37,190 - httpx - [INFO] - HTTP Request: POST http://offline/attack/llm-plan "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:37.2067694Z 2026-10-29 17:00:37,206 - nemesis-agent - [WARNING] - Command refused: BENCHMARK_SCENARIO_LLM_DISABLED
+2026-10-29T17:00:37.2080956Z 2026-10-29 17:00:37,208 - httpx - [INFO] - HTTP Request: POST http://offline/attack/llm-plan "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:37.2166733Z 2026-10-29 17:00:37,216 - nemesis-agent - [WARNING] - Command refused: BENCHMARK_SCENARIO_LLM_DISABLED
+2026-10-29T17:00:37.2183168Z 2026-10-29 17:00:37,218 - httpx - [INFO] - HTTP Request: POST http://offline/attack/llm-plan "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:37.2266026Z 2026-10-29 17:00:37,226 - nemesis-agent - [WARNING] - Command refused: BENCHMARK_SCENARIO_LLM_DISABLED
+2026-10-29T17:00:37.2279427Z 2026-10-29 17:00:37,227 - httpx - [INFO] - HTTP Request: POST http://offline/attack/llm-plan "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:37.2369230Z 2026-10-29 17:00:37,236 - nemesis-agent - [WARNING] - Command refused: BENCHMARK_SCENARIO_LLM_DISABLED
+2026-10-29T17:00:37.2392488Z 2026-10-29 17:00:37,239 - httpx - [INFO] - HTTP Request: POST http://offline/attack/llm-plan "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:37.2402421Z ok
+2026-10-29T17:00:37.2467994Z test_disabled_config_and_ledger_failure_no_effects (__main__.EntrypointTests.test_disabled_config_and_ledger_failure_no_effects) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:37.2469010Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.2469553Z 
+2026-10-29T17:00:37.2469654Z         Read more about it in the
+2026-10-29T17:00:37.2470071Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.2470475Z         
+2026-10-29T17:00:37.2470845Z   @app.on_event("startup")
+2026-10-29T17:00:37.2479294Z 2026-10-29 17:00:37,247 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:37.2512326Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:37.2512924Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.2513187Z 
+2026-10-29T17:00:37.2513285Z         Read more about it in the
+2026-10-29T17:00:37.2513695Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.2514085Z         
+2026-10-29T17:00:37.2514276Z   @app.on_event("startup")
+2026-10-29T17:00:37.2514955Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:37.2515514Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.2515752Z 
+2026-10-29T17:00:37.2515845Z         Read more about it in the
+2026-10-29T17:00:37.2516234Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.2516625Z         
+2026-10-29T17:00:37.2516820Z   @app.on_event("shutdown")
+2026-10-29T17:00:37.2677669Z 2026-10-29 17:00:37,267 - nemesis-agent - [WARNING] - Command refused: EXECUTOR_DISABLED
+2026-10-29T17:00:37.2692504Z 2026-10-29 17:00:37,269 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:37.2983371Z 2026-10-29 17:00:37,298 - nemesis-agent - [WARNING] - Command refused: LEDGER_PATH
+2026-10-29T17:00:37.2998221Z 2026-10-29 17:00:37,299 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 503 Service Unavailable"
+2026-10-29T17:00:37.3012088Z ok
+2026-10-29T17:00:37.3080856Z test_healer_http_context_and_legacy_bypasses_cannot_execute (__main__.EntrypointTests.test_healer_http_context_and_legacy_bypasses_cannot_execute) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:37.3081949Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.3082218Z 
+2026-10-29T17:00:37.3082318Z         Read more about it in the
+2026-10-29T17:00:37.3082735Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.3083142Z         
+2026-10-29T17:00:37.3083382Z   @app.on_event("startup")
+2026-10-29T17:00:37.3092840Z 2026-10-29 17:00:37,309 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:37.3125854Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:37.3126474Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.3126742Z 
+2026-10-29T17:00:37.3126839Z         Read more about it in the
+2026-10-29T17:00:37.3127241Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.3127638Z         
+2026-10-29T17:00:37.3127833Z   @app.on_event("startup")
+2026-10-29T17:00:37.3128288Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:37.3128847Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.3129086Z 
+2026-10-29T17:00:37.3129179Z         Read more about it in the
+2026-10-29T17:00:37.3129571Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.3129964Z         
+2026-10-29T17:00:37.3130155Z   @app.on_event("shutdown")
+2026-10-29T17:00:37.3474064Z 2026-10-29 17:00:37,347 - hephaestus-agent - [WARNING] - MODE_AUDIT {"context": {"group": "B0", "run_id": "run_60bf1fb2d5ee426081e3f4597ff95485", "trial_id": "trl_6c31ebb990ee4dabae5919fb5b325977"}, "reason": "MANUAL_GROUP_REQUIRED", "route": "/heal/trigger"}
+2026-10-29T17:00:37.3488385Z 2026-10-29 17:00:37,348 - httpx - [INFO] - HTTP Request: POST http://offline/heal/trigger "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:37.3573694Z 2026-10-29 17:00:37,357 - hephaestus-agent - [WARNING] - MODE_AUDIT {"context": {"group": "BM", "run_id": "run_3214bd890b154a90a68653d1dc34d7a1", "trial_id": "trl_60c28572fc5f49f597456bd01e093cc2"}, "reason": "R1_EXECUTOR_DISABLED", "route": "/heal/trigger"}
+2026-10-29T17:00:37.3586835Z 2026-10-29 17:00:37,358 - httpx - [INFO] - HTTP Request: POST http://offline/heal/trigger "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:37.3669404Z 2026-10-29 17:00:37,366 - hephaestus-agent - [WARNING] - MODE_AUDIT {"context": {"group": "B1", "run_id": "run_d9c9add9b3714b6caceb2b1ada33fbd4", "trial_id": "trl_3e3a388a89414fb294afc0ddba405c4d"}, "reason": "MANUAL_GROUP_REQUIRED", "route": "/heal/trigger"}
+2026-10-29T17:00:37.3682158Z 2026-10-29 17:00:37,368 - httpx - [INFO] - HTTP Request: POST http://offline/heal/trigger "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:37.3966249Z 2026-10-29 17:00:37,396 - hephaestus-agent - [WARNING] - MODE_AUDIT {"context": {"group": "B2", "run_id": "run_c3f3a0a60e724b3c9b064ff4d84d284a", "trial_id": "trl_4bdd77ea9387487ba040d2b46b574a77"}, "reason": "MANUAL_GROUP_REQUIRED", "route": "/heal/trigger"}
+2026-10-29T17:00:37.3979081Z 2026-10-29 17:00:37,397 - httpx - [INFO] - HTTP Request: POST http://offline/heal/trigger "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:37.4282000Z 2026-10-29 17:00:37,428 - hephaestus-agent - [WARNING] - MODE_AUDIT {"context": {"group": "B3", "run_id": "run_884125947e0147219bb335657bc132f1", "trial_id": "trl_a5ca9824826d4f7d80a0f24c50946f53"}, "reason": "MANUAL_GROUP_REQUIRED", "route": "/heal/trigger"}
+2026-10-29T17:00:37.4296128Z 2026-10-29 17:00:37,429 - httpx - [INFO] - HTTP Request: POST http://offline/heal/trigger "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:37.4300387Z 2026-10-29 17:00:37,429 - hephaestus-agent - [WARNING] - Legacy Kafka healing disabled; no authenticated R1 client configured.
+2026-10-29T17:00:37.4327809Z 2026-10-29 17:00:37,432 - httpx - [INFO] - HTTP Request: POST http://offline/experiment/reset "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:37.4659393Z ok
+2026-10-29T17:00:37.4732706Z test_ledger_failure_after_send_reports_unknown_without_replay (__main__.EntrypointTests.test_ledger_failure_after_send_reports_unknown_without_replay) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:37.4733376Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.4733534Z 
+2026-10-29T17:00:37.4733598Z         Read more about it in the
+2026-10-29T17:00:37.4733852Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.4734101Z         
+2026-10-29T17:00:37.4734226Z   @app.on_event("startup")
+2026-10-29T17:00:37.4743848Z 2026-10-29 17:00:37,474 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:37.4776680Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:37.4777194Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.4777385Z 
+2026-10-29T17:00:37.4777446Z         Read more about it in the
+2026-10-29T17:00:37.4777691Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.4777930Z         
+2026-10-29T17:00:37.4778048Z   @app.on_event("startup")
+2026-10-29T17:00:37.4778315Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:37.4778642Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.4778793Z 
+2026-10-29T17:00:37.4778851Z         Read more about it in the
+2026-10-29T17:00:37.4779279Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.4779517Z         
+2026-10-29T17:00:37.4779636Z   @app.on_event("shutdown")
+2026-10-29T17:00:37.6468741Z 2026-10-29 17:00:37,646 - nemesis-agent - [ERROR] - Command outcome unknown after send: LEDGER_UNAVAILABLE
+2026-10-29T17:00:37.6486471Z 2026-10-29 17:00:37,648 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 503 Service Unavailable"
+2026-10-29T17:00:37.6505850Z 2026-10-29 17:00:37,650 - nemesis-agent - [WARNING] - Command refused: OUTCOME_UNKNOWN
+2026-10-29T17:00:37.6519654Z 2026-10-29 17:00:37,651 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:37.6531241Z ok
+2026-10-29T17:00:37.6602181Z test_missing_or_wrong_operator_before_publish_and_model (__main__.EntrypointTests.test_missing_or_wrong_operator_before_publish_and_model) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:37.6603250Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.6603508Z 
+2026-10-29T17:00:37.6603613Z         Read more about it in the
+2026-10-29T17:00:37.6604024Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.6604428Z         
+2026-10-29T17:00:37.6604625Z   @app.on_event("startup")
+2026-10-29T17:00:37.6614232Z 2026-10-29 17:00:37,661 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:37.6647812Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:37.6648685Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.6649060Z 
+2026-10-29T17:00:37.6649186Z         Read more about it in the
+2026-10-29T17:00:37.6649495Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.6649748Z         
+2026-10-29T17:00:37.6649874Z   @app.on_event("startup")
+2026-10-29T17:00:37.6650154Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:37.6650493Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.6650808Z 
+2026-10-29T17:00:37.6650870Z         Read more about it in the
+2026-10-29T17:00:37.6651112Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.6651348Z         
+2026-10-29T17:00:37.6651465Z   @app.on_event("shutdown")
+2026-10-29T17:00:37.6666692Z 2026-10-29 17:00:37,666 - nemesis-agent - [WARNING] - Command refused: UNAUTHORIZED
+2026-10-29T17:00:37.6668495Z 2026-10-29 17:00:37,666 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 401 Unauthorized"
+2026-10-29T17:00:37.6672751Z 2026-10-29 17:00:37,667 - nemesis-agent - [WARNING] - Command refused: UNAUTHORIZED
+2026-10-29T17:00:37.6674533Z 2026-10-29 17:00:37,667 - httpx - [INFO] - HTTP Request: POST http://offline/attack/llm-plan "HTTP/1.1 401 Unauthorized"
+2026-10-29T17:00:37.6678150Z 2026-10-29 17:00:37,667 - nemesis-agent - [WARNING] - Command refused: UNAUTHORIZED
+2026-10-29T17:00:37.6679860Z 2026-10-29 17:00:37,667 - httpx - [INFO] - HTTP Request: POST http://offline/api/reset "HTTP/1.1 401 Unauthorized"
+2026-10-29T17:00:37.6683630Z 2026-10-29 17:00:37,668 - nemesis-agent - [WARNING] - Command refused: UNAUTHORIZED
+2026-10-29T17:00:37.6685251Z 2026-10-29 17:00:37,668 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 401 Unauthorized"
+2026-10-29T17:00:37.6688655Z 2026-10-29 17:00:37,668 - nemesis-agent - [WARNING] - Command refused: UNAUTHORIZED
+2026-10-29T17:00:37.6690268Z 2026-10-29 17:00:37,668 - httpx - [INFO] - HTTP Request: POST http://offline/attack/llm-plan "HTTP/1.1 401 Unauthorized"
+2026-10-29T17:00:37.6693770Z 2026-10-29 17:00:37,669 - nemesis-agent - [WARNING] - Command refused: UNAUTHORIZED
+2026-10-29T17:00:37.6695304Z 2026-10-29 17:00:37,669 - httpx - [INFO] - HTTP Request: POST http://offline/api/reset "HTTP/1.1 401 Unauthorized"
+2026-10-29T17:00:37.6698568Z 2026-10-29 17:00:37,669 - nemesis-agent - [WARNING] - Command refused: UNAUTHORIZED
+2026-10-29T17:00:37.6700127Z 2026-10-29 17:00:37,669 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 401 Unauthorized"
+2026-10-29T17:00:37.6703686Z 2026-10-29 17:00:37,670 - nemesis-agent - [WARNING] - Command refused: UNAUTHORIZED
+2026-10-29T17:00:37.6705231Z 2026-10-29 17:00:37,670 - httpx - [INFO] - HTTP Request: POST http://offline/attack/llm-plan "HTTP/1.1 401 Unauthorized"
+2026-10-29T17:00:37.6708398Z 2026-10-29 17:00:37,670 - nemesis-agent - [WARNING] - Command refused: UNAUTHORIZED
+2026-10-29T17:00:37.6709899Z 2026-10-29 17:00:37,670 - httpx - [INFO] - HTTP Request: POST http://offline/api/reset "HTTP/1.1 401 Unauthorized"
+2026-10-29T17:00:37.6717129Z ok
+2026-10-29T17:00:37.6778374Z test_native_model_key_is_not_in_url_or_response_log (__main__.EntrypointTests.test_native_model_key_is_not_in_url_or_response_log) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:37.6778971Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.6779122Z 
+2026-10-29T17:00:37.6779181Z         Read more about it in the
+2026-10-29T17:00:37.6779416Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.6779650Z         
+2026-10-29T17:00:37.6779767Z   @app.on_event("startup")
+2026-10-29T17:00:37.6788570Z 2026-10-29 17:00:37,678 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:37.6819811Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:37.6820306Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.6820507Z 
+2026-10-29T17:00:37.6820571Z         Read more about it in the
+2026-10-29T17:00:37.6820946Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.6821175Z         
+2026-10-29T17:00:37.6821291Z   @app.on_event("startup")
+2026-10-29T17:00:37.6821547Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:37.6821864Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.6822003Z 
+2026-10-29T17:00:37.6822063Z         Read more about it in the
+2026-10-29T17:00:37.6822293Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.6822523Z         
+2026-10-29T17:00:37.6822639Z   @app.on_event("shutdown")
+2026-10-29T17:00:37.6857919Z ok
+2026-10-29T17:00:37.6918452Z test_operator_credentials_cannot_cross_fault_and_heal_roles (__main__.EntrypointTests.test_operator_credentials_cannot_cross_fault_and_heal_roles) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:37.6919097Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.6919240Z 
+2026-10-29T17:00:37.6919297Z         Read more about it in the
+2026-10-29T17:00:37.6919524Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.6919753Z         
+2026-10-29T17:00:37.6919869Z   @app.on_event("startup")
+2026-10-29T17:00:37.6928767Z 2026-10-29 17:00:37,692 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:37.6959983Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:37.6960461Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.6960788Z 
+2026-10-29T17:00:37.6960845Z         Read more about it in the
+2026-10-29T17:00:37.6961076Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.6961478Z         
+2026-10-29T17:00:37.6961607Z   @app.on_event("startup")
+2026-10-29T17:00:37.6961861Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:37.6962173Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.6962312Z 
+2026-10-29T17:00:37.6962370Z         Read more about it in the
+2026-10-29T17:00:37.6962594Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.6962819Z         
+2026-10-29T17:00:37.6962934Z   @app.on_event("shutdown")
+2026-10-29T17:00:37.6983938Z 2026-10-29 17:00:37,698 - hephaestus-agent - [WARNING] - Command refused: UNAUTHORIZED
+2026-10-29T17:00:37.6985685Z 2026-10-29 17:00:37,698 - httpx - [INFO] - HTTP Request: POST http://offline/heal/trigger "HTTP/1.1 401 Unauthorized"
+2026-10-29T17:00:37.6993051Z 2026-10-29 17:00:37,699 - nemesis-agent - [WARNING] - Command refused: UNAUTHORIZED
+2026-10-29T17:00:37.6994640Z 2026-10-29 17:00:37,699 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 401 Unauthorized"
+2026-10-29T17:00:37.6998977Z 2026-10-29 17:00:37,699 - nemesis-agent - [WARNING] - Command refused: KEY_CONFIG
+2026-10-29T17:00:37.7000785Z 2026-10-29 17:00:37,699 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 503 Service Unavailable"
+2026-10-29T17:00:37.7014780Z ok
+2026-10-29T17:00:37.7480426Z test_publish_unknown_is_not_retried (__main__.EntrypointTests.test_publish_unknown_is_not_retried) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:37.7481130Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.7481279Z 
+2026-10-29T17:00:37.7481339Z         Read more about it in the
+2026-10-29T17:00:37.7481615Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.7481857Z         
+2026-10-29T17:00:37.7481975Z   @app.on_event("startup")
+2026-10-29T17:00:37.7492043Z 2026-10-29 17:00:37,749 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:37.7527918Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:37.7528335Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.7528478Z 
+2026-10-29T17:00:37.7528536Z         Read more about it in the
+2026-10-29T17:00:37.7528766Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.7528995Z         
+2026-10-29T17:00:37.7529106Z   @app.on_event("startup")
+2026-10-29T17:00:37.7529361Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:37.7529676Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.7529826Z 
+2026-10-29T17:00:37.7529882Z         Read more about it in the
+2026-10-29T17:00:37.7530107Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.7530329Z         
+2026-10-29T17:00:37.7530442Z   @app.on_event("shutdown")
+2026-10-29T17:00:37.9370763Z 2026-10-29 17:00:37,936 - nemesis-agent - [ERROR] - Command outcome unknown: TimeoutError
+2026-10-29T17:00:37.9391018Z 2026-10-29 17:00:37,939 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 503 Service Unavailable"
+2026-10-29T17:00:37.9410317Z 2026-10-29 17:00:37,940 - nemesis-agent - [WARNING] - Command refused: OUTCOME_UNKNOWN
+2026-10-29T17:00:37.9425616Z 2026-10-29 17:00:37,942 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:37.9437528Z ok
+2026-10-29T17:00:37.9511669Z test_reset_never_proxies_or_clears_state (__main__.EntrypointTests.test_reset_never_proxies_or_clears_state) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:37.9513197Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.9513457Z 
+2026-10-29T17:00:37.9513562Z         Read more about it in the
+2026-10-29T17:00:37.9513973Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.9514383Z         
+2026-10-29T17:00:37.9514579Z   @app.on_event("startup")
+2026-10-29T17:00:37.9524948Z 2026-10-29 17:00:37,952 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:37.9557502Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:37.9558059Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.9558221Z 
+2026-10-29T17:00:37.9558287Z         Read more about it in the
+2026-10-29T17:00:37.9558753Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.9559003Z         
+2026-10-29T17:00:37.9559125Z   @app.on_event("startup")
+2026-10-29T17:00:37.9559392Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:37.9559716Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.9559865Z 
+2026-10-29T17:00:37.9559926Z         Read more about it in the
+2026-10-29T17:00:37.9560161Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.9560393Z         
+2026-10-29T17:00:37.9560509Z   @app.on_event("shutdown")
+2026-10-29T17:00:37.9576322Z 2026-10-29 17:00:37,957 - nemesis-agent - [WARNING] - Command refused: RESET_REQUIRES_HARNESS
+2026-10-29T17:00:37.9578087Z 2026-10-29 17:00:37,957 - httpx - [INFO] - HTTP Request: POST http://offline/api/reset "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:37.9585412Z ok
+2026-10-29T17:00:37.9649779Z test_send_invocation_error_stays_unknown_but_setup_error_is_terminal (__main__.EntrypointTests.test_send_invocation_error_stays_unknown_but_setup_error_is_terminal) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:37.9650470Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.9650770Z 
+2026-10-29T17:00:37.9650839Z         Read more about it in the
+2026-10-29T17:00:37.9651080Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.9651317Z         
+2026-10-29T17:00:37.9651434Z   @app.on_event("startup")
+2026-10-29T17:00:37.9660167Z 2026-10-29 17:00:37,965 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:37.9693695Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:37.9694193Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.9694391Z 
+2026-10-29T17:00:37.9694451Z         Read more about it in the
+2026-10-29T17:00:37.9694684Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.9694914Z         
+2026-10-29T17:00:37.9695031Z   @app.on_event("startup")
+2026-10-29T17:00:37.9695292Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:37.9695607Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:37.9695753Z 
+2026-10-29T17:00:37.9695810Z         Read more about it in the
+2026-10-29T17:00:37.9696040Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:37.9696270Z         
+2026-10-29T17:00:37.9696387Z   @app.on_event("shutdown")
+2026-10-29T17:00:38.0477578Z 2026-10-29 17:00:38,047 - nemesis-agent - [ERROR] - Command refused before send: RuntimeError
+2026-10-29T17:00:38.0494217Z 2026-10-29 17:00:38,049 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 503 Service Unavailable"
+2026-10-29T17:00:38.0513200Z 2026-10-29 17:00:38,051 - nemesis-agent - [WARNING] - Command refused: PRE_PUBLISH_FAILED
+2026-10-29T17:00:38.0527953Z 2026-10-29 17:00:38,052 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 503 Service Unavailable"
+2026-10-29T17:00:38.1089730Z 2026-10-29 17:00:38,108 - nemesis-agent - [ERROR] - Command outcome unknown: RuntimeError
+2026-10-29T17:00:38.1106273Z 2026-10-29 17:00:38,110 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 503 Service Unavailable"
+2026-10-29T17:00:38.1124327Z 2026-10-29 17:00:38,112 - nemesis-agent - [WARNING] - Command refused: OUTCOME_UNKNOWN
+2026-10-29T17:00:38.1138883Z 2026-10-29 17:00:38,113 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:38.1154862Z ok
+2026-10-29T17:00:38.1244753Z test_unavailable_producer_is_terminal_and_does_not_poison_admission (__main__.EntrypointTests.test_unavailable_producer_is_terminal_and_does_not_poison_admission) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:38.1246017Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:38.1246289Z 
+2026-10-29T17:00:38.1246393Z         Read more about it in the
+2026-10-29T17:00:38.1246824Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:38.1247244Z         
+2026-10-29T17:00:38.1247443Z   @app.on_event("startup")
+2026-10-29T17:00:38.1257222Z 2026-10-29 17:00:38,125 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:38.1292817Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:38.1293462Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:38.1293734Z 
+2026-10-29T17:00:38.1293840Z         Read more about it in the
+2026-10-29T17:00:38.1294251Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:38.1294653Z         
+2026-10-29T17:00:38.1294852Z   @app.on_event("startup")
+2026-10-29T17:00:38.1295310Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:38.1295875Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:38.1296123Z 
+2026-10-29T17:00:38.1296216Z         Read more about it in the
+2026-10-29T17:00:38.1296603Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:38.1297002Z         
+2026-10-29T17:00:38.1297194Z   @app.on_event("shutdown")
+2026-10-29T17:00:38.2769372Z 2026-10-29 17:00:38,276 - nemesis-agent - [WARNING] - Command refused: PRODUCER_UNAVAILABLE
+2026-10-29T17:00:38.2792305Z 2026-10-29 17:00:38,279 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 503 Service Unavailable"
+2026-10-29T17:00:38.2812631Z 2026-10-29 17:00:38,281 - nemesis-agent - [WARNING] - Command refused: PRODUCER_UNAVAILABLE
+2026-10-29T17:00:38.2826671Z 2026-10-29 17:00:38,282 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 503 Service Unavailable"
+2026-10-29T17:00:38.2990162Z 2026-10-29 17:00:38,298 - httpx - [INFO] - HTTP Request: POST http://offline/attack/trigger "HTTP/1.1 200 OK"
+2026-10-29T17:00:38.3001464Z ok
+2026-10-29T17:00:38.3007844Z 
+2026-10-29T17:00:38.3008010Z ----------------------------------------------------------------------
+2026-10-29T17:00:38.3008323Z Ran 13 tests in 2.185s
+2026-10-29T17:00:38.3008454Z 
+2026-10-29T17:00:38.3008522Z OK
+2026-10-29T17:00:38.8719161Z test_actual_gaia_elasticsearch_client_goes_through_gateway_proxy (__main__.AgentHttpTests.test_actual_gaia_elasticsearch_client_goes_through_gateway_proxy) ... /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/site-packages/starlette/formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+2026-10-29T17:00:38.8721084Z   import multipart
+2026-10-29T17:00:38.9869185Z <frozen importlib._bootstrap>:1047: ImportWarning: _SixMetaPathImporter.find_spec() not found; falling back to find_module()
+2026-10-29T17:00:38.9890951Z <frozen importlib._bootstrap>:673: ImportWarning: _SixMetaPathImporter.exec_module() not found; falling back to load_module()
+2026-10-29T17:00:38.9975107Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:420: DeprecationWarning: 
+2026-10-29T17:00:38.9975679Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:38.9975927Z 
+2026-10-29T17:00:38.9976027Z         Read more about it in the
+2026-10-29T17:00:38.9976436Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:38.9976825Z         
+2026-10-29T17:00:38.9977017Z   @app.on_event("startup")
+2026-10-29T17:00:38.9979857Z /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/site-packages/fastapi/applications.py:4495: DeprecationWarning: 
+2026-10-29T17:00:38.9980484Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:38.9980872Z 
+2026-10-29T17:00:38.9980971Z         Read more about it in the
+2026-10-29T17:00:38.9981361Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:38.9981757Z         
+2026-10-29T17:00:38.9981956Z   return self.router.on_event(event_type)
+2026-10-29T17:00:38.9982392Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:434: DeprecationWarning: 
+2026-10-29T17:00:38.9982886Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:38.9983128Z 
+2026-10-29T17:00:38.9983217Z         Read more about it in the
+2026-10-29T17:00:38.9983612Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:38.9984012Z         
+2026-10-29T17:00:38.9984200Z   @app.on_event("shutdown")
+2026-10-29T17:00:39.1610231Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:39.1610777Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:39.1610959Z 
+2026-10-29T17:00:39.1611027Z         Read more about it in the
+2026-10-29T17:00:39.1611293Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:39.1611535Z         
+2026-10-29T17:00:39.1611657Z   @app.on_event("startup")
+2026-10-29T17:00:39.1611926Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:39.1612252Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:39.1612398Z 
+2026-10-29T17:00:39.1612459Z         Read more about it in the
+2026-10-29T17:00:39.1612720Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:39.1613286Z         
+2026-10-29T17:00:39.1623111Z   @app.on_event("shutdown")
+2026-10-29T17:00:39.1623574Z 2026-10-29 17:00:39,162 - gaia-agent - [INFO] - Starting Elasticsearch logs polling...
+2026-10-29T17:00:39.1642285Z 2026-10-29 17:00:39,164 - elastic_transport.transport - [INFO] - HEAD http://127.0.0.1:39229/elasticsearch/ [status:200 duration:0.001s]
+2026-10-29T17:00:39.1643061Z 2026-10-29 17:00:39,164 - gaia-agent - [INFO] - Elasticsearch Client connected successfully.
+2026-10-29T17:00:39.1664146Z 2026-10-29 17:00:39,166 - elastic_transport.transport - [INFO] - POST http://127.0.0.1:39229/elasticsearch/zero-door-logs-*/_search [status:200 duration:0.002s]
+2026-10-29T17:00:39.1666556Z 2026-10-29 17:00:39,166 - gaia-agent - [INFO] - Elasticsearch log query returned 1 hits.
+2026-10-29T17:00:40.1685251Z ok
+2026-10-29T17:00:40.1825995Z test_actual_gaia_http_and_healer_consumer_keep_ids (__main__.AgentHttpTests.test_actual_gaia_http_and_healer_consumer_keep_ids) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:420: DeprecationWarning: 
+2026-10-29T17:00:40.1827267Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:40.1827524Z 
+2026-10-29T17:00:40.1827628Z         Read more about it in the
+2026-10-29T17:00:40.1828040Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:40.1828431Z         
+2026-10-29T17:00:40.1828620Z   @app.on_event("startup")
+2026-10-29T17:00:40.1829038Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:434: DeprecationWarning: 
+2026-10-29T17:00:40.1829564Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:40.1829811Z 
+2026-10-29T17:00:40.1829903Z         Read more about it in the
+2026-10-29T17:00:40.1830287Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:40.1830870Z         
+2026-10-29T17:00:40.1831265Z   @app.on_event("shutdown")
+2026-10-29T17:00:40.1862445Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:40.1863037Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:40.1863291Z 
+2026-10-29T17:00:40.1863388Z         Read more about it in the
+2026-10-29T17:00:40.1863790Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:40.1864195Z         
+2026-10-29T17:00:40.1864392Z   @app.on_event("startup")
+2026-10-29T17:00:40.1864818Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:40.1865338Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:40.1865569Z 
+2026-10-29T17:00:40.1865667Z         Read more about it in the
+2026-10-29T17:00:40.1866056Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:40.1866466Z         
+2026-10-29T17:00:40.1866661Z   @app.on_event("shutdown")
+2026-10-29T17:00:41.1704178Z ok
+2026-10-29T17:00:41.1756041Z test_actual_r1_entrypoints_and_telemetry_use_boundary (__main__.AgentHttpTests.test_actual_r1_entrypoints_and_telemetry_use_boundary) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:420: DeprecationWarning: 
+2026-10-29T17:00:41.1756652Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:41.1756809Z 
+2026-10-29T17:00:41.1756893Z         Read more about it in the
+2026-10-29T17:00:41.1757162Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:41.1757405Z         
+2026-10-29T17:00:41.1757530Z   @app.on_event("startup")
+2026-10-29T17:00:41.1757794Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:434: DeprecationWarning: 
+2026-10-29T17:00:41.1758113Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:41.1758258Z 
+2026-10-29T17:00:41.1758370Z         Read more about it in the
+2026-10-29T17:00:41.1758604Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:41.1758837Z         
+2026-10-29T17:00:41.1758958Z   @app.on_event("shutdown")
+2026-10-29T17:00:41.1790412Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:41.1791028Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:41.1791251Z 
+2026-10-29T17:00:41.1791343Z         Read more about it in the
+2026-10-29T17:00:41.1791637Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:41.1791867Z         
+2026-10-29T17:00:41.1791985Z   @app.on_event("startup")
+2026-10-29T17:00:41.1792244Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:41.1792559Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:41.1792913Z 
+2026-10-29T17:00:41.1792968Z         Read more about it in the
+2026-10-29T17:00:41.1793198Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:41.1793434Z         
+2026-10-29T17:00:41.1793553Z   @app.on_event("shutdown")
+2026-10-29T17:00:42.1728594Z ok
+2026-10-29T17:00:42.1844842Z test_agent_refuses_a_key_file_with_another_actors_role (__main__.AgentHttpTests.test_agent_refuses_a_key_file_with_another_actors_role) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:420: DeprecationWarning: 
+2026-10-29T17:00:42.1845527Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:42.1845733Z 
+2026-10-29T17:00:42.1845802Z         Read more about it in the
+2026-10-29T17:00:42.1846074Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:42.1846320Z         
+2026-10-29T17:00:42.1846446Z   @app.on_event("startup")
+2026-10-29T17:00:42.1846961Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:434: DeprecationWarning: 
+2026-10-29T17:00:42.1847282Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:42.1847427Z 
+2026-10-29T17:00:42.1847492Z         Read more about it in the
+2026-10-29T17:00:42.1847726Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:42.1847957Z         
+2026-10-29T17:00:42.1848081Z   @app.on_event("shutdown")
+2026-10-29T17:00:42.1881858Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:42.1882460Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:42.1882716Z 
+2026-10-29T17:00:42.1882814Z         Read more about it in the
+2026-10-29T17:00:42.1883211Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:42.1883586Z         
+2026-10-29T17:00:42.1883799Z   @app.on_event("startup")
+2026-10-29T17:00:42.1884247Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:42.1884791Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:42.1885037Z 
+2026-10-29T17:00:42.1885132Z         Read more about it in the
+2026-10-29T17:00:42.1885505Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:42.1885879Z         
+2026-10-29T17:00:42.1886068Z   @app.on_event("shutdown")
+2026-10-29T17:00:43.1754115Z ok
+2026-10-29T17:00:43.1754342Z 
+2026-10-29T17:00:43.1754511Z ----------------------------------------------------------------------
+2026-10-29T17:00:43.1754763Z Ran 4 tests in 4.629s
+2026-10-29T17:00:43.1754863Z 
+2026-10-29T17:00:43.1754917Z OK
+2026-10-29T17:00:43.2973120Z ##[group]Run python -B tests/test_dashboard_measurement.py
+2026-10-29T17:00:43.2973408Z [36;1mpython -B tests/test_dashboard_measurement.py[0m
+2026-10-29T17:00:43.2973634Z [36;1mpython -B tests/test_dashboard_modes.py[0m
+2026-10-29T17:00:43.2973844Z [36;1mpython -B tests/test_dashboard_baseline_runtime.py[0m
+2026-10-29T17:00:43.2974060Z [36;1mpython -B tests/test_dashboard_mode_runtime.py[0m
+2026-10-29T17:00:43.2974254Z [36;1mpython -B tests/check_r1_baselines.py[0m
+2026-10-29T17:00:43.2992649Z shell: /usr/bin/bash -e {0}
+2026-10-29T17:00:43.2992802Z env:
+2026-10-29T17:00:43.2992961Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-10-29T17:00:43.2993210Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.9/x64/lib/pkgconfig
+2026-10-29T17:00:43.2993451Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-10-29T17:00:43.2993668Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-10-29T17:00:43.2993927Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.9/x64
+2026-10-29T17:00:43.2994146Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.9/x64/lib
+2026-10-29T17:00:43.2994337Z ##[endgroup]
+2026-10-29T17:00:43.6204261Z test_malformed_nonfinite_duplicate_and_schema (__main__.AdapterIntegrity.test_malformed_nonfinite_duplicate_and_schema) ... ok
+2026-10-29T17:00:43.9102195Z test_register_refuses_an_export_that_differs_from_score_json (__main__.AdapterIntegrity.test_register_refuses_an_export_that_differs_from_score_json) ... ok
+2026-10-29T17:00:44.0624228Z test_registry_paths_status_and_ids (__main__.AdapterIntegrity.test_registry_paths_status_and_ids) ... ok
+2026-10-29T17:00:44.2106102Z test_root_configuration (__main__.AdapterIntegrity.test_root_configuration) ... ok
+2026-10-29T17:00:44.3601132Z test_run_group_and_export_mismatch (__main__.AdapterIntegrity.test_run_group_and_export_mismatch) ... ok
+2026-10-29T17:00:44.5311788Z test_shape_of_consumed_fields_is_a_reason_code (__main__.AdapterIntegrity.test_shape_of_consumed_fields_is_a_reason_code) ... ok
+2026-10-29T17:00:44.6582057Z test_symlinked_artifact_outside_root_is_refused (__main__.AdapterIntegrity.test_symlinked_artifact_outside_root_is_refused) ... ok
+2026-10-29T17:00:44.8046326Z test_tampered_artifact_is_refused (__main__.AdapterIntegrity.test_tampered_artifact_is_refused) ... ok
+2026-10-29T17:00:45.1034320Z test_unregistered_output_is_never_listed_or_served (__main__.AdapterIntegrity.test_unregistered_output_is_never_listed_or_served) ... ok
+2026-10-29T17:00:46.1596628Z test_data_time_is_latest_scored_milestone_not_generated_at (__main__.AdapterValues.test_data_time_is_latest_scored_milestone_not_generated_at) ... ok
+2026-10-29T17:00:46.1603683Z test_e01_matches_hand_values_and_the_export_file (__main__.AdapterValues.test_e01_matches_hand_values_and_the_export_file) ... ok
+2026-10-29T17:00:46.1609270Z test_empty_run_is_empty_not_pass_or_rate (__main__.AdapterValues.test_empty_run_is_empty_not_pass_or_rate) ... ok
+2026-10-29T17:00:46.1616056Z test_missing_and_unverified_clock_stay_unknown (__main__.AdapterValues.test_missing_and_unverified_clock_stay_unknown) ... ok
+2026-10-29T17:00:46.1667027Z test_modes_labels_and_mode_violations (__main__.AdapterValues.test_modes_labels_and_mode_violations) ... ok
+2026-10-29T17:00:46.1672962Z test_null_stays_empty_and_failure_is_counted (__main__.AdapterValues.test_null_stays_empty_and_failure_is_counted) ... ok
+2026-10-29T17:00:46.4571356Z test_same_run_inputs_and_options_give_the_same_kpi (__main__.AdapterValues.test_same_run_inputs_and_options_give_the_same_kpi) ... ok
+2026-10-29T17:00:46.4614040Z test_view_leaks_no_path_and_columns_match_measurement_output (__main__.AdapterValues.test_view_leaks_no_path_and_columns_match_measurement_output) ... ok
+2026-10-29T17:00:46.7301788Z test_api_view_and_download_are_the_same_artifact (__main__.Http.test_api_view_and_download_are_the_same_artifact) ... /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/site-packages/starlette/formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+2026-10-29T17:00:46.7712228Z   import multipart
+2026-10-29T17:00:46.7712837Z <frozen importlib._bootstrap>:1047: ImportWarning: _SixMetaPathImporter.find_spec() not found; falling back to find_module()
+2026-10-29T17:00:46.7738572Z <frozen importlib._bootstrap>:673: ImportWarning: _SixMetaPathImporter.exec_module() not found; falling back to load_module()
+2026-10-29T17:00:46.8669122Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:46.8669754Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:46.8670019Z 
+2026-10-29T17:00:46.8670124Z         Read more about it in the
+2026-10-29T17:00:46.8670538Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:46.8671110Z         
+2026-10-29T17:00:46.8671299Z   @app.on_event("startup")
+2026-10-29T17:00:46.8673253Z /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/site-packages/fastapi/applications.py:4495: DeprecationWarning: 
+2026-10-29T17:00:46.8673836Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:46.8674083Z 
+2026-10-29T17:00:46.8674575Z         Read more about it in the
+2026-10-29T17:00:46.8674960Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:46.8675360Z         
+2026-10-29T17:00:46.8675560Z   return self.router.on_event(event_type)
+2026-10-29T17:00:46.8694447Z 2026-10-29 17:00:46,869 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:46.8697253Z 2026-10-29 17:00:46,869 - asyncio - [WARNING] - Executing <Task finished name='Task-1' coro=<Http.asyncSetUp() done, defined at /home/runner/work/Zero-Door/Zero-Door/tests/test_dashboard_measurement.py:417> result=None created at /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/asyncio/runners.py:100> took 0.392 seconds
+2026-10-29T17:00:47.0058989Z 2026-10-29 17:00:47,005 - asyncio - [WARNING] - Executing <Task pending name='Task-2' coro=<Http.test_api_view_and_download_are_the_same_artifact() running at /home/runner/work/Zero-Door/Zero-Door/tests/test_dashboard_measurement.py:505> cb=[_run_until_complete_cb() at /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/asyncio/base_events.py:181] created at /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/asyncio/runners.py:100> took 0.136 seconds
+2026-10-29T17:00:47.0094734Z 2026-10-29 17:00:47,009 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs "HTTP/1.1 200 OK"
+2026-10-29T17:00:47.0131216Z 2026-10-29 17:00:47,012 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs/run_e2ead959313f4d4487e36d00f7d1ca9e?group=B2&run_id=run_ffffffffffffffffffffffffffffffff "HTTP/1.1 200 OK"
+2026-10-29T17:00:47.0169705Z 2026-10-29 17:00:47,016 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs/run_e2ead959313f4d4487e36d00f7d1ca9e/files/score.json "HTTP/1.1 200 OK"
+2026-10-29T17:00:47.0202527Z 2026-10-29 17:00:47,020 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs/run_e2ead959313f4d4487e36d00f7d1ca9e/files/incidents.csv "HTTP/1.1 200 OK"
+2026-10-29T17:00:47.0233439Z 2026-10-29 17:00:47,023 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs/run_e2ead959313f4d4487e36d00f7d1ca9e/files/usage.csv "HTTP/1.1 200 OK"
+2026-10-29T17:00:47.0264871Z ok
+2026-10-29T17:00:47.0343338Z test_bad_requests_return_codes_without_paths (__main__.Http.test_bad_requests_return_codes_without_paths) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:47.0344251Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:47.0344517Z 
+2026-10-29T17:00:47.0344616Z         Read more about it in the
+2026-10-29T17:00:47.0345029Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:47.0345436Z         
+2026-10-29T17:00:47.0345631Z   @app.on_event("startup")
+2026-10-29T17:00:47.0355870Z 2026-10-29 17:00:47,035 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:47.1674728Z 2026-10-29 17:00:47,167 - asyncio - [WARNING] - Executing <Task pending name='Task-16' coro=<Http.test_bad_requests_return_codes_without_paths() running at /home/runner/work/Zero-Door/Zero-Door/tests/test_dashboard_measurement.py:530> cb=[_run_until_complete_cb() at /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/asyncio/base_events.py:181] created at /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/asyncio/runners.py:100> took 0.131 seconds
+2026-10-29T17:00:47.1700372Z 2026-10-29 17:00:47,169 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs/run_10c10343221f403b938f2c977a34af79/files/registry.json "HTTP/1.1 404 Not Found"
+2026-10-29T17:00:47.1724986Z 2026-10-29 17:00:47,172 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs/..%2F..%2Fregistry.json "HTTP/1.1 404 Not Found"
+2026-10-29T17:00:47.1748219Z 2026-10-29 17:00:47,174 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs/run_10c10343221f403b938f2c977a34af79/files/..%2Fregistry.json "HTTP/1.1 404 Not Found"
+2026-10-29T17:00:47.1774251Z 2026-10-29 17:00:47,177 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs/run_bad "HTTP/1.1 400 Bad Request"
+2026-10-29T17:00:47.1801360Z 2026-10-29 17:00:47,180 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs/run_00000000000000000000000000000000 "HTTP/1.1 404 Not Found"
+2026-10-29T17:00:47.1834101Z 2026-10-29 17:00:47,183 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs/run_10c10343221f403b938f2c977a34af79 "HTTP/1.1 422 Unprocessable Entity"
+2026-10-29T17:00:47.1864434Z ok
+2026-10-29T17:00:47.1932987Z test_chat_generates_no_reasoning (__main__.Http.test_chat_generates_no_reasoning) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:47.1933841Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:47.1934105Z 
+2026-10-29T17:00:47.1934205Z         Read more about it in the
+2026-10-29T17:00:47.1934625Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:47.1935027Z         
+2026-10-29T17:00:47.1935226Z   @app.on_event("startup")
+2026-10-29T17:00:47.1944698Z 2026-10-29 17:00:47,194 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:47.1971983Z 2026-10-29 17:00:47,197 - httpx - [INFO] - HTTP Request: GET http://offline/api/chat "HTTP/1.1 200 OK"
+2026-10-29T17:00:47.1979028Z ok
+2026-10-29T17:00:47.2040515Z test_heal_history_and_logs_report_upstream_failure (__main__.Http.test_heal_history_and_logs_report_upstream_failure) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:47.2041663Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:47.2041942Z 
+2026-10-29T17:00:47.2042046Z         Read more about it in the
+2026-10-29T17:00:47.2042458Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:47.2042868Z         
+2026-10-29T17:00:47.2043064Z   @app.on_event("startup")
+2026-10-29T17:00:47.2051342Z 2026-10-29 17:00:47,204 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:47.2063078Z 2026-10-29 17:00:47,206 - nemesis-agent - [WARNING] - Could not proxy Hephaestus heal history: ConnectionError
+2026-10-29T17:00:47.2078364Z 2026-10-29 17:00:47,207 - httpx - [INFO] - HTTP Request: GET http://offline/api/heal-history "HTTP/1.1 503 Service Unavailable"
+2026-10-29T17:00:47.2087441Z 2026-10-29 17:00:47,208 - nemesis-agent - [WARNING] - Could not fetch Hephaestus logs: ConnectionError
+2026-10-29T17:00:47.2102605Z 2026-10-29 17:00:47,210 - httpx - [INFO] - HTTP Request: GET http://offline/api/logs "HTTP/1.1 200 OK"
+2026-10-29T17:00:47.2109763Z ok
+2026-10-29T17:00:47.2172328Z test_results_need_the_reader_key_and_are_read_only (__main__.Http.test_results_need_the_reader_key_and_are_read_only) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:47.2173297Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:47.2173565Z 
+2026-10-29T17:00:47.2173668Z         Read more about it in the
+2026-10-29T17:00:47.2174084Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:47.2174495Z         
+2026-10-29T17:00:47.2174692Z   @app.on_event("startup")
+2026-10-29T17:00:47.2183186Z 2026-10-29 17:00:47,218 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:47.3449768Z 2026-10-29 17:00:47,344 - asyncio - [WARNING] - Executing <Task pending name='Task-45' coro=<Http.test_results_need_the_reader_key_and_are_read_only() running at /home/runner/work/Zero-Door/Zero-Door/tests/test_dashboard_measurement.py:487> cb=[_run_until_complete_cb() at /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/asyncio/base_events.py:181] created at /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/asyncio/runners.py:100> took 0.126 seconds
+2026-10-29T17:00:47.3452029Z 2026-10-29 17:00:47,344 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs "HTTP/1.1 401 Unauthorized"
+2026-10-29T17:00:47.3455391Z 2026-10-29 17:00:47,345 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs "HTTP/1.1 401 Unauthorized"
+2026-10-29T17:00:47.3460023Z 2026-10-29 17:00:47,345 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs "HTTP/1.1 401 Unauthorized"
+2026-10-29T17:00:47.3464273Z 2026-10-29 17:00:47,346 - httpx - [INFO] - HTTP Request: POST http://offline/api/results/runs/run_05e638e039b548fea23e3705603e0f64 "HTTP/1.1 405 Method Not Allowed"
+2026-10-29T17:00:47.3467980Z 2026-10-29 17:00:47,346 - httpx - [INFO] - HTTP Request: POST http://offline/api/results/registry "HTTP/1.1 405 Method Not Allowed"
+2026-10-29T17:00:47.3471895Z 2026-10-29 17:00:47,347 - httpx - [INFO] - HTTP Request: PUT http://offline/api/results/runs/run_05e638e039b548fea23e3705603e0f64 "HTTP/1.1 405 Method Not Allowed"
+2026-10-29T17:00:47.3475349Z 2026-10-29 17:00:47,347 - httpx - [INFO] - HTTP Request: PUT http://offline/api/results/registry "HTTP/1.1 405 Method Not Allowed"
+2026-10-29T17:00:47.3478937Z 2026-10-29 17:00:47,347 - httpx - [INFO] - HTTP Request: DELETE http://offline/api/results/runs/run_05e638e039b548fea23e3705603e0f64 "HTTP/1.1 405 Method Not Allowed"
+2026-10-29T17:00:47.3482591Z 2026-10-29 17:00:47,348 - httpx - [INFO] - HTTP Request: DELETE http://offline/api/results/registry "HTTP/1.1 405 Method Not Allowed"
+2026-10-29T17:00:47.3486109Z 2026-10-29 17:00:47,348 - httpx - [INFO] - HTTP Request: PATCH http://offline/api/results/runs/run_05e638e039b548fea23e3705603e0f64 "HTTP/1.1 405 Method Not Allowed"
+2026-10-29T17:00:47.3489391Z 2026-10-29 17:00:47,348 - httpx - [INFO] - HTTP Request: PATCH http://offline/api/results/registry "HTTP/1.1 405 Method Not Allowed"
+2026-10-29T17:00:47.3494370Z 2026-10-29 17:00:47,349 - httpx - [INFO] - HTTP Request: GET http://offline/api/status "HTTP/1.1 401 Unauthorized"
+2026-10-29T17:00:47.3499946Z 2026-10-29 17:00:47,349 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs "HTTP/1.1 503 Service Unavailable"
+2026-10-29T17:00:47.3530940Z ok
+2026-10-29T17:00:47.3595010Z test_status_reports_no_data_and_source_error_not_zero (__main__.Http.test_status_reports_no_data_and_source_error_not_zero) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:47.3595978Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:47.3596241Z 
+2026-10-29T17:00:47.3596345Z         Read more about it in the
+2026-10-29T17:00:47.3597008Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:47.3597421Z         
+2026-10-29T17:00:47.3597615Z   @app.on_event("startup")
+2026-10-29T17:00:47.3607398Z 2026-10-29 17:00:47,360 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:47.3618849Z 2026-10-29 17:00:47,361 - nemesis-agent - [WARNING] - Error querying Prometheus for dashboard: ConnectionError
+2026-10-29T17:00:47.3636523Z 2026-10-29 17:00:47,363 - httpx - [INFO] - HTTP Request: GET http://offline/api/status "HTTP/1.1 200 OK"
+2026-10-29T17:00:47.3660209Z 2026-10-29 17:00:47,365 - httpx - [INFO] - HTTP Request: GET http://offline/api/status "HTTP/1.1 200 OK"
+2026-10-29T17:00:47.3667429Z ok
+2026-10-29T17:00:47.6386872Z test_cli_receipt_records_the_root_at_start_and_exit (__main__.ResultsServer.test_cli_receipt_records_the_root_at_start_and_exit) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:47.6387973Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:47.6388248Z 
+2026-10-29T17:00:47.6388348Z         Read more about it in the
+2026-10-29T17:00:47.6388777Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:47.6389480Z         
+2026-10-29T17:00:47.6389686Z   @app.on_event("startup")
+2026-10-29T17:00:47.6402039Z 2026-10-29 17:00:47,640 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:47.6405765Z 2026-10-29 17:00:47,640 - asyncio - [WARNING] - Executing <Task finished name='Task-58' coro=<ResultsServer.asyncSetUp() done, defined at /home/runner/work/Zero-Door/Zero-Door/tests/test_dashboard_measurement.py:541> result=None created at /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/asyncio/runners.py:100> took 0.273 seconds
+2026-10-29T17:00:47.6644328Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:47.6644944Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:47.6645208Z 
+2026-10-29T17:00:47.6645313Z         Read more about it in the
+2026-10-29T17:00:47.6645737Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:47.6646147Z         
+2026-10-29T17:00:47.6646344Z   @app.on_event("startup")
+2026-10-29T17:00:47.6655462Z 2026-10-29 17:00:47,665 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:47.6719501Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:47.6720096Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:47.6720364Z 
+2026-10-29T17:00:47.6720463Z         Read more about it in the
+2026-10-29T17:00:47.6721048Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:47.6721457Z         
+2026-10-29T17:00:47.6721661Z   @app.on_event("startup")
+2026-10-29T17:00:47.6731091Z 2026-10-29 17:00:47,672 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:47.6789447Z ok
+2026-10-29T17:00:47.9668101Z test_ctrl_c_still_records_root_integrity_and_reports_changes (__main__.ResultsServer.test_ctrl_c_still_records_root_integrity_and_reports_changes) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:47.9668758Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:47.9668917Z 
+2026-10-29T17:00:47.9668984Z         Read more about it in the
+2026-10-29T17:00:47.9669243Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:47.9669488Z         
+2026-10-29T17:00:47.9669610Z   @app.on_event("startup")
+2026-10-29T17:00:47.9680010Z 2026-10-29 17:00:47,967 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:47.9682579Z 2026-10-29 17:00:47,968 - asyncio - [WARNING] - Executing <Task finished name='Task-62' coro=<ResultsServer.asyncSetUp() done, defined at /home/runner/work/Zero-Door/Zero-Door/tests/test_dashboard_measurement.py:541> result=None created at /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/asyncio/runners.py:100> took 0.289 seconds
+2026-10-29T17:00:47.9742239Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:47.9742646Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:47.9742797Z 
+2026-10-29T17:00:47.9742857Z         Read more about it in the
+2026-10-29T17:00:47.9743097Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:47.9743338Z         
+2026-10-29T17:00:47.9743455Z   @app.on_event("startup")
+2026-10-29T17:00:47.9753416Z 2026-10-29 17:00:47,975 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:47.9817289Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:47.9817937Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:47.9818164Z 
+2026-10-29T17:00:47.9818248Z         Read more about it in the
+2026-10-29T17:00:47.9818563Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:47.9818795Z         
+2026-10-29T17:00:47.9818910Z   @app.on_event("startup")
+2026-10-29T17:00:47.9828376Z 2026-10-29 17:00:47,982 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:47.9885821Z ok
+2026-10-29T17:00:48.2949922Z test_other_routes_and_startup_never_reach_upstreams (__main__.ResultsServer.test_other_routes_and_startup_never_reach_upstreams) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:48.2950781Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:48.2950976Z 
+2026-10-29T17:00:48.2951041Z         Read more about it in the
+2026-10-29T17:00:48.2951333Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:48.2951589Z         
+2026-10-29T17:00:48.2951716Z   @app.on_event("startup")
+2026-10-29T17:00:48.2961868Z 2026-10-29 17:00:48,296 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:48.2964380Z 2026-10-29 17:00:48,296 - asyncio - [WARNING] - Executing <Task finished name='Task-66' coro=<ResultsServer.asyncSetUp() done, defined at /home/runner/work/Zero-Door/Zero-Door/tests/test_dashboard_measurement.py:541> result=None created at /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/asyncio/runners.py:100> took 0.307 seconds
+2026-10-29T17:00:48.2971276Z 2026-10-29 17:00:48,297 - httpx - [INFO] - HTTP Request: GET http://offline/api/status "HTTP/1.1 404 Not Found"
+2026-10-29T17:00:48.2975447Z 2026-10-29 17:00:48,297 - httpx - [INFO] - HTTP Request: GET http://offline/api/logs "HTTP/1.1 404 Not Found"
+2026-10-29T17:00:48.2979047Z 2026-10-29 17:00:48,297 - httpx - [INFO] - HTTP Request: GET http://offline/api/heal-history "HTTP/1.1 404 Not Found"
+2026-10-29T17:00:48.2982710Z 2026-10-29 17:00:48,298 - httpx - [INFO] - HTTP Request: POST http://offline/api/chat "HTTP/1.1 404 Not Found"
+2026-10-29T17:00:48.2986270Z 2026-10-29 17:00:48,298 - httpx - [INFO] - HTTP Request: POST http://offline/attack "HTTP/1.1 404 Not Found"
+2026-10-29T17:00:48.2989593Z 2026-10-29 17:00:48,298 - httpx - [INFO] - HTTP Request: GET http://offline/healthz "HTTP/1.1 404 Not Found"
+2026-10-29T17:00:48.2993129Z 2026-10-29 17:00:48,299 - httpx - [INFO] - HTTP Request: GET http://offline/dashboard/index.html "HTTP/1.1 404 Not Found"
+2026-10-29T17:00:48.2996391Z 2026-10-29 17:00:48,299 - httpx - [INFO] - HTTP Request: POST http://offline/api/reset "HTTP/1.1 404 Not Found"
+2026-10-29T17:00:48.3045787Z ok
+2026-10-29T17:00:48.6222727Z test_refuses_a_root_without_a_registry_or_a_relative_root (__main__.ResultsServer.test_refuses_a_root_without_a_registry_or_a_relative_root) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:48.6223873Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:48.6224148Z 
+2026-10-29T17:00:48.6224249Z         Read more about it in the
+2026-10-29T17:00:48.6224684Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:48.6225091Z         
+2026-10-29T17:00:48.6225284Z   @app.on_event("startup")
+2026-10-29T17:00:48.6235103Z 2026-10-29 17:00:48,623 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:48.6237441Z 2026-10-29 17:00:48,623 - asyncio - [WARNING] - Executing <Task finished name='Task-71' coro=<ResultsServer.asyncSetUp() done, defined at /home/runner/work/Zero-Door/Zero-Door/tests/test_dashboard_measurement.py:541> result=None created at /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/asyncio/runners.py:100> took 0.319 seconds
+2026-10-29T17:00:48.6283250Z ok
+2026-10-29T17:00:48.9003244Z test_serves_exactly_the_given_root_and_leaves_it_unchanged (__main__.ResultsServer.test_serves_exactly_the_given_root_and_leaves_it_unchanged) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/nemesis/main.py:423: DeprecationWarning: 
+2026-10-29T17:00:48.9004376Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:48.9004648Z 
+2026-10-29T17:00:48.9004750Z         Read more about it in the
+2026-10-29T17:00:48.9005185Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:48.9005599Z         
+2026-10-29T17:00:48.9005796Z   @app.on_event("startup")
+2026-10-29T17:00:48.9016027Z 2026-10-29 17:00:48,901 - nemesis-agent - [WARNING] - Failed to mount static directory: Directory 'static' does not exist
+2026-10-29T17:00:48.9018899Z 2026-10-29 17:00:48,901 - asyncio - [WARNING] - Executing <Task finished name='Task-75' coro=<ResultsServer.asyncSetUp() done, defined at /home/runner/work/Zero-Door/Zero-Door/tests/test_dashboard_measurement.py:541> result=None created at /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/asyncio/runners.py:100> took 0.273 seconds
+2026-10-29T17:00:48.9083243Z 2026-10-29 17:00:48,908 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs "HTTP/1.1 200 OK"
+2026-10-29T17:00:48.9142579Z 2026-10-29 17:00:48,914 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs/run_cabc7e325f124b27ac6b6aaa00025611 "HTTP/1.1 200 OK"
+2026-10-29T17:00:48.9200381Z 2026-10-29 17:00:48,919 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs/run_cabc7e325f124b27ac6b6aaa00025611/files/score.json "HTTP/1.1 200 OK"
+2026-10-29T17:00:48.9256974Z 2026-10-29 17:00:48,925 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs/run_cabc7e325f124b27ac6b6aaa00025611/files/incidents.csv "HTTP/1.1 200 OK"
+2026-10-29T17:00:48.9313641Z 2026-10-29 17:00:48,931 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs/run_64aa035ed9b341ef9c3331105880b716 "HTTP/1.1 200 OK"
+2026-10-29T17:00:48.9370249Z 2026-10-29 17:00:48,936 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs/run_64aa035ed9b341ef9c3331105880b716/files/score.json "HTTP/1.1 200 OK"
+2026-10-29T17:00:48.9426557Z 2026-10-29 17:00:48,942 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs/run_64aa035ed9b341ef9c3331105880b716/files/incidents.csv "HTTP/1.1 200 OK"
+2026-10-29T17:00:48.9518852Z 2026-10-29 17:00:48,951 - httpx - [INFO] - HTTP Request: GET http://offline/dashboard/results.html "HTTP/1.1 200 OK"
+2026-10-29T17:00:48.9581172Z 2026-10-29 17:00:48,957 - httpx - [INFO] - HTTP Request: GET http://offline/dashboard/results.js "HTTP/1.1 200 OK"
+2026-10-29T17:00:48.9603068Z 2026-10-29 17:00:48,960 - httpx - [INFO] - HTTP Request: GET http://offline/api/results/runs "HTTP/1.1 401 Unauthorized"
+2026-10-29T17:00:48.9623494Z 2026-10-29 17:00:48,962 - httpx - [INFO] - HTTP Request: POST http://offline/api/results/runs "HTTP/1.1 405 Method Not Allowed"
+2026-10-29T17:00:48.9677764Z ok
+2026-10-29T17:00:48.9712990Z test_budget_covers_timeout_no_effect_and_verification (__main__.RuntimePlan.test_budget_covers_timeout_no_effect_and_verification) ... ok
+2026-10-29T17:00:48.9739963Z test_runbook_quotes_the_computed_numbers (__main__.RuntimePlan.test_runbook_quotes_the_computed_numbers) ... ok
+2026-10-29T17:00:48.9767203Z test_the_reviewed_inconsistencies_are_rejected (__main__.RuntimePlan.test_the_reviewed_inconsistencies_are_rejected) ... ok
+2026-10-29T17:00:48.9770832Z test_console_has_no_kpi_path_or_synthetic_numbers (__main__.StaticPages.test_console_has_no_kpi_path_or_synthetic_numbers) ... ok
+2026-10-29T17:00:49.1785197Z test_refresh_keeps_stale_only_for_transient_failures (__main__.StaticPages.test_refresh_keeps_stale_only_for_transient_failures) ... ok
+2026-10-29T17:00:49.1794804Z test_results_page_is_get_only_text_only_and_self_contained (__main__.StaticPages.test_results_page_is_get_only_text_only_and_self_contained) ... ok
+2026-10-29T17:00:49.1795588Z 
+2026-10-29T17:00:49.1795747Z ----------------------------------------------------------------------
+2026-10-29T17:00:49.1796065Z Ran 34 tests in 5.750s
+2026-10-29T17:00:49.1796198Z 
+2026-10-29T17:00:49.1796272Z OK
+2026-10-29T17:00:49.6752239Z test_only_b1_auto_decides_through_the_real_consumer (__main__.ConsumerModes.test_only_b1_auto_decides_through_the_real_consumer) ... /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/site-packages/starlette/formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+2026-10-29T17:00:49.6753376Z   import multipart
+2026-10-29T17:00:49.7573124Z <frozen importlib._bootstrap>:1047: ImportWarning: _SixMetaPathImporter.find_spec() not found; falling back to find_module()
+2026-10-29T17:00:49.7595138Z <frozen importlib._bootstrap>:673: ImportWarning: _SixMetaPathImporter.exec_module() not found; falling back to load_module()
+2026-10-29T17:00:49.7683643Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:420: DeprecationWarning: 
+2026-10-29T17:00:49.7684143Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:49.7684343Z 
+2026-10-29T17:00:49.7684413Z         Read more about it in the
+2026-10-29T17:00:49.7684676Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:49.7684915Z         
+2026-10-29T17:00:49.7685038Z   @app.on_event("startup")
+2026-10-29T17:00:49.7687245Z /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/site-packages/fastapi/applications.py:4495: DeprecationWarning: 
+2026-10-29T17:00:49.7687772Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:49.7687923Z 
+2026-10-29T17:00:49.7687980Z         Read more about it in the
+2026-10-29T17:00:49.7688222Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:49.7688455Z         
+2026-10-29T17:00:49.7688579Z   return self.router.on_event(event_type)
+2026-10-29T17:00:49.7688857Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:434: DeprecationWarning: 
+2026-10-29T17:00:49.7689162Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:49.7689308Z 
+2026-10-29T17:00:49.7689363Z         Read more about it in the
+2026-10-29T17:00:49.7689594Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:49.7689820Z         
+2026-10-29T17:00:49.7689935Z   @app.on_event("shutdown")
+2026-10-29T17:00:49.9318315Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:49.9318811Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:49.9318969Z 
+2026-10-29T17:00:49.9319304Z         Read more about it in the
+2026-10-29T17:00:49.9319561Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:49.9319809Z         
+2026-10-29T17:00:49.9319946Z   @app.on_event("startup")
+2026-10-29T17:00:49.9320209Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:49.9320528Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:49.9320852Z 
+2026-10-29T17:00:49.9320910Z         Read more about it in the
+2026-10-29T17:00:49.9321145Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:49.9321378Z         
+2026-10-29T17:00:49.9321494Z   @app.on_event("shutdown")
+2026-10-29T17:00:50.4449823Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:420: DeprecationWarning: 
+2026-10-29T17:00:50.4450362Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:50.4450725Z 
+2026-10-29T17:00:50.4450854Z         Read more about it in the
+2026-10-29T17:00:50.4451251Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:50.4451854Z         
+2026-10-29T17:00:50.4452034Z   @app.on_event("startup")
+2026-10-29T17:00:50.4452417Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:434: DeprecationWarning: 
+2026-10-29T17:00:50.4452788Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:50.4452933Z 
+2026-10-29T17:00:50.4452992Z         Read more about it in the
+2026-10-29T17:00:50.4453263Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:50.4453528Z         
+2026-10-29T17:00:50.4453647Z   @app.on_event("shutdown")
+2026-10-29T17:00:50.4484857Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:50.4485354Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:50.4485616Z 
+2026-10-29T17:00:50.4485704Z         Read more about it in the
+2026-10-29T17:00:50.4486055Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:50.4486413Z         
+2026-10-29T17:00:50.4486614Z   @app.on_event("startup")
+2026-10-29T17:00:50.4487008Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:50.4487490Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:50.4487709Z 
+2026-10-29T17:00:50.4487796Z         Read more about it in the
+2026-10-29T17:00:50.4488091Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:50.4488315Z         
+2026-10-29T17:00:50.4488428Z   @app.on_event("shutdown")
+2026-10-29T17:00:50.9602746Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:420: DeprecationWarning: 
+2026-10-29T17:00:50.9603369Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:50.9603610Z 
+2026-10-29T17:00:50.9603732Z         Read more about it in the
+2026-10-29T17:00:50.9604143Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:50.9604513Z         
+2026-10-29T17:00:50.9604694Z   @app.on_event("startup")
+2026-10-29T17:00:50.9605076Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:434: DeprecationWarning: 
+2026-10-29T17:00:50.9605469Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:50.9605615Z 
+2026-10-29T17:00:50.9605677Z         Read more about it in the
+2026-10-29T17:00:50.9605911Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:50.9606142Z         
+2026-10-29T17:00:50.9606259Z   @app.on_event("shutdown")
+2026-10-29T17:00:50.9637651Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:50.9638366Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:50.9638594Z 
+2026-10-29T17:00:50.9638677Z         Read more about it in the
+2026-10-29T17:00:50.9639036Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:50.9639396Z         
+2026-10-29T17:00:50.9639568Z   @app.on_event("startup")
+2026-10-29T17:00:50.9639965Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:50.9640451Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:50.9640794Z 
+2026-10-29T17:00:50.9640866Z         Read more about it in the
+2026-10-29T17:00:50.9641098Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:50.9641324Z         
+2026-10-29T17:00:50.9641438Z   @app.on_event("shutdown")
+2026-10-29T17:00:51.4820515Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:420: DeprecationWarning: 
+2026-10-29T17:00:51.4821265Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:51.4821524Z 
+2026-10-29T17:00:51.4821905Z         Read more about it in the
+2026-10-29T17:00:51.4822309Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:51.4822706Z         
+2026-10-29T17:00:51.4822896Z   @app.on_event("startup")
+2026-10-29T17:00:51.4823299Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:434: DeprecationWarning: 
+2026-10-29T17:00:51.4823825Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:51.4824075Z 
+2026-10-29T17:00:51.4824169Z         Read more about it in the
+2026-10-29T17:00:51.4824552Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:51.4824939Z         
+2026-10-29T17:00:51.4825126Z   @app.on_event("shutdown")
+2026-10-29T17:00:51.4866188Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:51.4866811Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:51.4867078Z 
+2026-10-29T17:00:51.4867182Z         Read more about it in the
+2026-10-29T17:00:51.4867594Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:51.4867986Z         
+2026-10-29T17:00:51.4868184Z   @app.on_event("startup")
+2026-10-29T17:00:51.4868648Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:51.4869219Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:51.4869473Z 
+2026-10-29T17:00:51.4869568Z         Read more about it in the
+2026-10-29T17:00:51.4869953Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:51.4870341Z         
+2026-10-29T17:00:51.4870534Z   @app.on_event("shutdown")
+2026-10-29T17:00:51.9981133Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:420: DeprecationWarning: 
+2026-10-29T17:00:51.9981706Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:51.9981956Z 
+2026-10-29T17:00:51.9982053Z         Read more about it in the
+2026-10-29T17:00:51.9982442Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:51.9982815Z         
+2026-10-29T17:00:51.9982998Z   @app.on_event("startup")
+2026-10-29T17:00:51.9983395Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:434: DeprecationWarning: 
+2026-10-29T17:00:51.9983870Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:51.9984042Z 
+2026-10-29T17:00:51.9984100Z         Read more about it in the
+2026-10-29T17:00:51.9984333Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:51.9984563Z         
+2026-10-29T17:00:51.9984883Z   @app.on_event("shutdown")
+2026-10-29T17:00:52.0015265Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:52.0015755Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:52.0015980Z 
+2026-10-29T17:00:52.0016066Z         Read more about it in the
+2026-10-29T17:00:52.0016423Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:52.0016705Z         
+2026-10-29T17:00:52.0016871Z   @app.on_event("startup")
+2026-10-29T17:00:52.0017244Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:52.0017709Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:52.0017852Z 
+2026-10-29T17:00:52.0017908Z         Read more about it in the
+2026-10-29T17:00:52.0018133Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:52.0018365Z         
+2026-10-29T17:00:52.0018481Z   @app.on_event("shutdown")
+2026-10-29T17:00:52.5081870Z ok
+2026-10-29T17:00:52.5146100Z test_b0_with_a_forged_operator_decision_is_still_refused (__main__.ManualTrigger.test_b0_with_a_forged_operator_decision_is_still_refused) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:420: DeprecationWarning: 
+2026-10-29T17:00:52.5147391Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:52.5147649Z 
+2026-10-29T17:00:52.5147746Z         Read more about it in the
+2026-10-29T17:00:52.5148161Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:52.5148549Z         
+2026-10-29T17:00:52.5148741Z   @app.on_event("startup")
+2026-10-29T17:00:52.5149166Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:434: DeprecationWarning: 
+2026-10-29T17:00:52.5149685Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:52.5149947Z 
+2026-10-29T17:00:52.5150039Z         Read more about it in the
+2026-10-29T17:00:52.5150431Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:52.5151007Z         
+2026-10-29T17:00:52.5151199Z   @app.on_event("shutdown")
+2026-10-29T17:00:52.5188956Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:52.5189581Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:52.5189853Z 
+2026-10-29T17:00:52.5189953Z         Read more about it in the
+2026-10-29T17:00:52.5190374Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:52.5190918Z         
+2026-10-29T17:00:52.5191112Z   @app.on_event("startup")
+2026-10-29T17:00:52.5191574Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:52.5192170Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:52.5192423Z 
+2026-10-29T17:00:52.5192520Z         Read more about it in the
+2026-10-29T17:00:52.5192907Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:52.5193310Z         
+2026-10-29T17:00:52.5193503Z   @app.on_event("shutdown")
+2026-10-29T17:00:52.5327388Z 2026-10-29 17:00:52,532 - hephaestus-agent - [WARNING] - MODE_AUDIT {"context": {"group": "B0", "run_id": "run_a4cb73f946dc4fe282c957906a1ecb43", "trial_id": "trl_fa178dbcf55c4eb580494f893be5fb00"}, "reason": "DECISION_MISSING_OR_AMBIGUOUS", "route": "/heal/trigger"}
+2026-10-29T17:00:52.5347648Z 2026-10-29 17:00:52,534 - httpx - [INFO] - HTTP Request: POST http://offline/heal/trigger "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:53.0342388Z 2026-10-29 17:00:53,033 - asyncio - [WARNING] - Executing <Task finished name='Task-3' coro=<ManualTrigger.asyncTearDown() done, defined at /home/runner/work/Zero-Door/Zero-Door/tests/test_dashboard_modes.py:188> result=None created at /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/asyncio/runners.py:100> took 0.498 seconds
+2026-10-29T17:00:53.0343131Z ok
+2026-10-29T17:00:53.0403536Z test_bm_operator_decision_is_admitted_but_production_executor_stays_disabled (__main__.ManualTrigger.test_bm_operator_decision_is_admitted_but_production_executor_stays_disabled) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:420: DeprecationWarning: 
+2026-10-29T17:00:53.0404662Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:53.0404920Z 
+2026-10-29T17:00:53.0405020Z         Read more about it in the
+2026-10-29T17:00:53.0405428Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:53.0405823Z         
+2026-10-29T17:00:53.0406016Z   @app.on_event("startup")
+2026-10-29T17:00:53.0406441Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:434: DeprecationWarning: 
+2026-10-29T17:00:53.0406972Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:53.0407219Z 
+2026-10-29T17:00:53.0407310Z         Read more about it in the
+2026-10-29T17:00:53.0408022Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:53.0408417Z         
+2026-10-29T17:00:53.0408609Z   @app.on_event("shutdown")
+2026-10-29T17:00:53.0439346Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:53.0439947Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:53.0440205Z 
+2026-10-29T17:00:53.0440304Z         Read more about it in the
+2026-10-29T17:00:53.0440866Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:53.0441238Z         
+2026-10-29T17:00:53.0441420Z   @app.on_event("startup")
+2026-10-29T17:00:53.0441864Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:53.0442397Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:53.0442629Z 
+2026-10-29T17:00:53.0442728Z         Read more about it in the
+2026-10-29T17:00:53.0443113Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:53.0443506Z         
+2026-10-29T17:00:53.0443693Z   @app.on_event("shutdown")
+2026-10-29T17:00:53.0533864Z 2026-10-29 17:00:53,053 - httpx - [INFO] - HTTP Request: POST http://offline/heal/trigger "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:53.5531062Z 2026-10-29 17:00:53,552 - asyncio - [WARNING] - Executing <Task finished name='Task-9' coro=<ManualTrigger.asyncTearDown() done, defined at /home/runner/work/Zero-Door/Zero-Door/tests/test_dashboard_modes.py:188> result=None created at /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/asyncio/runners.py:100> took 0.499 seconds
+2026-10-29T17:00:53.5531836Z ok
+2026-10-29T17:00:53.5592101Z test_mode_refusals_hold_even_with_an_executor (__main__.ManualTrigger.test_mode_refusals_hold_even_with_an_executor) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:420: DeprecationWarning: 
+2026-10-29T17:00:53.5593027Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:53.5593271Z 
+2026-10-29T17:00:53.5593371Z         Read more about it in the
+2026-10-29T17:00:53.5593769Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:53.5594163Z         
+2026-10-29T17:00:53.5594351Z   @app.on_event("startup")
+2026-10-29T17:00:53.5594756Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:434: DeprecationWarning: 
+2026-10-29T17:00:53.5595281Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:53.5595528Z 
+2026-10-29T17:00:53.5595619Z         Read more about it in the
+2026-10-29T17:00:53.5596003Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:53.5596660Z         
+2026-10-29T17:00:53.5596848Z   @app.on_event("shutdown")
+2026-10-29T17:00:53.5627384Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:53.5627781Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:53.5627950Z 
+2026-10-29T17:00:53.5628014Z         Read more about it in the
+2026-10-29T17:00:53.5628283Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:53.5628535Z         
+2026-10-29T17:00:53.5628662Z   @app.on_event("startup")
+2026-10-29T17:00:53.5628941Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:53.5629303Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:53.5629461Z 
+2026-10-29T17:00:53.5629523Z         Read more about it in the
+2026-10-29T17:00:53.5629778Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:53.5630129Z         
+2026-10-29T17:00:53.5630289Z   @app.on_event("shutdown")
+2026-10-29T17:00:53.5707090Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:420: DeprecationWarning: 
+2026-10-29T17:00:53.5707610Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:53.5707776Z 
+2026-10-29T17:00:53.5707838Z         Read more about it in the
+2026-10-29T17:00:53.5708149Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:53.5708523Z         
+2026-10-29T17:00:53.5708851Z   @app.on_event("startup")
+2026-10-29T17:00:53.5717818Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:434: DeprecationWarning: 
+2026-10-29T17:00:53.5718283Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:53.5718492Z 
+2026-10-29T17:00:53.5718554Z         Read more about it in the
+2026-10-29T17:00:53.5718812Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:53.5719047Z         
+2026-10-29T17:00:53.5719167Z   @app.on_event("shutdown")
+2026-10-29T17:00:53.5742200Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:53.5742697Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:53.5742885Z 
+2026-10-29T17:00:53.5742941Z         Read more about it in the
+2026-10-29T17:00:53.5743173Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:53.5743404Z         
+2026-10-29T17:00:53.5743520Z   @app.on_event("startup")
+2026-10-29T17:00:53.5743779Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:53.5744091Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:53.5744232Z 
+2026-10-29T17:00:53.5744291Z         Read more about it in the
+2026-10-29T17:00:53.5744516Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:53.5744738Z         
+2026-10-29T17:00:53.5744856Z   @app.on_event("shutdown")
+2026-10-29T17:00:53.6076209Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:420: DeprecationWarning: 
+2026-10-29T17:00:53.6076708Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:53.6076896Z 
+2026-10-29T17:00:53.6076957Z         Read more about it in the
+2026-10-29T17:00:53.6077202Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:53.6077442Z         
+2026-10-29T17:00:53.6077564Z   @app.on_event("startup")
+2026-10-29T17:00:53.6077822Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:434: DeprecationWarning: 
+2026-10-29T17:00:53.6078132Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:53.6078281Z 
+2026-10-29T17:00:53.6078501Z         Read more about it in the
+2026-10-29T17:00:53.6078736Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:53.6078970Z         
+2026-10-29T17:00:53.6079085Z   @app.on_event("shutdown")
+2026-10-29T17:00:53.6109454Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:53.6109940Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:53.6110124Z 
+2026-10-29T17:00:53.6110184Z         Read more about it in the
+2026-10-29T17:00:53.6110408Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:53.6110772Z         
+2026-10-29T17:00:53.6110954Z   @app.on_event("startup")
+2026-10-29T17:00:53.6111206Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:53.6111520Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:53.6111663Z 
+2026-10-29T17:00:53.6111719Z         Read more about it in the
+2026-10-29T17:00:53.6111942Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:53.6112282Z         
+2026-10-29T17:00:53.6112396Z   @app.on_event("shutdown")
+2026-10-29T17:00:53.6180772Z 2026-10-29 17:00:53,617 - httpx - [INFO] - HTTP Request: POST http://offline/heal/trigger "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:53.6223357Z 2026-10-29 17:00:53,622 - httpx - [INFO] - HTTP Request: POST http://offline/heal/trigger "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:53.6263974Z 2026-10-29 17:00:53,626 - httpx - [INFO] - HTTP Request: POST http://offline/heal/trigger "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:54.1259158Z 2026-10-29 17:00:54,125 - asyncio - [WARNING] - Executing <Task finished name='Task-15' coro=<ManualTrigger.asyncTearDown() done, defined at /home/runner/work/Zero-Door/Zero-Door/tests/test_dashboard_modes.py:188> result=None created at /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/asyncio/runners.py:100> took 0.499 seconds
+2026-10-29T17:00:54.1259912Z ok
+2026-10-29T17:00:54.1319949Z test_positive_control_one_action_per_operator_decision (__main__.ManualTrigger.test_positive_control_one_action_per_operator_decision) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:420: DeprecationWarning: 
+2026-10-29T17:00:54.1320574Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:54.1320868Z 
+2026-10-29T17:00:54.1320934Z         Read more about it in the
+2026-10-29T17:00:54.1321194Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:54.1321435Z         
+2026-10-29T17:00:54.1321556Z   @app.on_event("startup")
+2026-10-29T17:00:54.1321812Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:434: DeprecationWarning: 
+2026-10-29T17:00:54.1322136Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:54.1322284Z 
+2026-10-29T17:00:54.1322342Z         Read more about it in the
+2026-10-29T17:00:54.1322605Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:54.1322836Z         
+2026-10-29T17:00:54.1322953Z   @app.on_event("shutdown")
+2026-10-29T17:00:54.1353996Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:54.1354491Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:54.1354674Z 
+2026-10-29T17:00:54.1354731Z         Read more about it in the
+2026-10-29T17:00:54.1354959Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:54.1355190Z         
+2026-10-29T17:00:54.1355303Z   @app.on_event("startup")
+2026-10-29T17:00:54.1355561Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:54.1356075Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:54.1356220Z 
+2026-10-29T17:00:54.1356272Z         Read more about it in the
+2026-10-29T17:00:54.1356496Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:54.1356726Z         
+2026-10-29T17:00:54.1356839Z   @app.on_event("shutdown")
+2026-10-29T17:00:54.1465415Z 2026-10-29 17:00:54,146 - httpx - [INFO] - HTTP Request: POST http://offline/heal/trigger "HTTP/1.1 200 OK"
+2026-10-29T17:00:54.1511357Z 2026-10-29 17:00:54,151 - httpx - [INFO] - HTTP Request: POST http://offline/heal/trigger "HTTP/1.1 200 OK"
+2026-10-29T17:00:54.6505350Z 2026-10-29 17:00:54,650 - asyncio - [WARNING] - Executing <Task finished name='Task-23' coro=<ManualTrigger.asyncTearDown() done, defined at /home/runner/work/Zero-Door/Zero-Door/tests/test_dashboard_modes.py:188> result=None created at /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/asyncio/runners.py:100> took 0.499 seconds
+2026-10-29T17:00:54.6506087Z ok
+2026-10-29T17:00:54.6654580Z test_trigger_needs_the_trusted_context_and_heal_operator (__main__.ManualTrigger.test_trigger_needs_the_trusted_context_and_heal_operator) ... /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:420: DeprecationWarning: 
+2026-10-29T17:00:54.6655380Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:54.6655539Z 
+2026-10-29T17:00:54.6655601Z         Read more about it in the
+2026-10-29T17:00:54.6655856Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:54.6656100Z         
+2026-10-29T17:00:54.6656222Z   @app.on_event("startup")
+2026-10-29T17:00:54.6656488Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/gaia/main.py:434: DeprecationWarning: 
+2026-10-29T17:00:54.6656802Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:54.6656949Z 
+2026-10-29T17:00:54.6657010Z         Read more about it in the
+2026-10-29T17:00:54.6657248Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:54.6657481Z         
+2026-10-29T17:00:54.6657601Z   @app.on_event("shutdown")
+2026-10-29T17:00:54.6688554Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:501: DeprecationWarning: 
+2026-10-29T17:00:54.6689047Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:54.6689245Z 
+2026-10-29T17:00:54.6689304Z         Read more about it in the
+2026-10-29T17:00:54.6689536Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:54.6689762Z         
+2026-10-29T17:00:54.6689879Z   @app.on_event("startup")
+2026-10-29T17:00:54.6690137Z /home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/hephaestus/main.py:511: DeprecationWarning: 
+2026-10-29T17:00:54.6690448Z         on_event is deprecated, use lifespan event handlers instead.
+2026-10-29T17:00:54.6690592Z 
+2026-10-29T17:00:54.6690785Z         Read more about it in the
+2026-10-29T17:00:54.6691017Z         [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+2026-10-29T17:00:54.6691245Z         
+2026-10-29T17:00:54.6691369Z   @app.on_event("shutdown")
+2026-10-29T17:00:54.6732875Z 2026-10-29 17:00:54,673 - hephaestus-agent - [WARNING] - Command refused: UNAUTHORIZED
+2026-10-29T17:00:54.6735163Z 2026-10-29 17:00:54,673 - httpx - [INFO] - HTTP Request: POST http://offline/heal/trigger "HTTP/1.1 401 Unauthorized"
+2026-10-29T17:00:54.6758574Z 2026-10-29 17:00:54,675 - hephaestus-agent - [WARNING] - MODE_AUDIT {"context": {"group": "BM", "run_id": "run_14c9b37e99e5413db30a99b4bb3ad628", "trial_id": "trl_91a5faca0a9f49e995a8d0fbae538bf2"}, "reason": "RUN_CONTEXT", "route": "/heal/trigger"}
+2026-10-29T17:00:54.6787375Z 2026-10-29 17:00:54,678 - httpx - [INFO] - HTTP Request: POST http://offline/heal/trigger "HTTP/1.1 409 Conflict"
+2026-10-29T17:00:55.1772133Z 2026-10-29 17:00:55,176 - asyncio - [WARNING] - Executing <Task finished name='Task-29' coro=<ManualTrigger.asyncTearDown() done, defined at /home/runner/work/Zero-Door/Zero-Door/tests/test_dashboard_modes.py:188> result=None created at /opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/asyncio/runners.py:100> took 0.498 seconds
+2026-10-29T17:00:55.1772861Z ok
+2026-10-29T17:00:55.1785698Z test_executor_seam_is_never_configured_in_production (__main__.ProductionWiring.test_executor_seam_is_never_configured_in_production) ... ok
+2026-10-29T17:00:55.1786199Z 
+2026-10-29T17:00:55.1786354Z ----------------------------------------------------------------------
+2026-10-29T17:00:55.1786663Z Ran 7 tests in 5.773s
+2026-10-29T17:00:55.1786793Z 
+2026-10-29T17:00:55.1786868Z OK
+2026-10-29T17:00:55.4382561Z test_fake_hang_honours_the_live_deadline_of_a_cleanup_request (__main__.Boundaries.test_fake_hang_honours_the_live_deadline_of_a_cleanup_request)
+2026-10-29T17:00:55.7395008Z N1 (rt1-fix-01): when the fault lands after the probe's transaction has filled the cart, its cleanup ... ok
+2026-10-29T17:00:56.3624237Z test_load_generator_honours_its_request_cap (__main__.Boundaries.test_load_generator_honours_its_request_cap) ... ok
+2026-10-29T17:00:56.3655274Z test_offline_entrypoints_never_run_kubectl (__main__.Boundaries.test_offline_entrypoints_never_run_kubectl) ... REFUSED: --execute needs --runtime-approval <reference to Hoang's approval of the reviewed RT1 plan>
+2026-10-29T17:00:56.3664882Z REFUSED: --context must be exactly k3d-zero-door
+2026-10-29T17:00:56.3665224Z ok
+2026-10-29T17:00:57.3687034Z test_preflight_ignores_untagged_node_images_but_still_requires_the_image (__main__.Boundaries.test_preflight_ignores_untagged_node_images_but_still_requires_the_image) ... ok
+2026-10-29T17:00:57.8702782Z test_uid_precondition_not_honoured_stops_before_the_target (__main__.Boundaries.test_uid_precondition_not_honoured_stops_before_the_target) ... ok
+2026-10-29T17:00:57.8714092Z test_unsafe_tar_member_is_refused (__main__.Boundaries.test_unsafe_tar_member_is_refused) ... ok
+2026-10-29T17:00:58.3725230Z test_writes_outside_actions_are_refused (__main__.Boundaries.test_writes_outside_actions_are_refused) ... ok
+2026-10-29T17:00:58.8740582Z test_budgets_match_plan_check_and_pod_delete_cap (__main__.Budget.test_budgets_match_plan_check_and_pod_delete_cap) ... ok
+2026-10-29T17:01:02.0153982Z test_probe_sample_cap_stops_at_d_and_scores_missing_probe (__main__.Budget.test_probe_sample_cap_stops_at_d_and_scores_missing_probe) ... ok
+2026-10-29T17:01:04.1503848Z test_total_cap_stops_the_run_and_cleanup_fits_in_the_reserve (__main__.Budget.test_total_cap_stops_the_run_and_cleanup_fits_in_the_reserve) ... ok
+2026-10-29T17:01:11.6857541Z test_controller_and_hpa_recovery_end_to_end_then_score_register_and_serve (__main__.Controller.test_controller_and_hpa_recovery_end_to_end_then_score_register_and_serve) ... FAIL
+2026-10-29T17:01:19.8732421Z test_gap_in_effect_window_without_failure_is_unknown_effect_not_no_effect (__main__.Controller.test_gap_in_effect_window_without_failure_is_unknown_effect_not_no_effect) ... ok
+2026-10-29T17:01:27.2386432Z test_hpa_not_activated_is_said_so_and_no_effect_leaves_n (__main__.Controller.test_hpa_not_activated_is_said_so_and_no_effect_leaves_n) ... ok
+2026-10-29T17:01:46.1177450Z test_no_recovery_with_coverage_is_timeout_and_without_coverage_is_missing_probe (__main__.Controller.test_no_recovery_with_coverage_is_timeout_and_without_coverage_is_missing_probe) ... ok
+2026-10-29T17:01:46.1178099Z test_control_ack_later_than_its_deadline_fails_closed (__main__.Faults.test_control_ack_later_than_its_deadline_fails_closed)
+2026-10-29T17:01:49.7638779Z N1's signature on purpose: the gateway records ATTACK_REQUESTED but answers after the control deadline ... ----------------------------------------
+2026-10-29T17:01:49.7639488Z Exception occurred during processing of request from ('127.0.0.1', 35352)
+2026-10-29T17:01:49.7644983Z Traceback (most recent call last):
+2026-10-29T17:01:49.7653590Z   File "/home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/event_pipeline/gateway.py", line 191, in do_POST
+2026-10-29T17:01:49.7654396Z     return self.reply(202 if gateway.kafka else 201, result)
+2026-10-29T17:01:49.7654625Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-29T17:01:49.7654981Z   File "/home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/event_pipeline/gateway.py", line 164, in reply
+2026-10-29T17:01:49.7655287Z     self.wfile.write(data)
+2026-10-29T17:01:49.7655559Z   File "/opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/socketserver.py", line 834, in write
+2026-10-29T17:01:49.7655826Z     self._sock.sendall(b)
+2026-10-29T17:01:49.7655985Z BrokenPipeError: [Errno 32] Broken pipe
+2026-10-29T17:01:49.7656100Z 
+2026-10-29T17:01:49.7656214Z During handling of the above exception, another exception occurred:
+2026-10-29T17:01:49.7656370Z 
+2026-10-29T17:01:49.7656437Z Traceback (most recent call last):
+2026-10-29T17:01:49.7656741Z   File "/opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/socketserver.py", line 691, in process_request_thread
+2026-10-29T17:01:49.7657071Z     self.finish_request(request, client_address)
+2026-10-29T17:01:49.7657378Z   File "/opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/socketserver.py", line 361, in finish_request
+2026-10-29T17:01:49.7657831Z     self.RequestHandlerClass(request, client_address, self)
+2026-10-29T17:01:49.7658145Z   File "/opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/socketserver.py", line 755, in __init__
+2026-10-29T17:01:49.7658408Z     self.handle()
+2026-10-29T17:01:49.7658645Z   File "/opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/http/server.py", line 436, in handle
+2026-10-29T17:01:49.7658901Z     self.handle_one_request()
+2026-10-29T17:01:49.7659177Z   File "/opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/http/server.py", line 424, in handle_one_request
+2026-10-29T17:01:49.7659445Z     method()
+2026-10-29T17:01:49.7659740Z   File "/home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/event_pipeline/gateway.py", line 199, in do_POST
+2026-10-29T17:01:49.7660054Z     return self.reply(503, {"error": "NOT_DURABLE"})
+2026-10-29T17:01:49.7660240Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-10-29T17:01:49.7660553Z   File "/home/runner/work/Zero-Door/Zero-Door/agent-orchestrator/event_pipeline/gateway.py", line 163, in reply
+2026-10-29T17:01:49.7661101Z     self.end_headers()
+2026-10-29T17:01:49.7661354Z   File "/opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/http/server.py", line 538, in end_headers
+2026-10-29T17:01:49.7661624Z     self.flush_headers()
+2026-10-29T17:01:49.7661878Z   File "/opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/http/server.py", line 542, in flush_headers
+2026-10-29T17:01:49.7662162Z     self.wfile.write(b"".join(self._headers_buffer))
+2026-10-29T17:01:49.7662440Z   File "/opt/hostedtoolcache/Python/3.11.9/x64/lib/python3.11/socketserver.py", line 834, in write
+2026-10-29T17:01:49.7662693Z     self._sock.sendall(b)
+2026-10-29T17:01:49.7662842Z BrokenPipeError: [Errno 32] Broken pipe
+2026-10-29T17:01:49.7663012Z ----------------------------------------
+2026-10-29T17:01:59.7749010Z ok
+2026-10-29T17:02:01.9084478Z test_h_ack_failure_stops_closes_and_cleans_up_without_scoring (__main__.Faults.test_h_ack_failure_stops_closes_and_cleans_up_without_scoring) ... ok
+2026-10-29T17:02:04.0437131Z test_interrupt_in_trial_and_in_cleanup (__main__.Faults.test_interrupt_in_trial_and_in_cleanup) ... ok
+2026-10-29T17:02:11.4095045Z test_target_uid_changed_is_never_overwritten (__main__.Faults.test_target_uid_changed_is_never_overwritten) ... ok
+2026-10-29T17:02:18.7709769Z test_watcher_failure_means_no_audit_coverage_and_no_absence_claim (__main__.Faults.test_watcher_failure_means_no_audit_coverage_and_no_absence_claim) ... ok
+2026-10-29T17:02:20.9077868Z test_zero_door_pod_in_b0_window_aborts_positive_control_for_absence (__main__.Faults.test_zero_door_pod_in_b0_window_aborts_positive_control_for_absence) ... ok
+2026-10-29T17:02:20.9080286Z test_controller_claim_requires_trial_time_window_before_recovery (__main__.Findings.test_controller_claim_requires_trial_time_window_before_recovery)
+2026-10-29T17:02:20.9082717Z A matching replacement seen later cannot explain an earlier business recovery. ... ok
+2026-10-29T17:02:23.0424864Z test_rt1_01_host_disk_full_from_cleanup_on_and_a_failing_first_step (__main__.Findings.test_rt1_01_host_disk_full_from_cleanup_on_and_a_failing_first_step) ... ok
+2026-10-29T17:02:31.4119380Z test_rt1_01_host_disk_full_in_main_phase_still_runs_every_cleanup_step (__main__.Findings.test_rt1_01_host_disk_full_in_main_phase_still_runs_every_cleanup_step) ... ok
+2026-10-29T17:02:42.0565495Z test_rt1_01_unexpected_error_in_a_trial_or_a_cleanup_step_never_skips_the_rest (__main__.Findings.test_rt1_01_unexpected_error_in_a_trial_or_a_cleanup_step_never_skips_the_rest) ... ok
+2026-10-29T17:02:43.0929092Z test_rt1_02_ownership_reads_ask_for_managed_fields_and_a_wrong_manager_still_fails (__main__.Findings.test_rt1_02_ownership_reads_ask_for_managed_fields_and_a_wrong_manager_still_fails) ... ok
+2026-10-29T17:02:46.1217096Z test_rt1_03_positive_control_failure_is_decided_by_the_host_and_stops_before_the_target (__main__.Findings.test_rt1_03_positive_control_failure_is_decided_by_the_host_and_stops_before_the_target) ... ok
+2026-10-29T17:02:53.6305591Z test_rt1_04_an_object_that_is_not_ours_is_never_deleted_and_cleanup_says_incomplete (__main__.Findings.test_rt1_04_an_object_that_is_not_ours_is_never_deleted_and_cleanup_says_incomplete) ... ok
+2026-10-29T17:03:04.6443644Z test_rt1_04_lost_create_answers_are_reconciled_by_label_and_removed_by_uid (__main__.Findings.test_rt1_04_lost_create_answers_are_reconciled_by_label_and_removed_by_uid) ... ok
+2026-10-29T17:03:04.6446515Z test_rt1_05_controller_and_hpa_claims_need_this_trials_objects (__main__.Findings.test_rt1_05_controller_and_hpa_claims_need_this_trials_objects) ... ok
+2026-10-29T17:03:04.6447008Z 
+2026-10-29T17:03:04.6447126Z ======================================================================
+2026-10-29T17:03:04.6447827Z FAIL: test_controller_and_hpa_recovery_end_to_end_then_score_register_and_serve (__main__.Controller.test_controller_and_hpa_recovery_end_to_end_then_score_register_and_serve)
+2026-10-29T17:03:04.6448288Z ----------------------------------------------------------------------
+2026-10-29T17:03:04.6448511Z Traceback (most recent call last):
+2026-10-29T17:03:04.6451189Z   File "/home/runner/work/Zero-Door/Zero-Door/tests/test_dashboard_baseline_runtime.py", line 502, in test_controller_and_hpa_recovery_end_to_end_then_score_register_and_serve
+2026-10-29T17:03:04.6451758Z     self.assertEqual({"label": "RECOVERED_UNDETECTED", "claim": "CONTROLLER_RECOVERY_OBSERVED", "absence_audit_complete": True,
+2026-10-29T17:03:04.6452284Z AssertionError: {'lab[34 chars]m': 'CONTROLLER_RECOVERY_OBSERVED', 'absence_a[35 chars] 'a'} != {'lab[34 chars]m': 'RECOVERED_CONTROLLER_EVIDENCE_MISSING', '[44 chars] 'a'}
+2026-10-29T17:03:04.6452654Z   {'absence_audit_complete': True,
+2026-10-29T17:03:04.6452824Z -  'claim': 'CONTROLLER_RECOVERY_OBSERVED',
+2026-10-29T17:03:04.6453018Z +  'claim': 'RECOVERED_CONTROLLER_EVIDENCE_MISSING',
+2026-10-29T17:03:04.6453210Z    'label': 'RECOVERED_UNDETECTED',
+2026-10-29T17:03:04.6453362Z    'stop_point': 'a'}
+2026-10-29T17:03:04.6453446Z 
+2026-10-29T17:03:04.6453539Z ----------------------------------------------------------------------
+2026-10-29T17:03:04.6453733Z Ran 29 tests in 129.207s
+2026-10-29T17:03:04.6453823Z 
+2026-10-29T17:03:04.6453917Z FAILED (failures=1)
+2026-10-29T17:03:04.6454068Z {
+2026-10-29T17:03:04.6454173Z  "abort": [
+2026-10-29T17:03:04.6454287Z   "wrong context",
+2026-10-29T17:03:04.6454426Z   "foreign HPA on frontend/cartservice",
+2026-10-29T17:03:04.6454580Z   "node NotReady",
+2026-10-29T17:03:04.6454713Z   "Gaia/Hephaestus pod in the B0 window",
+2026-10-29T17:03:04.6454882Z   "accepted O decision/action event",
+2026-10-29T17:03:04.6455042Z   "H/O persistence or ack stall",
+2026-10-29T17:03:04.6455185Z   "budget cap",
+2026-10-29T17:03:04.6455314Z   "positive control failed",
+2026-10-29T17:03:04.6455455Z   "baseline unhealthy",
+2026-10-29T17:03:04.6455581Z   "interrupt"
+2026-10-29T17:03:04.6456009Z  ],
+2026-10-29T17:03:04.6456117Z  "caps": {
+2026-10-29T17:03:04.6456238Z   "frontend_pod_deletes": 1,
+2026-10-29T17:03:04.6456379Z   "load_requests": 3600,
+2026-10-29T17:03:04.6456525Z   "probe_samples_per_trial": 1000,
+2026-10-29T17:03:04.6456668Z   "total_s": 3600
+2026-10-29T17:03:04.6456780Z  },
+2026-10-29T17:03:04.6456891Z  "context": "k3d-zero-door",
+2026-10-29T17:03:04.6457024Z  "f01_pilot": {
+2026-10-29T17:03:04.6457140Z   "cap_det_s": 300,
+2026-10-29T17:03:04.6457257Z   "cap_rec_s": 600,
+2026-10-29T17:03:04.6457372Z   "delta_s": 1,
+2026-10-29T17:03:04.6457488Z   "eps_s": 1,
+2026-10-29T17:03:04.6457598Z   "gap_s": 2,
+2026-10-29T17:03:04.6457709Z   "k": 3,
+2026-10-29T17:03:04.6457814Z   "l_ms": 2000,
+2026-10-29T17:03:04.6457927Z   "s_s": 30
+2026-10-29T17:03:04.6458032Z  },
+2026-10-29T17:03:04.6458140Z  "id": "G-ZER11-RT1",
+2026-10-29T17:03:04.6458262Z  "image": {
+2026-10-29T17:03:04.6458405Z   "image": "zero-door/measurement:zer10-574a0c3a2dad",
+2026-10-29T17:03:04.6458688Z   "image_id": "sha256:baf75538e5b84408f7d53d55b3c8601cb0f6221b3703d3cf05a877dce82d8932",
+2026-10-29T17:03:04.6458943Z   "node": "k3d-zero-door-server-0"
+2026-10-29T17:03:04.6459233Z  },
+2026-10-29T17:03:04.6459489Z  "image_note": "existing ZER-10 image, imagePullPolicy Never, no build; this file mounted read-only from a ConfigMap",
+2026-10-29T17:03:04.6459775Z  "phases_s": {
+2026-10-29T17:03:04.6459892Z   "P0": 180,
+2026-10-29T17:03:04.6460003Z   "P1": 300,
+2026-10-29T17:03:04.6460110Z   "P2": 180,
+2026-10-29T17:03:04.6460223Z   "P4_hpa_ready": 120,
+2026-10-29T17:03:04.6460356Z   "P5_seal_export": 180,
+2026-10-29T17:03:04.6460485Z   "P7": 300
+2026-10-29T17:03:04.6460590Z  },
+2026-10-29T17:03:04.6460838Z  "probe_budgets": {
+2026-10-29T17:03:04.6461034Z   "B0-CTRL": {
+2026-10-29T17:03:04.6461155Z    "max_duration_s": 995,
+2026-10-29T17:03:04.6461293Z    "max_requests": 8955,
+2026-10-29T17:03:04.6461422Z    "max_samples": 995,
+2026-10-29T17:03:04.6461572Z    "trial_window_s": 965
+2026-10-29T17:03:04.6461694Z   },
+2026-10-29T17:03:04.6461806Z   "B0-HPA": {
+2026-10-29T17:03:04.6461924Z    "max_duration_s": 995,
+2026-10-29T17:03:04.6462054Z    "max_requests": 8955,
+2026-10-29T17:03:04.6462186Z    "max_samples": 995,
+2026-10-29T17:03:04.6462312Z    "trial_window_s": 965
+2026-10-29T17:03:04.6462432Z   }
+2026-10-29T17:03:04.6462531Z  },
+2026-10-29T17:03:04.6462801Z  "reads": "get/auth can-i/version/config get-contexts/create --dry-run=client (local conversion); exec into the agent pod",
+2026-10-29T17:03:04.6463102Z  "stop_points": {
+2026-10-29T17:03:04.6463265Z   "a": "RECOVERY_VERIFIED evidence_complete_at + stop margin",
+2026-10-29T17:03:04.6463491Z   "b": "samples cover [T_req, T_req + W_eff] without failure",
+2026-10-29T17:03:04.6463786Z   "c": "samples reach T_eff + cap_rec + S + margin without verified recovery (scorer: TIMEOUT if covered)",
+2026-10-29T17:03:04.6464172Z   "d": "abort, total cap, probe budget, coverage gap in W_eff: MISSING_PROBE / UNKNOWN_EFFECT, never TIMEOUT or PASS"
+2026-10-29T17:03:04.6464439Z  },
+2026-10-29T17:03:04.6464544Z  "w_eff_s": 300,
+2026-10-29T17:03:04.6464659Z  "writes": [
+2026-10-29T17:03:04.6464769Z   {
+2026-10-29T17:03:04.6464874Z    "kind": "Namespace",
+2026-10-29T17:03:04.6465038Z    "name": "zd-zer11-<nonce>",
+2026-10-29T17:03:04.6465176Z    "phase": "P1",
+2026-10-29T17:03:04.6465354Z    "rollback": "P7 delete with uid precondition, then read back absent",
+2026-10-29T17:03:04.6465557Z    "verb": "create"
+2026-10-29T17:03:04.6465672Z   },
+2026-10-29T17:03:04.6465772Z   {
+2026-10-29T17:03:04.6465878Z    "kind": "ConfigMap",
+2026-10-29T17:03:04.6466014Z    "name": "zd-rt1-harness",
+2026-10-29T17:03:04.6466150Z    "phase": "P1",
+2026-10-29T17:03:04.6466289Z    "rollback": "removed with the namespace",
+2026-10-29T17:03:04.6466448Z    "verb": "create"
+2026-10-29T17:03:04.6466560Z   },
+2026-10-29T17:03:04.6466659Z   {
+2026-10-29T17:03:04.6466763Z    "kind": "ConfigMap",
+2026-10-29T17:03:04.6466893Z    "name": "zd-rt1-harness",
+2026-10-29T17:03:04.6467025Z    "phase": "P1",
+2026-10-29T17:03:04.6467361Z    "rollback": "self-test with a WRONG uid: must be refused (Conflict) and the ConfigMap must remain",
+2026-10-29T17:03:04.6467609Z    "verb": "delete"
+2026-10-29T17:03:04.6467723Z   },
+2026-10-29T17:03:04.6467821Z   {
+2026-10-29T17:03:04.6467924Z    "kind": "Pod",
+2026-10-29T17:03:04.6468047Z    "name": "zd-rt1-agent",
+2026-10-29T17:03:04.6468178Z    "phase": "P1",
+2026-10-29T17:03:04.6468345Z    "rollback": "removed with the namespace (evidence pulled first)",
+2026-10-29T17:03:04.6468540Z    "verb": "create"
+2026-10-29T17:03:04.6468652Z   },
+2026-10-29T17:03:04.6468749Z   {
+2026-10-29T17:03:04.6468853Z    "kind": "ConfigMap",
+2026-10-29T17:03:04.6468998Z    "name": "zd-r1-baseline-profiles",
+2026-10-29T17:03:04.6469150Z    "phase": "P1",
+2026-10-29T17:03:04.6469291Z    "rollback": "P7 delete with uid precondition",
+2026-10-29T17:03:04.6469462Z    "verb": "create"
+2026-10-29T17:03:04.6469576Z   },
+2026-10-29T17:03:04.6469675Z   {
+2026-10-29T17:03:04.6469782Z    "kind": "Deployment",
+2026-10-29T17:03:04.6469918Z    "name": "gaia",
+2026-10-29T17:03:04.6470035Z    "phase": "P1",
+2026-10-29T17:03:04.6470240Z    "rollback": "P7 scale back to the P0 replicas (uid, spec and resourceVersion checked)",
+2026-10-29T17:03:04.6470567Z    "verb": "scale"
+2026-10-29T17:03:04.6470844Z   },
+2026-10-29T17:03:04.6470942Z   {
+2026-10-29T17:03:04.6471046Z    "kind": "Deployment",
+2026-10-29T17:03:04.6471179Z    "name": "hephaestus",
+2026-10-29T17:03:04.6471303Z    "phase": "P1",
+2026-10-29T17:03:04.6471498Z    "rollback": "P7 scale back to the P0 replicas (uid, spec and resourceVersion checked)",
+2026-10-29T17:03:04.6471723Z    "verb": "scale"
+2026-10-29T17:03:04.6471834Z   },
+2026-10-29T17:03:04.6471933Z   {
+2026-10-29T17:03:04.6472036Z    "kind": "Deployment",
+2026-10-29T17:03:04.6472173Z    "name": "zd-scale-canary",
+2026-10-29T17:03:04.6472309Z    "phase": "P2",
+2026-10-29T17:03:04.6472443Z    "rollback": "removed with the namespace",
+2026-10-29T17:03:04.6472599Z    "verb": "create"
+2026-10-29T17:03:04.6472714Z   },
+2026-10-29T17:03:04.6472815Z   {
+2026-10-29T17:03:04.6472917Z    "kind": "Deployment",
+2026-10-29T17:03:04.6473052Z    "name": "zd-scale-canary",
+2026-10-29T17:03:04.6473186Z    "phase": "P2",
+2026-10-29T17:03:04.6473330Z    "rollback": "0 -> 1 -> 0 inside the namespace",
+2026-10-29T17:03:04.6473495Z    "verb": "scale"
+2026-10-29T17:03:04.6473605Z   },
+2026-10-29T17:03:04.6473702Z   {
+2026-10-29T17:03:04.6473805Z    "kind": "Pod",
+2026-10-29T17:03:04.6473924Z    "name": "frontend-*",
+2026-10-29T17:03:04.6474050Z    "phase": "P3",
+2026-10-29T17:03:04.6474298Z    "rollback": "none: the ReplicaSet controller recreating it is the observation; exactly 1, uid precondition",
+2026-10-29T17:03:04.6474568Z    "verb": "delete"
+2026-10-29T17:03:04.6474679Z   },
+2026-10-29T17:03:04.6474778Z   {
+2026-10-29T17:03:04.6474893Z    "kind": "HorizontalPodAutoscaler",
+2026-10-29T17:03:04.6475051Z    "name": "frontend-hpa-r1",
+2026-10-29T17:03:04.6475186Z    "phase": "P4",
+2026-10-29T17:03:04.6475325Z    "rollback": "P7 delete with uid precondition",
+2026-10-29T17:03:04.6475488Z    "verb": "create"
+2026-10-29T17:03:04.6475600Z   },
+2026-10-29T17:03:04.6475701Z   {
+2026-10-29T17:03:04.6475818Z    "kind": "HorizontalPodAutoscaler",
+2026-10-29T17:03:04.6475981Z    "name": "cartservice-hpa-r1",
+2026-10-29T17:03:04.6476123Z    "phase": "P4",
+2026-10-29T17:03:04.6476260Z    "rollback": "P7 delete with uid precondition",
+2026-10-29T17:03:04.6476422Z    "verb": "create"
+2026-10-29T17:03:04.6476532Z   },
+2026-10-29T17:03:04.6476631Z   {
+2026-10-29T17:03:04.6476729Z    "kind": "Pod",
+2026-10-29T17:03:04.6476852Z    "name": "zd-rt1-load",
+2026-10-29T17:03:04.6476983Z    "phase": "P4",
+2026-10-29T17:03:04.6477187Z    "rollback": "removed with the namespace; deleted by uid if it outlives the load window",
+2026-10-29T17:03:04.6477423Z    "verb": "create"
+2026-10-29T17:03:04.6477536Z   },
+2026-10-29T17:03:04.6477633Z   {
+2026-10-29T17:03:04.6477732Z    "kind": "Pod",
+2026-10-29T17:03:04.6477851Z    "name": "zd-rt1-load",
+2026-10-29T17:03:04.6478090Z    "phase": "P4",
+2026-10-29T17:03:04.6478209Z    "rollback": "same",
+2026-10-29T17:03:04.6478332Z    "verb": "delete"
+2026-10-29T17:03:04.6478442Z   },
+2026-10-29T17:03:04.6478540Z   {
+2026-10-29T17:03:04.6478654Z    "kind": "HorizontalPodAutoscaler",
+2026-10-29T17:03:04.6478813Z    "name": "frontend-hpa-r1",
+2026-10-29T17:03:04.6478952Z    "phase": "P7",
+2026-10-29T17:03:04.6479071Z    "rollback": "cleanup",
+2026-10-29T17:03:04.6479197Z    "verb": "delete"
+2026-10-29T17:03:04.6479308Z   },
+2026-10-29T17:03:04.6479405Z   {
+2026-10-29T17:03:04.6479520Z    "kind": "HorizontalPodAutoscaler",
+2026-10-29T17:03:04.6479678Z    "name": "cartservice-hpa-r1",
+2026-10-29T17:03:04.6479819Z    "phase": "P7",
+2026-10-29T17:03:04.6479939Z    "rollback": "cleanup",
+2026-10-29T17:03:04.6480068Z    "verb": "delete"
+2026-10-29T17:03:04.6480182Z   },
+2026-10-29T17:03:04.6480281Z   {
+2026-10-29T17:03:04.6480386Z    "kind": "Deployment",
+2026-10-29T17:03:04.6480515Z    "name": "frontend",
+2026-10-29T17:03:04.6481238Z    "phase": "P7",
+2026-10-29T17:03:04.6481466Z    "rollback": "CLEANUP: back to the P0 replicas after the HPA is gone; never evidence of recovery",
+2026-10-29T17:03:04.6481714Z    "verb": "scale"
+2026-10-29T17:03:04.6481934Z   },
+2026-10-29T17:03:04.6482033Z   {
+2026-10-29T17:03:04.6482138Z    "kind": "Deployment",
+2026-10-29T17:03:04.6482270Z    "name": "cartservice",
+2026-10-29T17:03:04.6482397Z    "phase": "P7",
+2026-10-29T17:03:04.6482525Z    "rollback": "CLEANUP: same",
+2026-10-29T17:03:04.6482664Z    "verb": "scale"
+2026-10-29T17:03:04.6482774Z   },
+2026-10-29T17:03:04.6482873Z   {
+2026-10-29T17:03:04.6482977Z    "kind": "Deployment",
+2026-10-29T17:03:04.6483104Z    "name": "gaia",
+2026-10-29T17:03:04.6483218Z    "phase": "P7",
+2026-10-29T17:03:04.6483358Z    "rollback": "CLEANUP: back to the P0 replicas",
+2026-10-29T17:03:04.6483524Z    "verb": "scale"
+2026-10-29T17:03:04.6483635Z   },
+2026-10-29T17:03:04.6483733Z   {
+2026-10-29T17:03:04.6483841Z    "kind": "Deployment",
+2026-10-29T17:03:04.6483973Z    "name": "hephaestus",
+2026-10-29T17:03:04.6484100Z    "phase": "P7",
+2026-10-29T17:03:04.6484238Z    "rollback": "CLEANUP: back to the P0 replicas",
+2026-10-29T17:03:04.6484400Z    "verb": "scale"
+2026-10-29T17:03:04.6484515Z   },
+2026-10-29T17:03:04.6484614Z   {
+2026-10-29T17:03:04.6484718Z    "kind": "ConfigMap",
+2026-10-29T17:03:04.6484859Z    "name": "zd-r1-baseline-profiles",
+2026-10-29T17:03:04.6485007Z    "phase": "P7",
+2026-10-29T17:03:04.6485129Z    "rollback": "cleanup",
+2026-10-29T17:03:04.6485260Z    "verb": "delete"
+2026-10-29T17:03:04.6485373Z   },
+2026-10-29T17:03:04.6485478Z   {
+2026-10-29T17:03:04.6485584Z    "kind": "Namespace",
+2026-10-29T17:03:04.6485719Z    "name": "zd-zer11-<nonce>",
+2026-10-29T17:03:04.6485856Z    "phase": "P7",
+2026-10-29T17:03:04.6485977Z    "rollback": "cleanup",
+2026-10-29T17:03:04.6486104Z    "verb": "delete"
+2026-10-29T17:03:04.6486215Z   }
+2026-10-29T17:03:04.6486314Z  ]
+2026-10-29T17:03:04.6486414Z }
+2026-10-29T17:03:04.6649940Z ##[error]Process completed with exit code 1.
+2026-10-29T17:03:04.6751119Z Post job cleanup.
+2026-10-29T17:03:04.7394233Z [command]/usr/bin/git version
+2026-10-29T17:03:04.7433588Z git version 2.56.0
+2026-10-29T17:03:04.7459239Z Temporarily overriding HOME='/home/runner/work/_temp/f3d3188a-2b22-4e09-b61c-7631f120ae0b' before making global git config changes
+2026-10-29T17:03:04.7460397Z Adding repository directory to the temporary git global config as a safe directory
+2026-10-29T17:03:04.7463211Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Zero-Door/Zero-Door
+2026-10-29T17:03:04.7500777Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-10-29T17:03:04.7534412Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-10-29T17:03:04.7781441Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-10-29T17:03:04.7821224Z http.https://github.com/.extraheader
+2026-10-29T17:03:04.7821973Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-10-29T17:03:04.7857108Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-10-29T17:03:04.8095221Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-10-29T17:03:04.8135717Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-10-29T17:03:04.8478939Z Cleaning up orphan processes
+2026-10-29T17:03:04.8724724Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
