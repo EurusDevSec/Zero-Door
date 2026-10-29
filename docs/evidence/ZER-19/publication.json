@@ -1,0 +1,156 @@
+{
+  "at": "2026-10-29T04:19:10.622Z",
+  "issue": "ZER-19",
+  "issue_url": "https://linear.app/zero-door/issue/ZER-19/llm-adapter-chung-va-nemesis",
+  "live_readback": {
+    "status": "Done",
+    "completedAt": "2026-10-29T04:18:22.559Z",
+    "AC01": true,
+    "AC02": true,
+    "AC03": true
+  },
+  "owner_acceptance": "Hoang approved runtime04 and conditional publication/Done; all required gates fulfilled",
+  "authorization": "acceptance-04-authorization.json",
+  "technical_evidence": "runtime-04/README.md",
+  "runtime_verdict": "TECHNICAL_PASS_INDEPENDENTLY_REVIEWED",
+  "cleanup": "CLEAN",
+  "provider_calls": 1,
+  "fixture_http": 3,
+  "tcp_controls": 1,
+  "pr": 35,
+  "pr_url": "https://github.com/EurusDevSec/Zero-Door/pull/35",
+  "head": "7dadc2197f0561ab13d8067f6aacf099c185cc67",
+  "merge_commit": "9b5287c140d704b8009f6dfe53f31f720b4b23a4",
+  "mergedAt": "2026-10-29T04:17:31Z",
+  "reviewed_tree": "b91ac30dd329e5a2bc8c1e432f9eb36bec378be4",
+  "merge_tree": "b91ac30dd329e5a2bc8c1e432f9eb36bec378be4",
+  "merge_tree_matches_review": true,
+  "ci": {
+    "run": 40816037246,
+    "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40816037246",
+    "successes": 18,
+    "expected_skips": 1,
+    "checks": [
+      {
+        "name": "Bash syntax and isolated CLI tests",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40816037246/job/123257193520"
+      },
+      {
+        "name": "R1 independent measurement offline (probe, recovery evaluator, raw scorer)",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40816037246/job/123257193489"
+      },
+      {
+        "name": "R1 agents over loopback HTTP (no Kafka, Kubernetes or LLM)",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40816037246/job/123257193560"
+      },
+      {
+        "name": "Guard entrypoints on production dependency pins (nemesis)",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40816037246/job/123257193596"
+      },
+      {
+        "name": "Guard entrypoints on production dependency pins (hephaestus)",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40816037246/job/123257193483"
+      },
+      {
+        "name": "R2 fixture offline (nemesis)",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40816037246/job/123257193480"
+      },
+      {
+        "name": "R2 fixture offline (hephaestus)",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40816037246/job/123257193122"
+      },
+      {
+        "name": "Build R1 images without pushing (chaos-worker, ./chaos-worker, ./chaos-worker/Dockerfile, --help,...",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40816037246/job/123257193624"
+      },
+      {
+        "name": "Build R1 images without pushing (nemesis, ./agent-orchestrator, ./agent-orchestrator/nemesis/Dock...",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40816037246/job/123257193670"
+      },
+      {
+        "name": "Build R1 images without pushing (events, ./agent-orchestrator, ./agent-orchestrator/event_pipelin...",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40816037246/job/123257193620"
+      },
+      {
+        "name": "Build R1 images without pushing (gaia, ./agent-orchestrator, ./agent-orchestrator/gaia/Dockerfile...",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40816037246/job/123257193458"
+      },
+      {
+        "name": "Build R1 images without pushing (hephaestus, ./agent-orchestrator, ./agent-orchestrator/hephaestu...",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40816037246/job/123257193761"
+      },
+      {
+        "name": "Helm Chart Lint",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40816037246/job/123257193543"
+      },
+      {
+        "name": "Build Python Agent Orchestrator (gaia)",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40816037246/job/123257193517"
+      },
+      {
+        "name": "Build Python Agent Orchestrator (nemesis)",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40816037246/job/123257193559"
+      },
+      {
+        "name": "Build Python Agent Orchestrator (hephaestus)",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40816037246/job/123257193412"
+      },
+      {
+        "name": "Build Go Chaos Worker",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40816037246/job/123257193597"
+      },
+      {
+        "name": "Kubernetes Manifests Security Scan",
+        "conclusion": "SUCCESS",
+        "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40816037246/job/123257193550"
+      },
+      {
+        "name": "Build & Push Docker Images to GHCR",
+        "conclusion": "SKIPPED",
+        "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40816037246/job/123258209080"
+      }
+    ],
+    "head_exact": true
+  },
+  "independent_review": {
+    "runtime": "runtime-04/independent-review.md",
+    "packaging": "Reviewer /root/zer19_runner_review03 confirmed final tree b91ac30... READY;641artifact/43invocation/9product hashes zero mismatch,2doc prefix hashes correct",
+    "copilot": "Unavailable due quota; not counted as acceptance review"
+  },
+  "packaging": {
+    "initial_tree": "7f3e872bfb28df4751102dc11d493b249b22fc8c",
+    "initial_artifact_mismatches": 536,
+    "cause": "Initial staging normalized CRLF before scoped -text was applied; stat cache retained old blobs on simple re-add",
+    "fix": "Scoped attributes + git add --renormalize from unchanged raw bytes; final export independently verified",
+    "final_artifacts": 641,
+    "final_invocation_pins": 43,
+    "final_product_pins": 9,
+    "final_mismatches": 0
+  },
+  "unrelated_dirty_files_preserved": 22,
+  "primary_R": "NO_WRITES",
+  "no_new_issue": true,
+  "no_more_lab": true,
+  "limits": [
+    "Functional acceptance ZER19 only, not G3/G4/KPI/formal benchmark/healing/SQLi effect or live cancel",
+    "Historical attempts01-03 retain original failures/UNKNOWN",
+    "Published technical evidence and code are in merge9b5287c; this post-merge closeout ledger and pointer prefixes are local, not another publication commit"
+  ]
+}

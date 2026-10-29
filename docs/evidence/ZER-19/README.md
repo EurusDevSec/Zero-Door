@@ -1,3 +1,7 @@
+## ZER-19 — đã merge và nghiệm thu đủ AC — 29/10/2026
+
+[PR35](https://github.com/EurusDevSec/Zero-Door/pull/35) merge9b5287c;18CIjobs đạt/1image-push skip đúng cấu hình, source/runtime/packaging reviewREADY và merge tree khớp. [LinearZER19](https://linear.app/zero-door/issue/ZER-19/llm-adapter-chung-va-nemesis) đọc lại Done/AC01–03checked; Hoàng conditionalacceptance đã đủ gate. [Closing receipt](publication.json) giữ1model/3HTTP200/1TCPdenied/MAX_ROUNDS1/cleanupCLEAN và giới hạn chức năng, không G3/G4/KPI/SQLi-effect/healing/livecancel claim. Code+technicalevidence đã publication; closingledger/prefix này local. Không thêm lab/model/issue tiếp; dirtyngoàiscope và primaryR giữ nguyên. Các checkpoint dưới là lịch sử.
+
 ## ZER-19 — kỹ thuật đã nghiệm thu, publication đang thực hiện — 29/10/2026
 
 [Runtime-04](runtime-04/README.md):1real model→guard→executor→result/3HTTP200/TCPdenied/MAX_ROUNDS1/cleanupCLEAN; [review độc lập](runtime-04/independent-review.md) READY_FOR_SCOPED_PUBLICATION. AC01 dùng ZER48/PR34; AC02/03 đạt phạm vi chức năng. Chi tiết AC/raw/limits tại runtime-04; lịch sử01–03 giữ nguyên. Hoàng đã duyệt [publication](publication-package.md), chưa Done trước CI/review/merge.

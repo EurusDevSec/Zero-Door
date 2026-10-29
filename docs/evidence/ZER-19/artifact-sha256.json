@@ -267,6 +267,10 @@
     "sha256": "742ca5026476ae62d022746908f52382be9c8e88639d40311aecf81c2f7f5512",
     "bytes": 5534
   },
+  "publication.json": {
+    "sha256": "0d059f3dbbbc0603cb02a65c32e900a543e5a4ba10fe379ab1e6ca3c3721cc2d",
+    "bytes": 6848
+  },
   "readiness/00.json": {
     "sha256": "444b7716483fd28ce1eb379d16358ac68c8102a353da5b856896e3ee4223e1e0",
     "bytes": 165
@@ -296,8 +300,8 @@
     "bytes": 20496
   },
   "README.md": {
-    "sha256": "c32a628708ad6467c13aac2851b5adcb44dc1634bd5d5e0793a5b2ed9c0f39e9",
-    "bytes": 7740
+    "sha256": "fb23dc72f0ec8bf7c8c5d06ab3bd3d02d1dbce45048eba92d1372032f7da8ec7",
+    "bytes": 8535
   },
   "results/bandit-final.log": {
     "sha256": "02a8ad3052f6ac0046fdd7d30e0d8af1b1aa353bd1d5b58b8108cafb03347270",

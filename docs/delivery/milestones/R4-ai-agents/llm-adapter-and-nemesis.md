@@ -1,6 +1,42 @@
+## ZER-19 — đã merge và nghiệm thu đủ AC — 29/10/2026
+
+[PR35](https://github.com/EurusDevSec/Zero-Door/pull/35) merge9b5287c;18CIjobs đạt/1image-push skip đúng cấu hình, source/runtime/packaging reviewREADY và merge tree khớp. [LinearZER19](https://linear.app/zero-door/issue/ZER-19/llm-adapter-chung-va-nemesis) đọc lại Done/AC01–03checked; Hoàng conditionalacceptance đã đủ gate. [Closing receipt](../../../evidence/ZER-19/publication.json) giữ1model/3HTTP200/1TCPdenied/MAX_ROUNDS1/cleanupCLEAN và giới hạn chức năng, không G3/G4/KPI/SQLi-effect/healing/livecancel claim. Code+technicalevidence đã publication; closingledger/prefix này local. Không thêm lab/model/issue tiếp; dirtyngoàiscope và primaryR giữ nguyên. Các checkpoint dưới là lịch sử.
+
 ## ZER-19 — nghiệm thu chức năng đạt; publication — 29/10/2026
 
 [Runtime-04](../../../evidence/ZER-19/runtime-04/README.md) và review độc lập xác nhận AC02/03 trong phạm vi SQLi-only:1inference gpt-6-luna/216+26tokens/3.211s/0.0000346USDestimate; observation→LLMplan→validate→executor→result,1benign-apparel send200/0restrictedRows,3HTTP200/1TCPdenied,MAX_ROUNDS1. CleanupCLEAN:namespace và2topic absent,sharedspec/UID/restart giữ nguyên,3PVCBound. AC01 dùng ZER48/PR34;132Python+37Bash kiểm sản phẩm và44helper kiểm offline đã đạt. 9productpins và43runtimepins khớp. Hoàng duyệt publication có điều kiện tại [gói](../../../evidence/ZER-19/publication-package.md); commit/PR/CI/review/merge và ownerconditionalacceptance còn là gate trước Done. Giữ raw01–03 NOT_MET/UNKNOWN; không formal benchmark/healing/KPI/G3/G4/live-cancel claim, không thêm lab/model/issue khác.
+
+## ZER-19 — đã audit sửa NetworkPolicy; chuẩn bị một lượt runtime-04 — 29/10/2026
+
+[Proposal runtime-04](../../../evidence/ZER-19/acceptance-04-proposal.md): audit9checksum repair khớp; snapshot sau sửa agent19/19/server3/3, không missing/foreign, UID3PVC/26workload giữ nguyên. Đây là evidence sửa hạ tầng, chưa chứng minh traffic enforcement/AC02/03. Admission riêng và preflight map cả2node trước namespace đã chuẩn bị;44test offline đạt,9productpins giữ nguyên,43sourcepins khóa. [Review delta](../../../evidence/ZER-19/acceptance04-prep/review.md) READY_TO_REQUEST_SINGLE_ATTEMPT_APPROVAL; không graph coverage đầy đủ. Chưa approval/runtime04/model/publication/Done; giữ20phút/5cleanup/1call/3HTTP+1TCP/cache-only/guard/không shared restart. Chờ Hoàng duyệt đúng một lượt; mọi checkpoint dưới là lịch sử.
+
+## ZER-19 — runtime-03 đã đóng: NOT_MET, cleanup CLEAN — 29/10/2026
+
+[Kết luận và review](../../../evidence/ZER-19/runtime-03/README.md):357.201s, dừng POLICY_HOOK_MISSING;80 lần đọc policy trong179s không thấy hook tên/IP fixture.61guard samples đạt/không guard failure;0model/HTTP/TCP/topic/Secret/worker/Nemesis. UID-delete namespace và absent, sharedspec/UID/restart/3PVC giữ nguyên; review độc lập xác nhận. IP Docker/Kube hiện khớp; bất thường dataplane chưa có root cause đủ. Không coi stall đã chữa, không runtime04/publication/Done. Bước tiếp cần xử lý blocker NetworkPolicy/node agent bằng gói hạ tầng riêng, không retry nghiệm thu để dò. Checkpoint dưới là lịch sử.
+
+## ZER-19 — gói runtime-03 đã review, chờ duyệt một lượt — 29/10/2026
+
+[Proposal runtime-03](../../../evidence/ZER-19/acceptance-03-proposal.md):35 test offline đạt, [review độc lập](../../../evidence/ZER-19/runner-fix/independent-review-03.md) READY_TO_REQUEST_SINGLE_ATTEMPT_APPROVAL trên pin cụ thể. Admission mới đòi approval riêng/hash proposal+manifest, chặn replay và kết quả cũ bất định. Giữ20 phút/5cleanup,1call/3HTTP+1TCP,cache-only và mọi guard. Chưa authorization/runtime-03/model/publication/Done; stall lab chưa được chứng minh đã hết. Không tự retry. Checkpoint dưới là lịch sử.
+
+## ZER-19 — đã sửa runner offline, chưa chạy lại — 29/10/2026
+
+[Runner fix](../../../evidence/ZER-19/runner-fix/README.md): 30/30 test offline đạt. Receipt timeout/cancel/child cleanup có dữ liệu rõ và che output khi có stdin; thêm CPU/IO vào cùng mẫu 4 giây; preflight 120 giây kiểm shared restart/UID/spec và API trước tạo fixture. Giữ guard/AC, 9 pin sản phẩm và raw cũ. Chưa chứng minh stall lab đã được sửa; runtime-02 giữ NOT_MET/cleanup INCOMPLETE, không runtime-03/model/publication/Done. Cần review delta và proposal/admission/quyền mới trước một lượt nghiệm thu; không dùng lại quyền đã tiêu thụ. Phần dưới là checkpoint lịch sử.
+
+## ZER-19 — handoff điều tra nguyên nhân, 29/10/2026
+
+[Điều tra và bước tiếp theo](../../../evidence/ZER-19/investigation/README.md): Docker exec-start chậm 16.911 giây, K3s/Kine và scrape cùng chậm; Prometheus xác nhận CPU/memory pressure tăng trong khoảng mẫu guard bị mất. Cart bị throttle 164/166 chu kỳ và restart theo liveness. Chưa biết tiến trình khởi phát; không quy cho Chrome/Claude hoặc khẳng định đã sửa lab. 9 pin sản phẩm/26 pin runtime giữ nguyên, namespace absent; runtime-02 NOT_MET và cleanup INCOMPLETE giữ nguyên. Chưa chạy runtime-03/model/publication. Bước tiếp: delta nhỏ cho receipt/CPU-I/O observability và kiểm shared restart trong preflight hiện có, review trước một gói runtime mới. Phần dưới là checkpoint lịch sử.
+
+## ZER-19 — BLOCKED sau lượt bù, chưa Done — 28/10/2026
+
+[Final conclusion](../../../evidence/ZER-19/runtime-02/final-conclusion.json): guard Docker exec sampling timeout4s trong setup;28mẫu RAM/PSI hợp lệ đạt ngưỡng, không quy cho Chrome/Claude.0model/fixtureHTTP/topic/privateSecret; chỉ safe fixture/proxy đã tạo rồi UID-delete namespace và live absent. Globalcleanup giữ INCOMPLETE vì cartservice restart41→42/liveness1s; sharedspec/UID/3PVCkhôngđổi. Source9pins/offline132Python+37Bash+15helperchecks giữ kết quả riêng. Lỗi reviewprobe lượt01 đã audit/cleanup, không xoá raw. **Không runtime03/publication/merge/Done hoặc mở issue khác.** Cần quyết định riêng về ổn định lab/control path trước nghiệm thu. Checkpoint dưới là lịch sử.
+
+## ZER-19 — runtime-01 dừng do lỗi probe của agent; đã cleanup — 28/10/2026
+
+[Incident](../../../evidence/ZER-19/runtime-01/incident-conclusion.json): probe review thiếu mock native client đã tạo nhầm namespace rỗng; lượt nghiệm thu dừng NAMESPACE_PREEXISTS trước model/HTTP. Đã xóa đúng UID và xác minh namespace absent; 0 Pod/model/fixture HTTP/topic/provider Secret. Raw NOT_MET/INCOMPLETE giữ nguyên; before snapshot chưa có nên không suy actual shared drift. Đã chặn native external clients mặc định trong kiểm offline; 15 helper checks đạt, 9 product source pins không đổi. **Chưa Done, không tự retry/publication.** [Đúng một lượt bù](../../../evidence/ZER-19/continuation-proposal.md) giữ nguyên envelope, cần quyền mới vì gói trước quy định không tự retry. Checkpoint dưới là lịch sử.
+
+## ZER-19 — Nemesis offline đã review; chờ một lượt xác minh thật — 28/10/2026
+
+Hoàng giao tiếp AC02/03; AC01 dùng lại ZER48/PR34. [Evidence](../../../evidence/ZER-19/README.md):132Pythonlượt chính/37Bashchecks đạt, reviewđộc lậpREADY exact9pins. Branchcodex/zer-19-nemesis-session/base093e924. Registry-onlyfunctionalCLI, boundedround/call/cancel, durableunknown/stop fixes; endpointbenchmarkgiữnguyên.0provider/lab/build/publication; **chưaDone**. [Gói hoàn tất](../../../evidence/ZER-19/completion-proposal.md) đã renderdisabled vàreviewREADY_TO_REQUEST_AUTHORIZATION; cầnHoàng duyệt model/lab/publicationriêngtheoWORKFLOW. Khôngretry/mởissuekhác; dirtycũ/primaryRgiữnguyên. Checkpointdưới làlịch sử.
 
 ## ZER-48 — published, AC01 accepted — 28/10/2026
 
