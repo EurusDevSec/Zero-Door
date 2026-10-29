@@ -1,3 +1,7 @@
+## Chốt publication — 29/10/2026
+
+ZER-49 đã nghiệm thu AC01 và đọc lại Linear Done. PR36 merge4ccb8f5, CI18PASS/1configuredSKIP, source/raw/packaging review READY và merge tree khớp. Xem [closing receipt](publication.json), [CI receipt](publication-ci.json) và [Linear](https://linear.app/zero-door/issue/ZER-49/noi-evidence-vao-chan-djoan-llm-cua-gaia). Prefix/closing ledger này được ghi local sau merge; snapshot đã publication bên dưới giữ đúng trạng thái tại thời điểm đóng gói. Không thay raw01/02, không thêm model/lab hoặc nghiệm thu tích hợp.
+
 # ZER-49 — Gaia evidence → real LLM diagnosis
 
 **Technical PASS / independently reviewed; publication/CI/merge/Done pending at packaging.** Owner approved one corrected inference and conditional publication in authorization-02.json. Live issue: [ZER-49](https://linear.app/zero-door/issue/ZER-49/noi-evidence-vao-chan-djoan-llm-cua-gaia). Prerequisites ZER-48/ZER-10/ZER-7 read back Done; no other issue opened.

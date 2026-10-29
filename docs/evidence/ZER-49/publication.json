@@ -1,12 +1,89 @@
 {
   "issue": "ZER-49",
-  "phase": "PREPARED",
-  "base_head": "9b5287c140d704b8009f6dfe53f31f720b4b23a4",
+  "phase": "DONE",
+  "closed_at": "2026-10-29T12:10:16.142Z",
   "branch": "codex/zer-49-gaia-diagnosis",
-  "authorized": true,
-  "technical": "PASS",
-  "review": "READY_FOR_SCOPED_PUBLICATION",
-  "ci": "PENDING",
-  "merge": "PENDING",
-  "done": false
+  "base_head": "9b5287c140d704b8009f6dfe53f31f720b4b23a4",
+  "head": "39d1bb7b5d2ec86a9cd2cdfdaf057529da7d4598",
+  "merge": "4ccb8f58b1263cb7bde3ddcaf58c99f5186bf013",
+  "merged_at": "2026-10-29T12:09:11Z",
+  "reviewed_tree": "93c1a85c4aea4ce3fefad1f609e2a19fce19b408",
+  "merge_tree_matches_reviewed_tree": true,
+  "pr": "https://github.com/EurusDevSec/Zero-Door/pull/36",
+  "ci": {
+    "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834",
+    "run_id": 40869580834,
+    "head": "39d1bb7b5d2ec86a9cd2cdfdaf057529da7d4598",
+    "conclusion": "success",
+    "success": 18,
+    "skipped": [
+      "Build & Push Docker Images to GHCR"
+    ],
+    "receipt": "publication-ci.json"
+  },
+  "review": {
+    "source": "READY",
+    "raw02": "READY_FOR_SCOPED_PUBLICATION",
+    "packaging": "READY",
+    "packaging_reviewer": "/root/zer49_packaging_review",
+    "copilot_quota_response_is_approval": false,
+    "graph_limit": "stale/incomplete index; zero symbols not safety evidence"
+  },
+  "owner_acceptance": {
+    "authorization": "authorization-02.json",
+    "condition": "inference/review/CI/merge gates fulfilled"
+  },
+  "linear": {
+    "issue": "ZER-49",
+    "status": "Done",
+    "ac01_checked": true,
+    "completed_at": "2026-10-29T12:09:35.774Z",
+    "url": "https://linear.app/zero-door/issue/ZER-49/noi-evidence-vao-chan-djoan-llm-cua-gaia",
+    "read_back": true
+  },
+  "done": true,
+  "inference": {
+    "accepted_run": "inference-02",
+    "classification": "APPLICATION_ERROR",
+    "model": "gpt-6-luna",
+    "input_tokens": 653,
+    "output_tokens": 86,
+    "model_latency_ms": 6140,
+    "diagnosis_latency_ms": 6203,
+    "cleanup": "PROCESS_REAPED",
+    "inference01_retained": "NOT_MET/ABSTAIN",
+    "new_calls_after_02": 0,
+    "lab_calls": 0
+  },
+  "scope": "Functional Gaia diagnosis using synthetic observer input and real model; no deployed/authenticated archive/G3/G4/KPI/formal benchmark acceptance",
+  "preserved_dirty_verified": {
+    "docs/delivery/milestones/R3-recovery/README.md": true,
+    "docs/delivery/milestones/R3-recovery/block-ip-and-rollback.md": true,
+    "docs/delivery/milestones/R3-recovery/consumer-and-controller.md": true,
+    "docs/delivery/milestones/R3-recovery/recovery-state-and-scaling.md": true,
+    "docs/delivery/milestones/R4-ai-agents/README.md": true,
+    "docs/delivery/milestones/R4-ai-agents/llm-adapter-and-nemesis.md": true,
+    "docs/evidence/ZER-16/README.md": true,
+    "docs/evidence/ZER-16/artifact-sha256.json": true,
+    "docs/evidence/ZER-16/verification.json": true,
+    "docs/evidence/ZER-18/README.md": true,
+    "docs/evidence/ZER-18/artifact-sha256.json": true,
+    "docs/evidence/ZER-18/independent-review.md": true,
+    "docs/evidence/ZER-18/verification.json": true,
+    "docs/evidence/ZER-19/README.md": true,
+    "docs/evidence/ZER-19/artifact-sha256.json": true,
+    "docs/evidence/ZER-48/README.md": true,
+    "docs/evidence/ZER-48/artifact-sha256.json": true,
+    "docs/evidence/ZER-48/verification.json": true,
+    "docs/evidence/R3-G3/README.md": true,
+    "docs/evidence/R3-G3/verification.json": true,
+    "docs/evidence/ZER-16/publication.json": true,
+    "docs/evidence/ZER-17/README.md": true,
+    "docs/evidence/ZER-17/verification.json": true,
+    "docs/evidence/ZER-18/publication.json": true,
+    "docs/evidence/ZER-19/publication.json": true,
+    "docs/evidence/ZER-48/publication.json": true
+  },
+  "primary_r": "source read-only",
+  "closing_ledger": "Local postmerge receipt; committed snapshot intentionally recorded publication pending. GitHub merge and Linear read-back are closure authorities."
 }

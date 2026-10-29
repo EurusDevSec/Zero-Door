@@ -1,0 +1,1801 @@
+{
+  "conclusion": "success",
+  "event": "pull_request",
+  "headSha": "39d1bb7b5d2ec86a9cd2cdfdaf057529da7d4598",
+  "jobs": [
+    {
+      "completedAt": "2026-10-29T12:00:20Z",
+      "conclusion": "success",
+      "databaseId": 123432911260,
+      "name": "Bash syntax and isolated CLI tests",
+      "startedAt": "2026-10-29T11:59:07Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-10-29T11:59:09Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-10-29T11:59:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:11Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 2,
+          "startedAt": "2026-10-29T11:59:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:20Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "number": 3,
+          "startedAt": "2026-10-29T11:59:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:21Z",
+          "conclusion": "success",
+          "name": "Install local tooling test dependency",
+          "number": 4,
+          "startedAt": "2026-10-29T11:59:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:21Z",
+          "conclusion": "success",
+          "name": "Check Bash syntax",
+          "number": 5,
+          "startedAt": "2026-10-29T11:59:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:33Z",
+          "conclusion": "success",
+          "name": "Test local tooling without Docker or Kubernetes access",
+          "number": 6,
+          "startedAt": "2026-10-29T11:59:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:38Z",
+          "conclusion": "success",
+          "name": "Test Nemesis consumer responsiveness and cleanup offline",
+          "number": 7,
+          "startedAt": "2026-10-29T11:59:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:38Z",
+          "conclusion": "success",
+          "name": "Test bounded LLM backend probe offline without API credentials",
+          "number": 8,
+          "startedAt": "2026-10-29T11:59:38Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:40Z",
+          "conclusion": "success",
+          "name": "Test R1 event transport and evidence isolation offline",
+          "number": 9,
+          "startedAt": "2026-10-29T11:59:38Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:17Z",
+          "conclusion": "success",
+          "name": "Test R1 recorder failure paths, seal fence, quarantine, auth and leak audit offline",
+          "number": 10,
+          "startedAt": "2026-10-29T11:59:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:18Z",
+          "conclusion": "success",
+          "name": "Test bounded actor verifier ownership, access gate and export integrity offline",
+          "number": 11,
+          "startedAt": "2026-10-29T12:00:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:18Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "number": 21,
+          "startedAt": "2026-10-29T12:00:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:18Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 22,
+          "startedAt": "2026-10-29T12:00:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:18Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 23,
+          "startedAt": "2026-10-29T12:00:18Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834/job/123432911260"
+    },
+    {
+      "completedAt": "2026-10-29T11:59:21Z",
+      "conclusion": "success",
+      "databaseId": 123432911470,
+      "name": "Kubernetes Manifests Security Scan",
+      "startedAt": "2026-10-29T11:59:08Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-10-29T11:59:11Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-10-29T11:59:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:13Z",
+          "conclusion": "success",
+          "name": "Checkout Code",
+          "number": 2,
+          "startedAt": "2026-10-29T11:59:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:19Z",
+          "conclusion": "success",
+          "name": "Run Trivy Vulnerability Scanner (IaC)",
+          "number": 3,
+          "startedAt": "2026-10-29T11:59:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:19Z",
+          "conclusion": "success",
+          "name": "Post Run Trivy Vulnerability Scanner (IaC)",
+          "number": 5,
+          "startedAt": "2026-10-29T11:59:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:19Z",
+          "conclusion": "success",
+          "name": "Post Checkout Code",
+          "number": 6,
+          "startedAt": "2026-10-29T11:59:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:19Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 7,
+          "startedAt": "2026-10-29T11:59:19Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834/job/123432911470"
+    },
+    {
+      "completedAt": "2026-10-29T11:59:30Z",
+      "conclusion": "success",
+      "databaseId": 123432911479,
+      "name": "Build Python Agent Orchestrator (nemesis)",
+      "startedAt": "2026-10-29T11:59:07Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-10-29T11:59:09Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-10-29T11:59:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:11Z",
+          "conclusion": "success",
+          "name": "Checkout Code",
+          "number": 2,
+          "startedAt": "2026-10-29T11:59:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:21Z",
+          "conclusion": "success",
+          "name": "Set up Python 3.11",
+          "number": 3,
+          "startedAt": "2026-10-29T11:59:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:27Z",
+          "conclusion": "success",
+          "name": "Install dependencies — nemesis",
+          "number": 4,
+          "startedAt": "2026-10-29T11:59:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:27Z",
+          "conclusion": "success",
+          "name": "Syntax check — nemesis",
+          "number": 5,
+          "startedAt": "2026-10-29T11:59:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:28Z",
+          "conclusion": "success",
+          "name": "Run Bandit SAST Scan — nemesis",
+          "number": 6,
+          "startedAt": "2026-10-29T11:59:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:28Z",
+          "conclusion": "success",
+          "name": "Post Set up Python 3.11",
+          "number": 11,
+          "startedAt": "2026-10-29T11:59:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:29Z",
+          "conclusion": "success",
+          "name": "Post Checkout Code",
+          "number": 12,
+          "startedAt": "2026-10-29T11:59:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:29Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-10-29T11:59:29Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834/job/123432911479"
+    },
+    {
+      "completedAt": "2026-10-29T12:02:10Z",
+      "conclusion": "success",
+      "databaseId": 123432911486,
+      "name": "R1 agents over loopback HTTP (no Kafka, Kubernetes or LLM)",
+      "startedAt": "2026-10-29T11:59:08Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-10-29T11:59:10Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-10-29T11:59:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:12Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 2,
+          "startedAt": "2026-10-29T11:59:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:21Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "number": 3,
+          "startedAt": "2026-10-29T11:59:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:28Z",
+          "conclusion": "success",
+          "name": "Install agent test dependencies",
+          "number": 4,
+          "startedAt": "2026-10-29T11:59:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:28Z",
+          "conclusion": "success",
+          "name": "Test command auth, caps, durable claims and strict schema offline",
+          "number": 5,
+          "startedAt": "2026-10-29T11:59:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:29Z",
+          "conclusion": "success",
+          "name": "Test locked B0/BM/B1/B2/B3 mode guards offline",
+          "number": 6,
+          "startedAt": "2026-10-29T11:59:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:30Z",
+          "conclusion": "success",
+          "name": "Test actual command entrypoints without model, Kafka or Kubernetes access",
+          "number": 7,
+          "startedAt": "2026-10-29T11:59:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:31Z",
+          "conclusion": "success",
+          "name": "Check pinned dependencies, image digests, workflow and manifest boundaries",
+          "number": 8,
+          "startedAt": "2026-10-29T11:59:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:31Z",
+          "conclusion": "success",
+          "name": "Verify locked event contract release offline",
+          "number": 9,
+          "startedAt": "2026-10-29T11:59:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:37Z",
+          "conclusion": "success",
+          "name": "Test actual Gaia/Hephaestus R1 paths, per-actor keys and the Elasticsearch proxy",
+          "number": 10,
+          "startedAt": "2026-10-29T11:59:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:02:06Z",
+          "conclusion": "success",
+          "name": "Test dashboard results (scorer artifact only) and MANUAL/RULES/AI/B0 mode entrypoints offline",
+          "number": 11,
+          "startedAt": "2026-10-29T11:59:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:02:06Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "number": 21,
+          "startedAt": "2026-10-29T12:02:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:02:06Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 22,
+          "startedAt": "2026-10-29T12:02:06Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:02:06Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 23,
+          "startedAt": "2026-10-29T12:02:06Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834/job/123432911486"
+    },
+    {
+      "completedAt": "2026-10-29T12:00:23Z",
+      "conclusion": "success",
+      "databaseId": 123432911496,
+      "name": "R2 fixture offline (nemesis)",
+      "startedAt": "2026-10-29T11:59:08Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-10-29T11:59:10Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-10-29T11:59:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:12Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 2,
+          "startedAt": "2026-10-29T11:59:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:21Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "number": 3,
+          "startedAt": "2026-10-29T11:59:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:33Z",
+          "conclusion": "success",
+          "name": "Install existing production test pins",
+          "number": 4,
+          "startedAt": "2026-10-29T11:59:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:07Z",
+          "conclusion": "success",
+          "name": "Verify fixture, HTTP lifecycle and packaged manifest offline",
+          "number": 5,
+          "startedAt": "2026-10-29T11:59:33Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:08Z",
+          "conclusion": "success",
+          "name": "Verify SQLi executor admission, effect evaluator and guard parity offline",
+          "number": 6,
+          "startedAt": "2026-10-29T12:00:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:09Z",
+          "conclusion": "success",
+          "name": "Scan fixture source and SQLi executor harness with existing pinned security tools",
+          "number": 7,
+          "startedAt": "2026-10-29T12:00:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:14Z",
+          "conclusion": "success",
+          "name": "Set up image builder once",
+          "number": 8,
+          "startedAt": "2026-10-29T12:00:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:20Z",
+          "conclusion": "success",
+          "name": "Build fixture image without pushing",
+          "number": 9,
+          "startedAt": "2026-10-29T12:00:14Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:20Z",
+          "conclusion": "success",
+          "name": "Import packaged application without starting a server",
+          "number": 10,
+          "startedAt": "2026-10-29T12:00:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:20Z",
+          "conclusion": "success",
+          "name": "Post Build fixture image without pushing",
+          "number": 17,
+          "startedAt": "2026-10-29T12:00:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:21Z",
+          "conclusion": "success",
+          "name": "Post Set up image builder once",
+          "number": 18,
+          "startedAt": "2026-10-29T12:00:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:21Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "number": 19,
+          "startedAt": "2026-10-29T12:00:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:21Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 20,
+          "startedAt": "2026-10-29T12:00:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:21Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 21,
+          "startedAt": "2026-10-29T12:00:21Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834/job/123432911496"
+    },
+    {
+      "completedAt": "2026-10-29T12:00:06Z",
+      "conclusion": "success",
+      "databaseId": 123432911581,
+      "name": "R2 fixture offline (hephaestus)",
+      "startedAt": "2026-10-29T11:59:08Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-10-29T11:59:10Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-10-29T11:59:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:12Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 2,
+          "startedAt": "2026-10-29T11:59:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:19Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "number": 3,
+          "startedAt": "2026-10-29T11:59:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:29Z",
+          "conclusion": "success",
+          "name": "Install existing production test pins",
+          "number": 4,
+          "startedAt": "2026-10-29T11:59:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:02Z",
+          "conclusion": "success",
+          "name": "Verify fixture, HTTP lifecycle and packaged manifest offline",
+          "number": 5,
+          "startedAt": "2026-10-29T11:59:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:03Z",
+          "conclusion": "success",
+          "name": "Verify SQLi executor admission, effect evaluator and guard parity offline",
+          "number": 6,
+          "startedAt": "2026-10-29T12:00:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:03Z",
+          "conclusion": "skipped",
+          "name": "Scan fixture source and SQLi executor harness with existing pinned security tools",
+          "number": 7,
+          "startedAt": "2026-10-29T12:00:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:03Z",
+          "conclusion": "skipped",
+          "name": "Set up image builder once",
+          "number": 8,
+          "startedAt": "2026-10-29T12:00:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:03Z",
+          "conclusion": "skipped",
+          "name": "Build fixture image without pushing",
+          "number": 9,
+          "startedAt": "2026-10-29T12:00:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:03Z",
+          "conclusion": "skipped",
+          "name": "Import packaged application without starting a server",
+          "number": 10,
+          "startedAt": "2026-10-29T12:00:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:03Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "number": 19,
+          "startedAt": "2026-10-29T12:00:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:03Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 20,
+          "startedAt": "2026-10-29T12:00:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:03Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 21,
+          "startedAt": "2026-10-29T12:00:03Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834/job/123432911581"
+    },
+    {
+      "completedAt": "2026-10-29T12:00:17Z",
+      "conclusion": "success",
+      "databaseId": 123432911587,
+      "name": "Build R1 images without pushing (chaos-worker, ./chaos-worker, ./chaos-worker/Dockerfile, --help,...",
+      "startedAt": "2026-10-29T11:59:08Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-10-29T11:59:10Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-10-29T11:59:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:12Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 2,
+          "startedAt": "2026-10-29T11:59:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:17Z",
+          "conclusion": "success",
+          "name": "Run docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f",
+          "number": 3,
+          "startedAt": "2026-10-29T11:59:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:12Z",
+          "conclusion": "success",
+          "name": "Build chaos-worker (load locally, no push)",
+          "number": 4,
+          "startedAt": "2026-10-29T11:59:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:12Z",
+          "conclusion": "skipped",
+          "name": "Import smoke test — chaos-worker",
+          "number": 5,
+          "startedAt": "2026-10-29T12:00:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:12Z",
+          "conclusion": "success",
+          "name": "Worker rejects missing configuration without opening clients",
+          "number": 6,
+          "startedAt": "2026-10-29T12:00:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:12Z",
+          "conclusion": "success",
+          "name": "Post Build chaos-worker (load locally, no push)",
+          "number": 10,
+          "startedAt": "2026-10-29T12:00:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:15Z",
+          "conclusion": "success",
+          "name": "Post Run docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f",
+          "number": 11,
+          "startedAt": "2026-10-29T12:00:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:16Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 12,
+          "startedAt": "2026-10-29T12:00:15Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:16Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-10-29T12:00:16Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834/job/123432911587"
+    },
+    {
+      "completedAt": "2026-10-29T11:59:21Z",
+      "conclusion": "success",
+      "databaseId": 123432911619,
+      "name": "Helm Chart Lint",
+      "startedAt": "2026-10-29T11:59:08Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-10-29T11:59:09Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-10-29T11:59:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:11Z",
+          "conclusion": "success",
+          "name": "Checkout Code",
+          "number": 2,
+          "startedAt": "2026-10-29T11:59:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:18Z",
+          "conclusion": "success",
+          "name": "Set up Python 3.11",
+          "number": 3,
+          "startedAt": "2026-10-29T11:59:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:18Z",
+          "conclusion": "success",
+          "name": "Install YAML validation dependency",
+          "number": 4,
+          "startedAt": "2026-10-29T11:59:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:19Z",
+          "conclusion": "success",
+          "name": "Set up Helm",
+          "number": 5,
+          "startedAt": "2026-10-29T11:59:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:20Z",
+          "conclusion": "success",
+          "name": "Lint Helm CLI (smoke test)",
+          "number": 6,
+          "startedAt": "2026-10-29T11:59:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:20Z",
+          "conclusion": "success",
+          "name": "Post Set up Python 3.11",
+          "number": 11,
+          "startedAt": "2026-10-29T11:59:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:20Z",
+          "conclusion": "success",
+          "name": "Post Checkout Code",
+          "number": 12,
+          "startedAt": "2026-10-29T11:59:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:20Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-10-29T11:59:20Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834/job/123432911619"
+    },
+    {
+      "completedAt": "2026-10-29T12:08:07Z",
+      "conclusion": "success",
+      "databaseId": 123432911628,
+      "name": "R1 independent measurement offline (probe, recovery evaluator, raw scorer)",
+      "startedAt": "2026-10-29T11:59:07Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-10-29T11:59:09Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-10-29T11:59:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:11Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 2,
+          "startedAt": "2026-10-29T11:59:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:20Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "number": 3,
+          "startedAt": "2026-10-29T11:59:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:20Z",
+          "conclusion": "success",
+          "name": "Help prints usage only (no lab, no network)",
+          "number": 4,
+          "startedAt": "2026-10-29T11:59:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:48Z",
+          "conclusion": "success",
+          "name": "Measurement suites and sealed E01 recompute (stdlib only, loopback fakes, socket guard)",
+          "number": 5,
+          "startedAt": "2026-10-29T11:59:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:07:52Z",
+          "conclusion": "success",
+          "name": "Every measurement mutant is caught by the suites",
+          "number": 6,
+          "startedAt": "2026-10-29T12:00:48Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:08:05Z",
+          "conclusion": "success",
+          "name": "Scorer agrees with the accepted ZER-37 contract cases (hand-computed expectations)",
+          "number": 7,
+          "startedAt": "2026-10-29T12:07:52Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:08:05Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "number": 13,
+          "startedAt": "2026-10-29T12:08:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:08:05Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 14,
+          "startedAt": "2026-10-29T12:08:05Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:08:06Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 15,
+          "startedAt": "2026-10-29T12:08:06Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834/job/123432911628"
+    },
+    {
+      "completedAt": "2026-10-29T11:59:27Z",
+      "conclusion": "success",
+      "databaseId": 123432911643,
+      "name": "Build R1 images without pushing (events, ./agent-orchestrator, ./agent-orchestrator/event_pipelin...",
+      "startedAt": "2026-10-29T11:59:07Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-10-29T11:59:09Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-10-29T11:59:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:11Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 2,
+          "startedAt": "2026-10-29T11:59:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:16Z",
+          "conclusion": "success",
+          "name": "Run docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f",
+          "number": 3,
+          "startedAt": "2026-10-29T11:59:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:23Z",
+          "conclusion": "success",
+          "name": "Build events (load locally, no push)",
+          "number": 4,
+          "startedAt": "2026-10-29T11:59:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:24Z",
+          "conclusion": "success",
+          "name": "Import smoke test — events",
+          "number": 5,
+          "startedAt": "2026-10-29T11:59:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:24Z",
+          "conclusion": "skipped",
+          "name": "Worker rejects missing configuration without opening clients",
+          "number": 6,
+          "startedAt": "2026-10-29T11:59:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:24Z",
+          "conclusion": "success",
+          "name": "Post Build events (load locally, no push)",
+          "number": 10,
+          "startedAt": "2026-10-29T11:59:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:25Z",
+          "conclusion": "success",
+          "name": "Post Run docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f",
+          "number": 11,
+          "startedAt": "2026-10-29T11:59:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:25Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 12,
+          "startedAt": "2026-10-29T11:59:25Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:25Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-10-29T11:59:25Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834/job/123432911643"
+    },
+    {
+      "completedAt": "2026-10-29T11:59:45Z",
+      "conclusion": "success",
+      "databaseId": 123432911677,
+      "name": "Build R1 images without pushing (hephaestus, ./agent-orchestrator, ./agent-orchestrator/hephaestu...",
+      "startedAt": "2026-10-29T11:59:08Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-10-29T11:59:09Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-10-29T11:59:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:11Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 2,
+          "startedAt": "2026-10-29T11:59:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:17Z",
+          "conclusion": "success",
+          "name": "Run docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f",
+          "number": 3,
+          "startedAt": "2026-10-29T11:59:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:38Z",
+          "conclusion": "success",
+          "name": "Build hephaestus (load locally, no push)",
+          "number": 4,
+          "startedAt": "2026-10-29T11:59:17Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:39Z",
+          "conclusion": "success",
+          "name": "Import smoke test — hephaestus",
+          "number": 5,
+          "startedAt": "2026-10-29T11:59:38Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:39Z",
+          "conclusion": "skipped",
+          "name": "Worker rejects missing configuration without opening clients",
+          "number": 6,
+          "startedAt": "2026-10-29T11:59:39Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:40Z",
+          "conclusion": "success",
+          "name": "Post Build hephaestus (load locally, no push)",
+          "number": 10,
+          "startedAt": "2026-10-29T11:59:39Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:43Z",
+          "conclusion": "success",
+          "name": "Post Run docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f",
+          "number": 11,
+          "startedAt": "2026-10-29T11:59:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:43Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 12,
+          "startedAt": "2026-10-29T11:59:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:43Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-10-29T11:59:43Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834/job/123432911677"
+    },
+    {
+      "completedAt": "2026-10-29T12:00:52Z",
+      "conclusion": "success",
+      "databaseId": 123432911695,
+      "name": "Build Go Chaos Worker",
+      "startedAt": "2026-10-29T11:59:07Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-10-29T11:59:09Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-10-29T11:59:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:11Z",
+          "conclusion": "success",
+          "name": "Checkout Code",
+          "number": 2,
+          "startedAt": "2026-10-29T11:59:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:34Z",
+          "conclusion": "success",
+          "name": "Set up Go 1.21",
+          "number": 3,
+          "startedAt": "2026-10-29T11:59:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:34Z",
+          "conclusion": "success",
+          "name": "Download modules",
+          "number": 4,
+          "startedAt": "2026-10-29T11:59:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:36Z",
+          "conclusion": "success",
+          "name": "Build Go Application",
+          "number": 5,
+          "startedAt": "2026-10-29T11:59:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:16Z",
+          "conclusion": "success",
+          "name": "Test guarded production dispatch and executors with fake clients",
+          "number": 6,
+          "startedAt": "2026-10-29T11:59:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:37Z",
+          "conclusion": "success",
+          "name": "Verify actual Go SQLi result through evaluator and scorer",
+          "number": 7,
+          "startedAt": "2026-10-29T12:00:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:43Z",
+          "conclusion": "success",
+          "name": "Vet",
+          "number": 8,
+          "startedAt": "2026-10-29T12:00:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:50Z",
+          "conclusion": "success",
+          "name": "Run Gosec SAST Scan",
+          "number": 9,
+          "startedAt": "2026-10-29T12:00:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:50Z",
+          "conclusion": "success",
+          "name": "Post Set up Go 1.21",
+          "number": 17,
+          "startedAt": "2026-10-29T12:00:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:50Z",
+          "conclusion": "success",
+          "name": "Post Checkout Code",
+          "number": 18,
+          "startedAt": "2026-10-29T12:00:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:00:50Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-10-29T12:00:50Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834/job/123432911695"
+    },
+    {
+      "completedAt": "2026-10-29T11:59:35Z",
+      "conclusion": "success",
+      "databaseId": 123432911696,
+      "name": "Build R1 images without pushing (gaia, ./agent-orchestrator, ./agent-orchestrator/gaia/Dockerfile...",
+      "startedAt": "2026-10-29T11:59:07Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-10-29T11:59:09Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-10-29T11:59:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:11Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 2,
+          "startedAt": "2026-10-29T11:59:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:20Z",
+          "conclusion": "success",
+          "name": "Run docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f",
+          "number": 3,
+          "startedAt": "2026-10-29T11:59:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:31Z",
+          "conclusion": "success",
+          "name": "Build gaia (load locally, no push)",
+          "number": 4,
+          "startedAt": "2026-10-29T11:59:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:32Z",
+          "conclusion": "success",
+          "name": "Import smoke test — gaia",
+          "number": 5,
+          "startedAt": "2026-10-29T11:59:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:32Z",
+          "conclusion": "skipped",
+          "name": "Worker rejects missing configuration without opening clients",
+          "number": 6,
+          "startedAt": "2026-10-29T11:59:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:32Z",
+          "conclusion": "success",
+          "name": "Post Build gaia (load locally, no push)",
+          "number": 10,
+          "startedAt": "2026-10-29T11:59:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:34Z",
+          "conclusion": "success",
+          "name": "Post Run docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f",
+          "number": 11,
+          "startedAt": "2026-10-29T11:59:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:34Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 12,
+          "startedAt": "2026-10-29T11:59:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:34Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-10-29T11:59:34Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834/job/123432911696"
+    },
+    {
+      "completedAt": "2026-10-29T11:59:34Z",
+      "conclusion": "success",
+      "databaseId": 123432911701,
+      "name": "Build Python Agent Orchestrator (hephaestus)",
+      "startedAt": "2026-10-29T11:59:08Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-10-29T11:59:09Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-10-29T11:59:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:12Z",
+          "conclusion": "success",
+          "name": "Checkout Code",
+          "number": 2,
+          "startedAt": "2026-10-29T11:59:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:21Z",
+          "conclusion": "success",
+          "name": "Set up Python 3.11",
+          "number": 3,
+          "startedAt": "2026-10-29T11:59:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:30Z",
+          "conclusion": "success",
+          "name": "Install dependencies — hephaestus",
+          "number": 4,
+          "startedAt": "2026-10-29T11:59:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:30Z",
+          "conclusion": "success",
+          "name": "Syntax check — hephaestus",
+          "number": 5,
+          "startedAt": "2026-10-29T11:59:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:31Z",
+          "conclusion": "success",
+          "name": "Run Bandit SAST Scan — hephaestus",
+          "number": 6,
+          "startedAt": "2026-10-29T11:59:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:31Z",
+          "conclusion": "success",
+          "name": "Post Set up Python 3.11",
+          "number": 11,
+          "startedAt": "2026-10-29T11:59:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:32Z",
+          "conclusion": "success",
+          "name": "Post Checkout Code",
+          "number": 12,
+          "startedAt": "2026-10-29T11:59:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:32Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-10-29T11:59:32Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834/job/123432911701"
+    },
+    {
+      "completedAt": "2026-10-29T12:02:23Z",
+      "conclusion": "success",
+      "databaseId": 123432911723,
+      "name": "Guard entrypoints on production dependency pins (nemesis)",
+      "startedAt": "2026-10-29T11:59:08Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-10-29T11:59:09Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-10-29T11:59:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:11Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 2,
+          "startedAt": "2026-10-29T11:59:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:21Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "number": 3,
+          "startedAt": "2026-10-29T11:59:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:32Z",
+          "conclusion": "success",
+          "name": "Install test imports constrained by every production dependency",
+          "number": 4,
+          "startedAt": "2026-10-29T11:59:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:32Z",
+          "conclusion": "success",
+          "name": "Verify installed versions match the agent image lock",
+          "number": 5,
+          "startedAt": "2026-10-29T11:59:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:32Z",
+          "conclusion": "success",
+          "name": "Validate guard resources against pinned Kubernetes OpenAPI models offline",
+          "number": 6,
+          "startedAt": "2026-10-29T11:59:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:39Z",
+          "conclusion": "success",
+          "name": "Test authentication, replay, modes and actual ASGI entrypoints offline",
+          "number": 7,
+          "startedAt": "2026-10-29T11:59:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:02:12Z",
+          "conclusion": "success",
+          "name": "Dashboard results and mode entrypoints on production pins (ZER-11/39)",
+          "number": 8,
+          "startedAt": "2026-10-29T11:59:39Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:02:12Z",
+          "conclusion": "success",
+          "name": "Shared async LLM adapter offline (ZER-48; no provider or lab)",
+          "number": 9,
+          "startedAt": "2026-10-29T12:02:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:02:13Z",
+          "conclusion": "success",
+          "name": "Gaia evidence diagnosis offline (ZER-49; no provider or lab)",
+          "number": 10,
+          "startedAt": "2026-10-29T12:02:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:02:20Z",
+          "conclusion": "success",
+          "name": "Nemesis functional session offline (ZER-19; fake model and executor)",
+          "number": 11,
+          "startedAt": "2026-10-29T12:02:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:02:20Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "number": 21,
+          "startedAt": "2026-10-29T12:02:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:02:21Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 22,
+          "startedAt": "2026-10-29T12:02:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:02:21Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 23,
+          "startedAt": "2026-10-29T12:02:21Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834/job/123432911723"
+    },
+    {
+      "completedAt": "2026-10-29T11:59:46Z",
+      "conclusion": "success",
+      "databaseId": 123432911760,
+      "name": "Build R1 images without pushing (nemesis, ./agent-orchestrator, ./agent-orchestrator/nemesis/Dock...",
+      "startedAt": "2026-10-29T11:59:08Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-10-29T11:59:11Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-10-29T11:59:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:13Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 2,
+          "startedAt": "2026-10-29T11:59:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:21Z",
+          "conclusion": "success",
+          "name": "Run docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f",
+          "number": 3,
+          "startedAt": "2026-10-29T11:59:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:40Z",
+          "conclusion": "success",
+          "name": "Build nemesis (load locally, no push)",
+          "number": 4,
+          "startedAt": "2026-10-29T11:59:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:42Z",
+          "conclusion": "success",
+          "name": "Import smoke test — nemesis",
+          "number": 5,
+          "startedAt": "2026-10-29T11:59:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:42Z",
+          "conclusion": "skipped",
+          "name": "Worker rejects missing configuration without opening clients",
+          "number": 6,
+          "startedAt": "2026-10-29T11:59:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:42Z",
+          "conclusion": "success",
+          "name": "Post Build nemesis (load locally, no push)",
+          "number": 10,
+          "startedAt": "2026-10-29T11:59:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:44Z",
+          "conclusion": "success",
+          "name": "Post Run docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f",
+          "number": 11,
+          "startedAt": "2026-10-29T11:59:42Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:44Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 12,
+          "startedAt": "2026-10-29T11:59:44Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:44Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-10-29T11:59:44Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834/job/123432911760"
+    },
+    {
+      "completedAt": "2026-10-29T11:59:28Z",
+      "conclusion": "success",
+      "databaseId": 123432911870,
+      "name": "Build Python Agent Orchestrator (gaia)",
+      "startedAt": "2026-10-29T11:59:08Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-10-29T11:59:09Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-10-29T11:59:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:11Z",
+          "conclusion": "success",
+          "name": "Checkout Code",
+          "number": 2,
+          "startedAt": "2026-10-29T11:59:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:21Z",
+          "conclusion": "success",
+          "name": "Set up Python 3.11",
+          "number": 3,
+          "startedAt": "2026-10-29T11:59:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:24Z",
+          "conclusion": "success",
+          "name": "Install dependencies — gaia",
+          "number": 4,
+          "startedAt": "2026-10-29T11:59:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:24Z",
+          "conclusion": "success",
+          "name": "Syntax check — gaia",
+          "number": 5,
+          "startedAt": "2026-10-29T11:59:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:26Z",
+          "conclusion": "success",
+          "name": "Run Bandit SAST Scan — gaia",
+          "number": 6,
+          "startedAt": "2026-10-29T11:59:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:26Z",
+          "conclusion": "success",
+          "name": "Post Set up Python 3.11",
+          "number": 11,
+          "startedAt": "2026-10-29T11:59:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:26Z",
+          "conclusion": "success",
+          "name": "Post Checkout Code",
+          "number": 12,
+          "startedAt": "2026-10-29T11:59:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:26Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-10-29T11:59:26Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834/job/123432911870"
+    },
+    {
+      "completedAt": "2026-10-29T12:02:22Z",
+      "conclusion": "success",
+      "databaseId": 123432911967,
+      "name": "Guard entrypoints on production dependency pins (hephaestus)",
+      "startedAt": "2026-10-29T11:59:08Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-10-29T11:59:10Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-10-29T11:59:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:13Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 2,
+          "startedAt": "2026-10-29T11:59:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:21Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "number": 3,
+          "startedAt": "2026-10-29T11:59:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:31Z",
+          "conclusion": "success",
+          "name": "Install test imports constrained by every production dependency",
+          "number": 4,
+          "startedAt": "2026-10-29T11:59:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:31Z",
+          "conclusion": "success",
+          "name": "Verify installed versions match the agent image lock",
+          "number": 5,
+          "startedAt": "2026-10-29T11:59:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:31Z",
+          "conclusion": "success",
+          "name": "Validate guard resources against pinned Kubernetes OpenAPI models offline",
+          "number": 6,
+          "startedAt": "2026-10-29T11:59:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T11:59:39Z",
+          "conclusion": "success",
+          "name": "Test authentication, replay, modes and actual ASGI entrypoints offline",
+          "number": 7,
+          "startedAt": "2026-10-29T11:59:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:02:09Z",
+          "conclusion": "success",
+          "name": "Dashboard results and mode entrypoints on production pins (ZER-11/39)",
+          "number": 8,
+          "startedAt": "2026-10-29T11:59:39Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:02:10Z",
+          "conclusion": "success",
+          "name": "Shared async LLM adapter offline (ZER-48; no provider or lab)",
+          "number": 9,
+          "startedAt": "2026-10-29T12:02:09Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:02:11Z",
+          "conclusion": "success",
+          "name": "Gaia evidence diagnosis offline (ZER-49; no provider or lab)",
+          "number": 10,
+          "startedAt": "2026-10-29T12:02:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:02:18Z",
+          "conclusion": "success",
+          "name": "Nemesis functional session offline (ZER-19; fake model and executor)",
+          "number": 11,
+          "startedAt": "2026-10-29T12:02:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:02:18Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065",
+          "number": 21,
+          "startedAt": "2026-10-29T12:02:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:02:18Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 22,
+          "startedAt": "2026-10-29T12:02:18Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-10-29T12:02:19Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 23,
+          "startedAt": "2026-10-29T12:02:18Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834/job/123432911967"
+    },
+    {
+      "completedAt": "2026-10-29T12:02:23Z",
+      "conclusion": "skipped",
+      "databaseId": 123434407413,
+      "name": "Build & Push Docker Images to GHCR",
+      "startedAt": "2026-10-29T12:02:24Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834/job/123434407413"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40869580834"
+}

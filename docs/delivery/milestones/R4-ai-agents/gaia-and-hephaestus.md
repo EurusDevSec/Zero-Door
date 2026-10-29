@@ -16,6 +16,10 @@ Hoàng đã giao bắt đầu ZER-50. Codex ZD4 là writer duy nhất tại chec
 
 Native runner còn phải bind raw log/request-ID/ref/hash đúng fixture UID/run/detection và project delivered theo HTTP receipt (success raw log không có field này), lấy probes độc lập sau action, giữ outer deadline/cleanup/preflight. Gói offline không thay quyền inference/lab, G3/G4, deployed service, authenticated archive hoặc recovery/KPI. Next: chuẩn bị/review exact native acceptance envelope rồi xin quyền mới; không tự chạy/runtime retry hoặc mở parent ZER-20/issue khác. Handoff ZER-49 và checkpoints cũ dưới đây giữ nguyên.
 
+## ZER-49 — đã merge và nghiệm thu AC01 — 29/10/2026
+
+[PR #36](https://github.com/EurusDevSec/Zero-Door/pull/36) merge4ccb8f5; 18 job CI PASS, 1 push-image job skip đúng cấu hình. Review độc lập source/raw/đóng gói READY, cây sau merge khớp cây review. Linear ZER-49 đã đọc lại Done/AC01 checked; quyền nghiệm thu có điều kiện của Hoàng đã đủ gate. [Closing receipt](../../../evidence/ZER-49/publication.json) là bản chốt local sau merge; code, AC matrix và raw evidence đã publication. Lượt02 model thật đạt với input observer giả lập; lượt01 giữ NOT_MET/ABSTAIN. Không thêm inference/lab/issue; không nghiệm thu deployed archive, G3/G4/KPI hoặc parent ZER-20. Dirty ngoài scope và primaryR giữ nguyên. Các checkpoint dưới là lịch sử.
+
 ## ZER-49 — nghiệm thu chức năng đạt, publication —29/10/2026
 
 [Inference02](../../../evidence/ZER-49/inference-02/README.md) và review độc lập đạt:1realcallgpt-6-luna/653+86tokens/6.140smodel/6.203sdiagnosis/0.0001083USDestimate, APPLICATION_ERROR/refcontext đúng/NO_ACTION/no fallback; processreaped6.859s/0lab. DETECTED giữ nguyên, khoảng chờapproval/replay không làMTTD; scorerkhôngđổi.56originaltests+7runner02checks vàbaselinePASS.01NOT_MET/ABSTAIN giữ nguyên. [Publication](../../../evidence/ZER-49/publication-package.md) đã được Hoàng duyệt có điều kiện; code6pins giữ nguyên, không cần thêm model/lab. Done chỉ sauCI/review/merge/ownerconditionalacceptance. ChỉZER49functional; khôngdeployed/Oarchive/G3/G4/KPI/parentZER20/ZER50claim. Các mốc bên dưới là lịch sử.
