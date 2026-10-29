@@ -1,0 +1,77 @@
+{
+  "issue": "ZER-22",
+  "verified_at_utc": "2026-10-29T17:24:29.930632+00:00",
+  "timezone": "Asia/Saigon",
+  "head": "a593885e15dc474b83590c4dcf1b214395492fcf",
+  "branch": "zer-22-rq2-scope-decision",
+  "verdict": "DONE_OWNER_ACCEPTED_DOCUMENT_SCOPE",
+  "checks": {
+    "preexisting_dirty_files_preserved": 47,
+    "existing_file_regions_preserved": 3,
+    "source_pins_checked": 6,
+    "new_local_links_checked": 8,
+    "staged_index_empty": true,
+    "product_code_changes": 0,
+    "new_product_tests": 0,
+    "git_diff_check": "PASS"
+  },
+  "ac_assessment": {
+    "AC-01": "No-RQ2 decision and explicit zero B3 time/call allocation documented; source decision checked.",
+    "AC-02": "No-claim branch selected; SINGLE_LLM implementation condition does not arise.",
+    "AC-03": "No B2/B3 pilot condition; remaining SQLi+C0/B0/B1/B2/BM scope and claim limits documented."
+  },
+  "not_executed": {
+    "product_test_build_browser_ci_merge": "N/A: document-only output and no product behavior changed.",
+    "model_lab_cloud": "0 actions / 0 calls / 0 new cost",
+    "git_publication_linear_writes": "Git publication not authorized/executed. Separate owner-authorized Linear closure completed and read back; initial scope boundary retained as historical."
+  },
+  "independent_review": {
+    "verdict": "READY",
+    "report": "independent-review.md",
+    "sha256": "045a28a98d548eaa29684e9cf757fca2c195a716e98d8506aff239c9ac564bd6"
+  },
+  "owner_acceptance": {
+    "status": "ACCEPTED",
+    "date_local": "2026-10-30",
+    "authorization": "User replied được to explicit document acceptance and separate ZER-22 Linear Done request.",
+    "accepted_readme_sha256": "670b379ad0f7c6ff62ad9168fa0b0680e8a96baaafc34c862a54438a0a17caab"
+  },
+  "limits": [
+    "Not B3 benchmark results or measured B3 resource insufficiency.",
+    "Not pilot/formal/integrated acceptance or G3/G4/KPI proof.",
+    "Primary scope is a pinned local source, not a published artifact."
+  ],
+  "document_delta_sha256": {
+    "docs/delivery/reference/research-design.md": "1a6eb35221571527f02f8048ab7e2b369824a7098d0c538ab1ec87aac8f80efb",
+    "docs/delivery/NOW.md": "1958d7220b6ea74787ea8fbabc9396031deb1097d616563974af57a27765babc",
+    "docs/delivery/milestones/R4-ai-agents/single-agent-baseline.md": "6c08d1e8e94fc90c752e85eeb2a28053e5cf9ee91fa6ee3ced364d5a1a8596e4"
+  },
+  "artifact_sha256": {
+    "independent-review.md": "045a28a98d548eaa29684e9cf757fca2c195a716e98d8506aff239c9ac564bd6",
+    "README.md": "aeedbe02f5dd4871983b1b8f879ff9cde212d23f7496390ee717f438ab2d088d",
+    "scope.json": "955432b14b08d55682a1bdf60b190b909e7fdcfabf546af96a66467d2827eb6e"
+  },
+  "closure_recorded_at_utc": "2026-10-29T17:26:49.258686+00:00",
+  "linear_closure": {
+    "id": "ZER-22",
+    "uuid": "a8d0839c-c023-457e-a6fd-1ce59fa43bf0",
+    "status": "Done",
+    "url": "https://linear.app/zero-door/issue/ZER-22/djoi-chung-single-agent-cho-claim-chia-vai-tro",
+    "completedAt": "2026-10-29T17:25:49.733Z",
+    "projectId": "f6343559-080f-465f-aa7a-eda6074de51f",
+    "teamId": "865d41a7-ef26-474c-a9f8-36e781569fc8",
+    "ac_checked": [
+      "AC-01",
+      "AC-02",
+      "AC-03"
+    ]
+  },
+  "final_checks": {
+    "dirty_files_preserved": 47,
+    "file_regions_preserved": 3,
+    "source_pins_checked": 6,
+    "staged_index_empty": true,
+    "git_diff_check": "PASS",
+    "product_changes": 0
+  }
+}
