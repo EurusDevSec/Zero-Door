@@ -1,3 +1,15 @@
+## ZER-23 — đã merge, nghiệm thu và Done — 04/11/2026
+
+[PR40](https://github.com/EurusDevSec/Zero-Door/pull/40) merged7f806f13bc989934b7c880dcef5dfb6897c73695, source/CI6012a945abfad320f96ce46ba31fe371129ade5f. PR CI18/18 SUCCESS; GHCR push-only SKIPPED đúng điều kiện. Hoàng đã nghiệm thu và cho phép merge/đóng issue; read-back Linear ZER-23 Done/AC01–03 checked. Merge tree/32 publication blobs khớp CI head;32 dirty ngoài scope giữ nguyên, index rỗng.
+
+SQLi effect→Gaia→Kafka→Healer→native containment/business đạt; C0 Gaia ABSTAIN/Healer NOT_RUN giữ nguyên. Batch NOT_MET do host MEMORY_STOP trước intended live CANCEL được giữ; cancellation kiểm offline. Cleanup cuối CLEAN sau continuation riêng, không đổi original INCOMPLETE. Host-composed/private fixture, không Boutique recovery/deployed autonomous consumers/KPI/RQ2. Không thêm runtime/model/deploy sau nghiệm thu. Không tự đóng R5 hoặc mở pilot. Chi tiết docs/evidence/ZER-23/README.md/final-review.md/publication.json tại writer checkout C:/Users/ACER/.codex/worktrees/zer-46-publication/zero_door. Các checkpoint dưới là lịch sử.
+
+## ZER-23 — CI18/18 PASS; chờ quyền merge và nghiệm thu — 04/11/2026
+
+[PR40](https://github.com/EurusDevSec/Zero-Door/pull/40), commit6012a945abfad320f96ce46ba31fe371129ade5f; [CI](https://github.com/EurusDevSec/Zero-Door/actions/runs/41687105835)18/18 SUCCESS, GHCR push-only skipped đúng điều kiện PR. Review kỹ thuật/archive READY; SQLi native pipeline đạt, C0 ABSTAIN/Healer NOT_RUN, batch NOT_MET do host MEMORY_STOP trước intended cancel giữ nguyên; cancellation kiểm offline. Cleanup cuối CLEAN. 32 file publication,32 dirty ngoài scope không đổi.
+
+Automatic approval review đã từ chối bước merge vì quyền dự án chung chưa được coi là approval rõ cho main; merge KHÔNG thực thi và không retry/bypass. Cần một xác nhận gộp của Hoàng: nghiệm thu kết quả với giới hạn đã công bố, merge đúng PR/head khi gate vẫn đạt, cập nhật AC và đóng ZER-23. Không thêm runtime/model/deploy. Linear In Review; đọc docs/evidence/ZER-23/README.md/final-review.md và publication-ci.json/publication-merge-rejection.json tại writer checkout C:/Users/ACER/.codex/worktrees/zer-46-publication/zero_door. Các checkpoint dưới là lịch sử.
+
 ## ZER-23 — kỹ thuật READY, đang publication — 03/11/2026
 
 SQLi đi qua effect→Gaia→Kafka→Healer→native containment/business probe; C0 an toàn, Gaia ABSTAIN/Healer NOT_RUN giữ nguyên. Batch runtime02 NOT_MET vì ca CANCEL bị host RAM guard dừng trước model/traffic; cancel kiểm offline. Cleanup cuối toàn bộ CLEAN sau continuation riêng, failure gốc không đổi.110 offline và16 clean-source tests PASS; hai lens review READY. Không cần runtime03. Đọc docs/evidence/ZER-23/README.md/final-review.md/final-audit.json. Còn publication, CI/merge và Hoàng acceptance để Done; giữ dirty ngoài scope. Các checkpoint dưới là lịch sử.

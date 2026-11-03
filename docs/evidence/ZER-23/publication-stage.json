@@ -1,0 +1,200 @@
+{
+  "issue": "ZER-23",
+  "files": {
+    ".gitattributes": {
+      "blob_sha": "fefcfd57eb1ac215c7df7fb25903d96716a6ee62",
+      "blob_sha256": "19caff6a75790088c6743e4fa4cd6306195dd5feeb21c75ccc3dd0a51c23a25a",
+      "working_sha256": "19caff6a75790088c6743e4fa4cd6306195dd5feeb21c75ccc3dd0a51c23a25a",
+      "bytes_differ": false
+    },
+    ".github/workflows/ci.yml": {
+      "blob_sha": "ff1ab30b4dc449a60c01b3969281e0541d5ab269",
+      "blob_sha256": "d86442eda2f0f202f4b985749cdd351de8266619b4d46fed42f745e4e50c7848",
+      "working_sha256": "390335ccdb29907d3fe28a0a35cb8787c4bcfbaecd21b07fca952ed36bdd24d0",
+      "bytes_differ": true
+    },
+    "agent-orchestrator/gaia/sqli_observer.py": {
+      "blob_sha": "362c44a78caa300175e3d2fb0b8ce6d41068c043",
+      "blob_sha256": "5ade2835ca8200b4d518a4dea13a9bbb5bb23dd428e8cb190a324377a8ee9b3c",
+      "working_sha256": "5ade2835ca8200b4d518a4dea13a9bbb5bb23dd428e8cb190a324377a8ee9b3c",
+      "bytes_differ": false
+    },
+    "agent-orchestrator/event_pipeline/sqli_handoff.py": {
+      "blob_sha": "531e778f89c63803cf6255ec0de3bcc1897d5b5a",
+      "blob_sha256": "d41f829e2c6c7656369c6af95fe4f5e77c44acd52f461e4c55f986aa593959f0",
+      "working_sha256": "d41f829e2c6c7656369c6af95fe4f5e77c44acd52f461e4c55f986aa593959f0",
+      "bytes_differ": false
+    },
+    "agent-orchestrator/hephaestus/sqli_pipeline.py": {
+      "blob_sha": "0bd1ab12b9dc910b98aa6cdf403ed7e8dd6f4593",
+      "blob_sha256": "244b359e179ffb45da23c6aabce7139e8a453c178a04c902a5f45dbb5a4ed6a5",
+      "working_sha256": "244b359e179ffb45da23c6aabce7139e8a453c178a04c902a5f45dbb5a4ed6a5",
+      "bytes_differ": false
+    },
+    "tests/test_sqli_pipeline.py": {
+      "blob_sha": "5107c53afccd78abd8e6d44d92f056115ceae06e",
+      "blob_sha256": "bceae086445448db2735634c66c98cb7b26e863359e76b87f29a2f9a7ff40306",
+      "working_sha256": "bceae086445448db2735634c66c98cb7b26e863359e76b87f29a2f9a7ff40306",
+      "bytes_differ": false
+    },
+    "docs/delivery/NOW.md": {
+      "blob_sha": "5e6f4c736c03de03617705e6c072c978a6e601e0",
+      "blob_sha256": "6d18fa286482086f34591a48802ea953776717048e7b286dad2b3e6b068a0fed",
+      "working_sha256": "04ff051635eeccca8a3042394d625c6976245e0fd62126c4994ae6b5c3746be8",
+      "bytes_differ": true
+    },
+    "docs/delivery/milestones/R5-integration/end-to-end-pipeline.md": {
+      "blob_sha": "b0c2bfb2d80c05a775f8d6ba7349d89606e3256d",
+      "blob_sha256": "ed332c94ea9a17cdb44236ee5e9871f133c51017d34d29e5330266b5c302e385",
+      "working_sha256": "ed332c94ea9a17cdb44236ee5e9871f133c51017d34d29e5330266b5c302e385",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-21/runtime-prep-07/lab.py": {
+      "blob_sha": "5d6bd1f84f983a3f6e4f2018e897921a276a6448",
+      "blob_sha256": "b18d8e56069ed706ca6f8ddf8674602b50c4752aaf967c36f0e3e2020561f44c",
+      "working_sha256": "b18d8e56069ed706ca6f8ddf8674602b50c4752aaf967c36f0e3e2020561f44c",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-21/runtime-prep-07/run.py": {
+      "blob_sha": "e00ee4bbda7ec629be6cea3d302578aa69b60653",
+      "blob_sha256": "3f8e32e09ed21c26ef1b6ee3684f64030a5a296aae0a16e263aff68b57c3ca52",
+      "working_sha256": "3f8e32e09ed21c26ef1b6ee3684f64030a5a296aae0a16e263aff68b57c3ca52",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-21/runtime-prep-07/cycle.py": {
+      "blob_sha": "fdfa1f254868429ef83f2f2eac8db3ccc239b9a0",
+      "blob_sha256": "bf4f5399e8d79ee29aeea1e3b126387c1c62089ed65e09d668e6137c57d70204",
+      "working_sha256": "bf4f5399e8d79ee29aeea1e3b126387c1c62089ed65e09d668e6137c57d70204",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-51/runtime-prep-03/lab.py": {
+      "blob_sha": "6d85f8bafa54e6b68fd0277c7569821e0183692c",
+      "blob_sha256": "758ac7c8e4e774e78460e431cdffb614a94361876371e8d27c790af6bb004af4",
+      "working_sha256": "758ac7c8e4e774e78460e431cdffb614a94361876371e8d27c790af6bb004af4",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-51/runtime-prep-03/pilot.py": {
+      "blob_sha": "8d19f9339085f1d8dc7cb81f4b9cdc3de1c67efa",
+      "blob_sha256": "77985d03c9470ce54b13218d97923e5b75572426390ef7e88816e5aa45c9a171",
+      "working_sha256": "77985d03c9470ce54b13218d97923e5b75572426390ef7e88816e5aa45c9a171",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-23/README.md": {
+      "blob_sha": "8fc278b88814f50b83393a9db675cbf03caedb60",
+      "blob_sha256": "06a9c21440cc2a6ba191dcadcaada7ab37edc46a31b2f8e2115c3b43b76bd5c3",
+      "working_sha256": "06a9c21440cc2a6ba191dcadcaada7ab37edc46a31b2f8e2115c3b43b76bd5c3",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-23/artifact-sha256.json": {
+      "blob_sha": "2331b98f6e5f06e32858dd5a3206359351c96732",
+      "blob_sha256": "f8684d07446de1a6c1ffbabf26f3c5bbfd7b4701348efd927cf58bd8f4b75904",
+      "working_sha256": "f8684d07446de1a6c1ffbabf26f3c5bbfd7b4701348efd927cf58bd8f4b75904",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-23/clean-ci-verification.json": {
+      "blob_sha": "59b13a1867fd7052dac8be3349486a787d0d6755",
+      "blob_sha256": "f6c84db53716fdbaecc2f353211d41fd0ebc3283f39c7450c5ce7c09d2cc2e1b",
+      "working_sha256": "f6c84db53716fdbaecc2f353211d41fd0ebc3283f39c7450c5ce7c09d2cc2e1b",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-23/evidence-bundle.zip": {
+      "blob_sha": "e79e4b8f9a25077c1d58d7549ab0d51f4b3ff421",
+      "blob_sha256": "f72892cc9125260a761d54b72ad1c452562c6e0e14d2d9fdabd5a74cf875c612",
+      "working_sha256": "f72892cc9125260a761d54b72ad1c452562c6e0e14d2d9fdabd5a74cf875c612",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-23/final-audit.json": {
+      "blob_sha": "2ec3961d8f1c324923c549679206cbbc03d255aa",
+      "blob_sha256": "f0313751241f5bbe6de94582ab05f4d03e6acaa2d2da03638f5f036aeb3a0bd2",
+      "working_sha256": "f0313751241f5bbe6de94582ab05f4d03e6acaa2d2da03638f5f036aeb3a0bd2",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-23/final-review.md": {
+      "blob_sha": "f9fcc7346acf8ee555fcaad4cfc7a85be1272362",
+      "blob_sha256": "ce298b4719dc31a9e45766432d481310177bfc7aacaa06375a72447c74239071",
+      "working_sha256": "ce298b4719dc31a9e45766432d481310177bfc7aacaa06375a72447c74239071",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-23/offline-verification.json": {
+      "blob_sha": "2c0d98ae2615d1534075f93187abc2a08d7fda41",
+      "blob_sha256": "19e141b302ee8c95bbf19bbe715444c61ad7aed13108548d7f00c99b3a5ea452",
+      "working_sha256": "19e141b302ee8c95bbf19bbe715444c61ad7aed13108548d7f00c99b3a5ea452",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-23/publication-plan.json": {
+      "blob_sha": "66b9774448a5c6663d945aefa45dfbb516957b12",
+      "blob_sha256": "4561488b5739d79f16f7c63fa45a75c71160c042ae193965568e7b3832b0efea",
+      "working_sha256": "4561488b5739d79f16f7c63fa45a75c71160c042ae193965568e7b3832b0efea",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-23/scope.json": {
+      "blob_sha": "39e48f04bf3a63d904b95a32f3269f6becbc0d4b",
+      "blob_sha256": "b4e64746323b6f8ed972dd9eb4e2d88ab307b0f5dbdd7b18a732b6be34f39649",
+      "working_sha256": "b4e64746323b6f8ed972dd9eb4e2d88ab307b0f5dbdd7b18a732b6be34f39649",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-23/runtime-prep-02/kafka_handoff.py": {
+      "blob_sha": "fd06ba5232a7f4ec17329b19b9e8d82c1cdfd065",
+      "blob_sha256": "4259dc5b1e67967dd01d818567b9353c783c2642df0378b12d699f404a30f6bb",
+      "working_sha256": "4259dc5b1e67967dd01d818567b9353c783c2642df0378b12d699f404a30f6bb",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-23/runtime-prep-02/lab.py": {
+      "blob_sha": "dab516bba9ffed37a083ff999b5aa1c96b957e06",
+      "blob_sha256": "31bfdf704f2e6fe62e1f93c9a43ff1bb4b7072e87dd5ad29ee1bc0b6e9277d08",
+      "working_sha256": "31bfdf704f2e6fe62e1f93c9a43ff1bb4b7072e87dd5ad29ee1bc0b6e9277d08",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-23/runtime-prep-02/proposal.md": {
+      "blob_sha": "7469f14b0b7534c6dd03f0b0403d1e180e18cd0b",
+      "blob_sha256": "3e3dc0840d41d39b1cd6a7a17a176e51f6d06393567e1b34d6420525b78a1d03",
+      "working_sha256": "3e3dc0840d41d39b1cd6a7a17a176e51f6d06393567e1b34d6420525b78a1d03",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-23/runtime-prep-02/README.md": {
+      "blob_sha": "080390c35954a8fd71a713ac5a551c67220815bd",
+      "blob_sha256": "5c841ed8cf5c16fe47c63511feff9abf41cccd7a4770dd7405ae931d7be372f6",
+      "working_sha256": "5c841ed8cf5c16fe47c63511feff9abf41cccd7a4770dd7405ae931d7be372f6",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-23/runtime-prep-02/remote.py": {
+      "blob_sha": "ce429b2d41bd271b90836bddc74234992d5b9fe9",
+      "blob_sha256": "b6e48dcf578f7b122e9630f9543d5a626bb615278617c9623c39b69c8de9f8c0",
+      "working_sha256": "b6e48dcf578f7b122e9630f9543d5a626bb615278617c9623c39b69c8de9f8c0",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-23/runtime-prep-02/render.py": {
+      "blob_sha": "64b0ca4ccb9c1427253f1bf8b9829a2255cad15f",
+      "blob_sha256": "cad282d09e23b3cd78c97a52e2e6c57d4e8c9b286e75456eddea80adf9b01837",
+      "working_sha256": "cad282d09e23b3cd78c97a52e2e6c57d4e8c9b286e75456eddea80adf9b01837",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-23/runtime-prep-02/run.py": {
+      "blob_sha": "8737c6d721b8adb5767838c6645bc60babf2aca3",
+      "blob_sha256": "8a537a62bd443f4f9f2f77942aa58dcdf96bf001664679e42b59a731aaaadb72",
+      "working_sha256": "8a537a62bd443f4f9f2f77942aa58dcdf96bf001664679e42b59a731aaaadb72",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-23/runtime-prep-02/run.sh": {
+      "blob_sha": "ccc38468f051fdb7e1edc919d408ed08d64b6266",
+      "blob_sha256": "60dd6d4777110c34c7f40c8d1e73a451d609c31fe1d803d7d9292b17c1b09438",
+      "working_sha256": "60dd6d4777110c34c7f40c8d1e73a451d609c31fe1d803d7d9292b17c1b09438",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-23/runtime-prep-02/source-manifest.json": {
+      "blob_sha": "20a345944ff3396a0ce7b19523b648bd905d5af0",
+      "blob_sha256": "7d271e30cd6e6111ab9df3223cbc9313fe5fb48408e9e5cbb4fcf8887ab141f3",
+      "working_sha256": "7d271e30cd6e6111ab9df3223cbc9313fe5fb48408e9e5cbb4fcf8887ab141f3",
+      "bytes_differ": false
+    },
+    "docs/evidence/ZER-23/runtime-prep-02/test_runtime.py": {
+      "blob_sha": "3a5e9925af4226970498c235763e5eb37386ad21",
+      "blob_sha256": "ec07f55ac059835aad977e3b01eb382ea6ef17954d54a54365f2098f2005e29c",
+      "working_sha256": "ec07f55ac059835aad977e3b01eb382ea6ef17954d54a54365f2098f2005e29c",
+      "bytes_differ": false
+    }
+  },
+  "only_intended_files_staged": true,
+  "now_staged_from_head_plus_own_prefix": true,
+  "archive_verified": true
+}
