@@ -356,6 +356,30 @@ Mapping sang ZER-24 AC-01 và ZER-53 nằm trong báo cáo. Năm ca mỗi tổ h
 Đã công bố hai file tài liệu ZER-52 qua [PR #41](https://github.com/EurusDevSec/Zero-Door/pull/41), merge vào main lúc 19:39:35 UTC+7 tại `22f668a0a3d7aec36fd5a878ef596f06de10dd89`. [CI PR](https://github.com/EurusDevSec/Zero-Door/actions/runs/42372835252) đạt 18/18 job áp dụng. Đã đọc lại cả hai blob trên main và đối chiếu khớp commit đã duyệt. [Báo cáo Runtime07 trên GitHub](https://github.com/EurusDevSec/Zero-Door/blob/22f668a0a3d7aec36fd5a878ef596f06de10dd89/docs/evidence/ZER-52/README.md). Log gốc vẫn lưu cục bộ.
 
 Phạm vi Git là báo cáo đã lọc và liên kết từ ghi chú R5. Nhánh publication tách từ main `7f806f13bc989934b7c880dcef5dfb6897c73695`, commit `eeaee8631e367a54082f4c4b098623c5613c7f23`. Hoàng duyệt công bố công khai trước push. Đây là publication tài liệu pilot.
+
+### ZER-53 — Protocol SQLi sẵn sàng review — 07/11/2026
+
+[Protocol v1](../../../evidence/ZER-53/protocol.md), SHA-256 `84c785915d32dfa5303e86c79ca4214c2115d9502ed13a01dd4fcee5339d07a3`. Outcome là khóa ZER-53 AC-01 và phần ZER-24 AC-02. Base main `22f668a0a3d7aec36fd5a878ef596f06de10dd89`, writer `codex/zer-53-protocol` sạch trước gói. Phạm vi ghi là protocol, note này, NOW writer và con trỏ NOW ở workspace chính. Rà file cục bộ và issue live. Gói offline giữ baseline ZER-52 và không có quyền chạy formal.
+
+Đề nghị 5 block, 40 trial B0/B1/B2/BM × C5/C0, 20 call tối đa, ngân sách 0,15 USD ước tính. Thời lượng 186–190 phút của ZER-52 chỉ cho 30 ca cùng profile pilot. Đo bổ sung cần timeline H/O/S, clock, BM thực và kiểm tải trên 5,5 GiB. C5 một request cho containment, không dùng 403 để kết luận MTTR hoặc uptime P108. Thiết kế giữ ZER-32 D-01…D-05, M1 trên C5 và quyết định ZER-22 bỏ RQ2/B3.
+
+Kiểm offline: 200 lịch giả, đủ 40 trial và 5 lượt mỗi ô, tối đa 132 lần xáo lại trên 1.000 lần cho phép. Hai lịch sai bị từ chối. Đối chiếu số học 4.560 HTTP, 80 TCP, 20 call, 300.000 token, 1.800 s reserve và 516–532 phút trước startup/offline theo kịch bản dự toán. Phản ví dụ cận thiếu dữ liệu giữ chênh lệch M1 trong [0; 0,4]. Các phép kiểm dùng dữ liệu giả và xác nhận thiết kế, không xác nhận runtime.
+
+Bước tiếp: review độc lập toàn protocol, sau đó Hoàng duyệt trần thời gian/traffic/model, BM và phạm vi KPI. Manifest formal, proof sẵn sàng ở 5,5 GiB và quyền chạy riêng phải có trước ZER-58.
+
+### ZER-53 — Tự rà và cập nhật protocol v2 — 07/11/2026
+
+[Protocol v2](../../../evidence/ZER-53/protocol.md), SHA-256 `78e3fab5f5f1442bde10a5f69b9cf6e5d0950959bb8bdf54ae867e0b62d83c51`. Base `22f668a0a3d7aec36fd5a878ef596f06de10dd89`, branch `codex/zer-53-protocol`. Linear ZER-53 AC-01 và ZER-24 AC-02 được đối chiếu trong đúng workspace. Phạm vi ghi gồm protocol, note này và hai con trỏ NOW hiện có. Kiểm Git xác nhận hai tài liệu tracked đã sửa và một protocol mới từ lượt v1. Chỉ xử lý tài liệu offline.
+
+| Kiểm theo AC | Kết quả tự rà v2 |
+| --- | --- |
+| RQ và đối chứng | RQ1/RQ3 chỉ SQLi+C0. B0/B1/B2/BM và fixture HPA OFF. Giữ B3/RQ2 ngoài phạm vi. Detector B1/B2/BM cùng rule/ngưỡng và evidence trước lớp quyết định. |
+| Ground truth, biến thể và BM | Giữ pin fixture/template đã nghiệm thu. Giấu lịch/onset xuyên cohort. Một ô rò hoặc thiếu audit loại cả block khỏi so sánh chính, giữ dữ liệu và báo nhạy cảm. Tách quyết định B2 ban đầu và fallback. |
+| Số lặp/thứ tự/ngân sách | Giữ 40 ca từ pilot. Kiểm lại 200 lịch giả, đủ mọi ô, đúng jitter ghép và có thể tái tạo, tối đa 155 lần xáo một block. Giữ 2 giờ/phiên và các trần v1. Kịch bản 516–532 phút trước bật/tắt, chưa có bằng chứng dưới tải ở 5,5 GiB. |
+| Phép đo và dữ liệu thiếu | Khóa T_req/T_eff/T_stop, ε và cửa sổ C0. Tách thống kê ghép cặp với tỷ lệ biên. Ví dụ giả gồm block rò và block thiếu một vế chỉ còn hai cặp hợp lệ, chênh lệch 0. KPI mean theo D-01, tỷ lệ báo riêng. Một request C5 cho phép đo containment khi đủ hậu điều kiện, không tự xác minh MTTR dưới tải hoặc P108. |
+
+Việc tiếp theo là một lượt review độc lập chỉ đọc trên đúng hash v2. Reviewer đối chiếu đủ ZER-53 AC-01/ZER-24 AC-02, nhất là cách nối T_eff/T_det/T_stop, M1 trước guard, niêm phong lịch BM và giới hạn trên một laptop. Trả finding có vị trí và đề nghị sửa, hoặc kết luận có thể khóa protocol với các điều kiện HOLD được ghi rõ. Tự rà của tác giả không thay review độc lập. Hoàng duyệt bản đã review trước khi khóa. Build/CI/merge N/A cho lượt tài liệu cục bộ. Chưa chạy lab/model hoặc cập nhật Linear.
+
 ### ZER-24 — Tái tính pilot và bàn giao review — 08/11/2026
 
 Gói này đối chiếu AC-01, AC-02, AC-04 trên [ZER-24](https://linear.app/zero-door/issue/ZER-24/pilot-va-khoa-protocol-sqli). Scope ngoại tuyến gồm báo cáo nghiệm thu và ghi chú này. Git HEAD lúc nhận `9567830020954bf3f30fd5a74240747be0c8ec1c`, branch `zer-42-bounded-sqli`, 56 dòng trạng thái có sẵn, gồm NOW đã dirty. Hai đường dẫn trong phạm vi sạch hoặc chưa tồn tại lúc bắt đầu. Dữ liệu gốc và protocol đã khóa được mở chỉ đọc.
@@ -388,3 +412,35 @@ Hoàng duyệt protocol v3 ngày 08/11/2026 sau khi Claude kiểm đúng SHA-256
 **Checkpoint tiếp theo.** Claude chỉ cần kiểm hash và delta của báo cáo này. Hoàng duyệt nghiệm thu và quyền ghi Git cho ba tệp thuộc gói trước khi chốt AC trên Linear.
 
 **Nghiệm thu trước công bố — 08/11/2026.** Claude kiểm delta và xác nhận báo cáo đúng SHA-256 `0633c8cc9b1cfb97c8798d37d5faf96f52f5b7c7b92ae75d1bb95f3b2a5a7dea` đủ căn cứ nghiệm thu AC-01, AC-02 và AC-04 sau khi lưu bền protocol. Hoàng duyệt nghiệm thu và công bố ba tệp. Chốt Linear sau khi đọc lại bản merge. Formal vẫn HOLD theo §5.
+
+### ZER-53 — Protocol v3 chờ Claude kiểm delta — 08/11/2026
+
+[Protocol v3](../../../evidence/ZER-53/protocol.md), SHA-256 `842f4c5ac86c0f081301f5e4f26085ad9c1354bf6bf327198b65705fd769c2ad`. Review độc lập v2 nhận qua nội dung Hoàng chuyển, khớp protocol v2 `78e3fab5f5f1442bde10a5f69b9cf6e5d0950959bb8bdf54ae867e0b62d83c51`. Base `22f668a0a3d7aec36fd5a878ef596f06de10dd89`, branch `codex/zer-53-protocol`, writer duy nhất. Scope offline gồm protocol, note và hai con trỏ NOW. ZER-53 AC-01 và ZER-24 AC-02 vẫn chờ khóa.
+
+| Finding | Delta v3 và kết quả kiểm offline |
+| --- | --- |
+| P1-01 — cohort phục hồi | C5 một request là NOT_EVALUABLE_BY_DESIGN cho MTTR/TotalRecovery/M7/M8. MTTD, reaction và M12 vẫn chấm theo bằng chứng và mẫu số riêng. Ba ví dụ về probe đủ, thiếu hoặc quan sát lỗi giữ đúng dữ kiện mà không tạo verdict MTTR. |
+| P1-02 — chấm M1 | M1 trước guard đòi enum và tham số đúng. M1-enum và M1c là phụ. Sáu ví dụ phân biệt tham số sai, resolver trả lỗi, mất bản ghi, ABSTAIN có fallback và NO_TRIGGER. |
+| P1-03 — BM và audit | Gắn cờ ở vị trí BM thứ hai của từng block và giữ BM để báo mô tả. Năm ví dụ kiểm audit ở phạm vi ô. Rò BM hoặc thiếu audit giới hạn ở C0 vẫn giữ cặp B1/C5–B2/C5, rò hay thiếu audit ở một vế của chính cặp làm cặp đó không hợp lệ. |
+| P2 — tham số, B0, thời lượng và C0 | Bảng đối chiếu F-01/F-05 với ZER-32, cap_det 150 s và bound sync tổng ≤0,5 s. B0 có kết quả probe đối chứng. Trần mỗi ca 1.200 s, reserve 1.800 s, một block/phiên là dự toán. M5 báo episode cùng exposure ngắn 27,5 phút/nhóm. |
+| P3 — tái tạo và readiness | Kiểm 200 lịch giả với seed hex = SHA-256 UTF-8 của `zer53-v3-offline:i`, i=0…199. Tất cả đủ ô, đúng biên block/jitter và tái tạo, tối đa 99 lần xáo trong một block. Mục 5 giữ kiểm variant, evaluator/ca trực BM, clock, scorer và sức chịu tải 5,5 GiB ở bước formal readiness. Ngưỡng tài nguyên lấy từ guard Runtime07 và runner kế thừa. |
+
+40 ca, 405 s pha đo/ca, 2 giờ/phiên, 4.560 HTTP, 80 TCP, 20 call, 300.000 token dự trữ. Kiểm số học và phản ví dụ offline chỉ kiểm thiết kế. Chưa chạy lab, model, chứng minh chịu tải 5,5 GiB hoặc ghi Linear.
+
+**Gói review Claude.** Đọc bản v3 đúng hash và kiểm lại delta ở mục 2, 4, 5 so với finding v2. Ưu tiên ba P1, quy tắc cap và clock, cùng chỗ nào đang để HOLD cho readiness. Phân biệt READY_TO_LOCK với FORMAL_HOLD. Chỉ đọc và trả finding còn chặn hoặc kết luận READY_TO_LOCK. Sau review, Hoàng duyệt bản cuối để khóa.
+
+### ZER-53 — Claude đã kiểm delta v3, ba câu đã sửa — 08/11/2026
+
+Claude review độc lập trên SHA-256 `842f4c5ac86c0f081301f5e4f26085ad9c1354bf6bf327198b65705fd769c2ad`, kết luận có thể khóa sau ba câu. Claude tái tạo 200 lịch giả và xác nhận tối đa 99 lần thử khi Fisher–Yates duyệt giảm. [Protocol sau sửa](../../../evidence/ZER-53/protocol.md) SHA-256 `c9a6950de02a0d7e33417194da82afef317ee69a3e429e06653cc844b81ecfd8`.
+
+Đã xác minh diff đúng ba câu ở dòng 39, 46 và 86: Fisher–Yates duyệt i=7 xuống 1 và chọn j đều từ 0 đến i, phiên tiếp nối giữ chuỗi niêm phong từ trial chưa khởi chạy đầu tiên qua biên block, và đóng băng revision/cấu hình resolver trước guard. Đảo ba thay đổi cho lại nguyên văn bản Claude đã review.
+
+Base `22f668a0a3d7aec36fd5a878ef596f06de10dd89`, branch `codex/zer-53-protocol`. Chỉ sửa ba câu protocol, note này và con trỏ NOW. Claude yêu cầu kiểm diff/hash cho ba câu và không cần review lại toàn bộ. Chờ Hoàng duyệt khóa trên hash mới. FORMAL_HOLD vẫn áp dụng. Một vòng B2/C5 chỉ xác minh tải trong một trial, còn guard theo phiên bảo vệ khi chạy nhiều trial. Không chạy lab, model, commit hoặc ghi Linear.
+
+### ZER-53 — Đã khóa protocol v3 — 08/11/2026
+
+Hoàng duyệt khóa trong chat ngày 08/11/2026 (UTC+7). [Protocol v3](../../../evidence/ZER-53/protocol.md) khóa ở SHA-256 `c9a6950de02a0d7e33417194da82afef317ee69a3e429e06653cc844b81ecfd8`. Base `22f668a0a3d7aec36fd5a878ef596f06de10dd89`, branch `codex/zer-53-protocol`. Giữ nguyên byte tài liệu đã review. Biên bản này xác lập trạng thái khóa cho revision đó, còn hai dòng trạng thái trong file ghi bối cảnh soạn thảo.
+
+**Nghiệm thu ZER-53 AC-01.** Claude review độc lập đúng hash cuối, xác nhận cả ba thay đổi đạt và tái tạo 200/200 lịch giả với tối đa 99 lần xáo. Codex đối chiếu lại hash, diff ba câu và phạm vi Git. Protocol khóa RQ1/RQ3, ground truth/action set, lịch ghép 40 ca B0/B1/B2/BM × C5/C0, HPA OFF, biến thể, chống lộ lịch và cách chấm KPI. Phần này là bằng chứng cho AC-02 của ZER-24. Build/CI/merge N/A cho nghiệm thu tài liệu cục bộ.
+
+**FORMAL_HOLD.** Trước formal, cần kiểm detector trên năm variant đã pin, clock, người trực BM và evaluator tách vai, scorer/probe, một vòng tải B2/C5 ở WSL 5,5 GiB và cleanup. Bước này ghi nhận nghiệm thu protocol. [ZER-53 trên Linear](https://linear.app/zero-door/issue/ZER-53/khoa-protocol-truoc-thuc-nghiem-chinh-thuc).
