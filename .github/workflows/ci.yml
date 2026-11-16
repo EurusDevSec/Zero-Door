@@ -59,6 +59,8 @@ jobs:
         run: |
           python -B -m unittest discover -s tests -p test_measurement_formal.py
           python -B -m unittest discover -s tests -p test_formal_containment.py
+          python -B -m unittest discover -s tests -p test_formal_session.py
+          python -B -m unittest discover -s tests -p test_formal_recorder.py
       - name: Every measurement mutant is caught by the suites
         run: python -B docs/evidence/ZER-10/check_mutants.py
       - name: Scorer agrees with the accepted ZER-37 contract cases (hand-computed expectations)
