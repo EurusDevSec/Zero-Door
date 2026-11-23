@@ -786,6 +786,56 @@ def trace(rng):
 
 
 class AuditTests(unittest.TestCase):
+    def test_prompt_hash_prefixes_bind_to_the_same_archived_bytes(self):
+        payload = "synthetic neutral prompt"
+        digest = hashlib.sha256(payload.encode()).hexdigest()
+        event = Producer("decision_llm", "synthetic", CLOCK).event(
+            context("B2"), "DECISION",
+            {"stage": "ANALYSIS", "decision_source": "LLM", "inputs": [],
+             "response_kind": "ABSTAIN", "proposal": None, "fallback": False,
+             "fallback_of": None, "prompt_version": "synthetic", "prompt_sha256": "sha256:" + digest,
+             "evidence_package_version": "synthetic"}, "o.decision", decision_id=new_id("dec"))
+        self.assertIsNone(validate(event, "O"))
+        for surface_prefix in ("", "sha256:"):
+            for decision_prefix in ("", "sha256:"):
+                with self.subTest(surface_prefix=surface_prefix, decision_prefix=decision_prefix):
+                    observed = copy.deepcopy(event)
+                    observed["payload"]["prompt_sha256"] = decision_prefix + digest
+                    surface = {"source_component": "decision_llm", "field": "prompt",
+                               "text": payload, "sha256": surface_prefix + digest}
+                    result = audit([manifest()], [observed], [surface], access_complete=True)
+                    self.assertEqual("CLEAN", result["result"], result)
+        surface["text"] += " altered"
+        result = audit([manifest()], [event], [surface], access_complete=True)
+        self.assertEqual("UNKNOWN", result["result"])
+        self.assertIn("PROMPT_HASH_MISMATCH", result["unknown"])
+        self.assertIn("PROMPT_MISSING", result["unknown"])
+        self.assertIn("PROMPT_MISSING",
+                      audit([manifest()], [event], [], access_complete=True)["unknown"])
+
+    def test_bm_run_context_does_not_create_a_null_trial(self):
+        ctx = context("BM")
+        trial = ctx["trial_id"]
+        started, ended = "2026-11-23T00:00:01.000Z", "2026-11-23T00:00:10.000Z"
+        h = [
+            manifest(),
+            {"event_type": "TRIAL_STARTED", "trial_id": trial, "ts_event": started},
+            {"event_type": "TRIAL_ENDED", "trial_id": trial, "ts_event": ended},
+            {"event_type": "AUDIT_COVERAGE",
+             "payload": {"complete": True, "from": started, "to": ended}},
+        ]
+        observed = contexts(ctx)
+        self.assertIsNone(observed[0]["trial_id"])
+        self.assertEqual("CLEAN", audit(h, observed[1:], access_complete=True)["result"])
+        self.assertEqual("CLEAN", audit(h, observed, access_complete=True)["result"])
+        missing = audit(h[:-1], observed, access_complete=True)
+        self.assertEqual("UNKNOWN", missing["result"])
+        self.assertIn("BM_AUDIT_INCOMPLETE", missing["unknown"])
+        accessed = {"event_type": "SCHEDULE_ACCESS", "payload": {
+            "actor_role": "OPERATOR", "scope_trial_ids": [trial], "accessed_at": started}}
+        self.assertIn("OPERATOR_SAW_SCHEDULE",
+                      audit(h + [accessed], observed, access_complete=True)["findings"])
+
     def test_hex_ids_containing_label_characters_are_clean(self):
         hexy = "c4" * 6 + "4" + "c0a" + "b" + "abc4c0c4c0ab4c0"
         self.assertTrue(valid_id("inc_" + hexy, "inc"))
