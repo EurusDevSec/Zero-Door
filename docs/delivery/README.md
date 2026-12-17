@@ -8,11 +8,11 @@
 
 ## Bắt đầu ở đâu
 
-Trước khi lập kế hoạch, review, sửa file hoặc vận hành, mỗi phiên Codex/Claude phải đọc [agent-safeguards](../runbooks/agent-safeguards.md); đọc lại sau mất ngữ cảnh hoặc khi hướng dẫn thay đổi. Áp dụng cùng AGENTS/CLAUDE; không chờ có cảnh báo mới đọc và không coi tài liệu là quyền vượt safeguards.
+Mỗi phiên Codex/Claude áp dụng phần safeguards tóm tắt ở mục 7 của [AGENTS](../../AGENTS.md). Khi nhà cung cấp cảnh báo, từ chối hoặc chuyển model thì đọc bản đầy đủ `docs/runbooks/agent-safeguards.md` (chỉ có ở máy) trước khi thử lại. Không coi tài liệu là quyền vượt safeguards.
 
 Khi tiếp nhận hoặc mất bối cảnh, đọc [Quy ước làm việc và tiếp nối](WORKING-AGREEMENT.md) để giữ đúng cách phối hợp với Hoàng; cách kiểm tra hiểu biết nằm ở mục cuối. Sau đó theo luồng dưới đây. Không phải đọc lại toàn bộ dự án mỗi lượt.
 
-1. Mở [NOW — checkpoint phiên](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/NOW.md).
+1. Đọc checkpoint phiên `.agent/workflows/active_context.md` (chỉ có trên máy); [NOW](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/NOW.md) chỉ trỏ tới đó. Cách nạp và lưu bối cảnh: [.agent](../../.agent/README.md).
 2. Mở issue trên Linear và ghi chú kỹ thuật tương ứng trong milestone bên dưới. Link issue thật đã gắn vào đầu từng ghi chú.
 3. Đọc [SCOPE](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/SCOPE.md) khi cần đối chiếu cam kết; theo [WORKFLOW](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/WORKFLOW.md) để thực hiện, kiểm chứng và bàn giao.
 
@@ -36,7 +36,7 @@ R0–R7 là mã milestone kế thừa. Tên file issue theo nội dung, ví dụ
 ```text
 delivery/
   README.md           điểm vào và danh mục milestone
-  NOW.md              checkpoint / bước tiếp theo
+  NOW.md              con trỏ tới .agent/workflows/active_context.md
   SCOPE.md            cam kết nghiên cứu và nguồn xác nhận
   WORKFLOW.md         cách làm việc, Ready/Done và QA
   WORKING-AGREEMENT.md nguyên tắc cộng tác và tiếp nhận bối cảnh

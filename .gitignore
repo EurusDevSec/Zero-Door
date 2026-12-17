@@ -52,9 +52,10 @@ config-do
 /learning/
 /ZERO_DOOR_RESEARCH_HANDOFF.md
 /ZERO_DOOR_EXPERIMENT_REGISTRY.csv
-/.agent/workflows/session_memory.md
+/.agent/workflows/
 /docs/detail_zero-door.md
 /docs/delivery/NOW.md
+/docs/delivery/NOW-history.md
 /docs/delivery/WORKING-AGREEMENT.md
 /docs/delivery/milestones/R6-paper/formal-experiments.md
 /docs/delivery/milestones/R6-paper/tdmu-cong-bo-va-nghiem-thu.md

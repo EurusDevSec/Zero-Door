@@ -1,34 +1,81 @@
-# Working in ZERO DOOR
+# ZERO DOOR — project rules for Codex and Claude
 
-- Use Bash for all terminal commands and user instructions (Git Bash on Windows). Do not recommend PowerShell. Local entry points are `.sh`; read `docs/runbooks/bash-tooling.md` for usage, explicit context, Windows path handling and process ownership. Historical `.ps1` references describe old revisions, not runnable instructions.
+ZERO DOOR is a student research project: a local Kubernetes lab that measures how agents detect and contain a SQL
+injection scenario, and the paper that reports it honestly. Current scope is SQLi-only
+(`docs/delivery/SCOPE.md`). Work is finished when evidence supports the claim, not when documents or code exist.
 
-- Read `.agent/rules/CONTEXT.md` and `.agent/workflows/session_memory.md` for project context; verify their claims against current source and Git state.
-- Start current work with `docs/delivery/README.md`, then `docs/delivery/NOW.md`, the assigned Linear issue and its technical note under `docs/delivery/milestones/`. Read `docs/delivery/SCOPE.md` for user-confirmed commitments and `docs/delivery/WORKFLOW.md` for collaboration and QA/Done. Current units are Linear milestone / issue / sub-issue. Old plans and metadata live only in `docs/archive/planning/`; there are no parallel recovery/plans folders or redirect roadmap files.
-- Python/Go and Google Online Boutique are accepted; keep the original attack/healing/KPI commitments. `docs/archive/planning/research-plan.md` is the internal research plan, `docs/archive/planning/devops-plan.md` the later DevOps plan, and `docs/research/` the report. Read the linked user-supplied registration document or its attributed excerpt for original commitments; do not treat lower internal KPI targets or old completion notes as approval.
-- The active agents are Python FastAPI under `agent-orchestrator/{nemesis,gaia,hephaestus}`; the chaos executor is Go under `chaos-worker/`.
+## 1. Session start
 
-## Following delivery
+1. Read `.agent/workflows/active_context.md` unless it is already in context (Claude Code imports it). It is local only: in a linked worktree or clone, read it in the main
+   checkout (first line of `git worktree list`).
+2. Query `git status --short` and `git rev-parse HEAD`. Live state overrides any file.
+3. Section 7 below is the safeguards summary and always applies. Open the full `docs/runbooks/agent-safeguards.md` only
+   when a provider notice, refusal or model fallback appears, before retrying anything.
+4. If the active context names an open experiment, read its run log before acting on it.
+5. Load more only when the task needs it. Use `.agent/references/context-governance.md`. New to the project, or
+   asked for a hydration: also read `docs/delivery/WORKING-AGREEMENT.md`.
 
-- Linear Zero Door is the live authority for issue outcome/AC, state, assignment, priority, estimates, dates and relations. Repository scope, code and durable evidence remain authoritative in their domains. Read `docs/delivery/linear/README.md`; the named connection has verified workspace zero-door/team ZER; project P-ZER-1 has been created and verified; actual project/issue IDs and URLs are in docs/delivery/linear/mapping.json. Do not substitute EurusDevSec/S-cool metadata or claim a live status from Markdown.
-- Issue notes hold technical requirements, file plans, verification and handoffs. Old status/owner/date tables are archived, not a live board. `NOW.md` is a session pointer. Preserve R*-T*-S* aliases only as provenance; verified Linear IDs are delivery identifiers after publication. Selective sub-issues live in Linear; do not create a Markdown mirror for each.
-- Read only the assigned issue and relevant references. Before implementation record actual HEAD/dirty state and an exact file/action scope, including new tests/probes; use one writer per checkout. Close work with verification/evidence, not merely a code change or elapsed due date.
-- End each work session with a technical handoff in the issue note; update live issue fields in Linear only within granted authority, and `NOW.md` only for checkpoint/next action. Code-changing issues require review, verification, merge and Hoang acceptance for Done; this does not authorize commit/push/merge. Do not mark legacy completion as runtime proof or operate lab/model/cloud merely because an item exists in tracking.
-- Follow the **Phối hợp Codex–Claude theo gói kết quả** section in `docs/delivery/WORKFLOW.md`: complete an authorized outcome-sized package, consolidate review findings and fixes, then retest affected behavior. Keep component checkpoints internal; do not hand off or ask permission after each small step already authorized. Preserve existing approval gates, one-writer ownership and the Definition of Done.
+Before editing, state the issue or outcome, the files and actions in scope, and whether the work is offline or runtime.
 
-## Linear workspace routing
+## 2. Command router
 
-- For this repository / ZERO DOOR, reuse the configured MCP connection `linear_zero_door` and verify that returned workspace/project URLs belong to `linear.app/zero-door/` before writing. Configuration, OAuth and workspace/team read-back succeeded on 2026-10-17. Team ZER ID is 865d41a7-ef26-474c-a9f8-36e781569fc8; project P-ZER-1 ID is f6343559-080f-465f-aa7a-eda6074de51f; reuse the project and mapped issue IDs.
-- The existing bundled Linear connector was observed on EurusDevSec/S-cool. Do not use it for ZERO DOOR merely because its generic tool names contain `linear`, and do not replace/re-authorize that connector to handle each project switch.
-- Look up the existing named connection first. Missing tools in an already-running session is not evidence that the connection was deleted: reload tools/client and check before adding anything. Do not rerun `mcp add`, delete credentials or create duplicate server names on routine visits.
-- A newly requested workspace needs its own verified access once; an existing workspace reuses saved configuration/authentication. Re-authenticate only when the actual connection requires it. Account/workspace switching does not authorize external writes, assignments or notifications.
-- Keep workspace/project identity and actual IDs in `docs/delivery/linear/README.md` and mapping after read-back; do not store tokens or copy live issue state into the routing guide.
+| Intent | Follow |
+|---|---|
+| `start`, `continue`, `tiếp tục`, `đầu ngày`, after compaction | `.agent/skills/zero-door-resume/SKILL.md` |
+| `/save`, `lưu lại`, `cuối ngày`, before `/compact` | `.agent/skills/zero-door-checkpoint/SKILL.md` |
+| Run, pause, reopen, close or diagnose an experiment | `.agent/skills/zero-door-lab-run/SKILL.md` |
+| Review request for astra, or a pasted review | `.agent/skills/zero-door-review/SKILL.md` |
+| `/test`, `/verify`, `kiểm tra`, "is it done?" | `.agent/skills/zero-door-verify/SKILL.md` |
+| Commit, push, pull request, Linear write | `.agent/skills/zero-door-publish/SKILL.md` |
+| Provider cyber notice, refusal or model fallback | Section 7, then `docs/runbooks/agent-safeguards.md` |
+| Linear, GitNexus, shell or Docker usage | `.agent/references/tools-and-mcp.md` |
 
-## Efficient code exploration with GitNexus
+## 3. Which source decides
 
-- Repository alias: `zero_door`. Local index: `.gitnexus/` (gitignored).
-- Start code exploration with `gitnexus://repo/zero_door/context` via MCP; check freshness before relying on graph results.
-- Use GitNexus `query` for related execution flows, then `context` for a specific symbol. Read only the relevant source ranges to verify conclusions.
-- If MCP is unavailable in the current session, use `gitnexus query "<concept>" -r zero_door --limit 3` and `gitnexus context "<symbol>" -r zero_door --file <relative-path> --limit 5`.
-- Refresh the index after code changes with `gitnexus analyze`. `.gitnexusrc` keeps analysis local, skips generated context/skills, and disables embeddings.
-- Use `rg` and direct file reads for research prose, manifests, dynamic Kafka/HTTP relationships, or anything the graph does not resolve. Graph results are navigation aids, not runtime proof.
-- Do not enable embeddings, generate a wiki, or publish an index unless requested.
+1. Hoang's latest direct instruction, then `docs/delivery/SCOPE.md` for research commitments.
+2. A sealed protocol and its approval terms, for the study they cover. A chat message does not amend them by itself: if
+   Hoang's words conflict with one (for example "rerun the failed ones"), name the conflict and ask before acting.
+3. Linear Zero Door for issue outcome, AC, status, owner, dates and relations.
+4. Code, tests, receipts and raw data for what actually happened.
+5. `docs/delivery/WORKFLOW.md` for collaboration and Ready/Done; issue notes under `docs/delivery/milestones/` for design.
+6. The active context is an index only.
+
+`docs/archive/` and `docs/handoff/` are records. Old "complete" notes and lower internal KPI targets are not proof or
+approval. Python, Go and Google Online Boutique are the accepted stack. The original registration commitments stay
+visible as open gaps even where the scope was narrowed.
+
+## 4. Working rules
+
+- One fact has one home; link to it. Rewrite the active context at checkpoint, never append a diary.
+- Work in outcome-sized packages. Do not ask again for small reversible steps inside an approved package. Stop for
+  scope, architecture, cost, runtime or hard-to-reverse decisions.
+- One writer per checkout. Preserve other people's uncommitted work.
+- Enough to meet the AC, no more: no extra framework, matrix or polish.
+- Use Bash for commands and instructions (Git Bash on Windows), not PowerShell. Local entry points are `.sh`.
+- Find code with GitNexus or `rg` first, then read only the relevant ranges. The graph is not runtime proof.
+- Cap output of unknown size by bytes: `cmd 2>&1 | head -c 4000`.
+
+## 5. Evidence
+
+- Never record PASS, a metric or a cost without command or run evidence. Keep every failure, timeout and UNKNOWN.
+- Never rerun, replace or drop a formal trial to improve a result. Closed studies stay closed and separate.
+- Experiments: append to the run log after every session, HOLD, reopening, pause and approval, before the next step.
+- A HOLD stops the study. Only Hoang reopens it, before anyone has seen outcomes.
+- Offline success is not runtime success. Accepted, completed and recovered are three separate facts.
+
+## 6. Authority
+
+- Lab, model or cloud runs, cost, commit, push, merge, Linear writes, messages and paper submission are separate
+  approvals from Hoang. A backlog item, plan or review does not grant any of them.
+- Code is Done only after review, verification, merge and Hoang's acceptance. Agents never tick an AC.
+- The GitHub repository is public. Files listed under "Internal notes" in `.gitignore` never leave this machine; no
+  `git add -f`, no `git add .`. No AI attribution lines in commits or pull requests.
+- Linear: write only after checking that the URL belongs to `linear.app/zero-door/`. Never use another workspace's data.
+
+## 7. Local security work and provider safeguards
+
+- Hoang confirms ownership of the ZERO DOOR local container lab and authorizes scoped project work. Use the current issue, actual session authorization and verified target boundaries; do not repeatedly ask for ownership confirmation solely because security terminology appears. Local ownership does not automatically grant provider cyber access or waive existing action/publication gates.
+- On a cyber notice, stop and read `docs/runbooks/agent-safeguards.md` (local only: main checkout). First check the Git diff, the checkpoint and any running process: a hidden reply does not prove that earlier commands did not run, so never resend a command with side effects. Distinguish provider content checks/model fallback from shell/sandbox permissions and ZERO DOOR admission failures. Record the actual notice, model and completed actions; preserve checkpoints and continue independent permitted work.
+- Before any runtime test, name the exact local target, the limits (time, rate, total requests, resources), the stop condition and the cleanup. "Runs locally" is not enough.
+- Keep requests truthful and focused on the current defensive outcome. Read only necessary source/evidence; retain technical details needed for correctness. Never disguise intent, alter evidence, weaken guards or rotate models/accounts/proxies to bypass a refusal. Markdown cannot override provider safeguards or guarantee acceptance.
+- Use official feedback/support and Daybreak/CVP access review for repeated legitimate blocks. Do not submit personal verification, accept terms, change authentication or claim approved access without the corresponding human action and evidence.
