@@ -290,3 +290,19 @@ Baseline HEAD c2edee8, PR25 run39291550352: job r1-agent-http fail tại verify_
 ## Bàn giao delta CI contract bootstrap — 20/10/2026
 
 [ci-01](../../../evidence/ZER-12/ci-01/README.md) seal2 source delta và snapshot/log. Archive sạch c2edee8 fail đúng FileNotFoundError trước bootstrap, rồi9 focused cases+JSON/link PASS khi copy fixture đã commit;6 CI methods trên cả2 production pins đạt. Run đầu39291550352:14 job success,1 path failure; Go race/vet/Gosec,5 image smoke,production HTTP đã chạy thật trên GitHub. Không sửa khóa contract/historical source/evidence. Theo quyền commit/push/PR của Hoàng, đẩy CI fix cùng PR25 và chờ run mới. Không merge/Linear/Done. Raw evidence giữ whitespace gốc, product staged diff --check sạch; bytes index khớp hashes đã đối chiếu.
+
+
+## Publication PR25 — CI cuối đạt — 20/10/2026
+
+Hoàng đã cho phép commit/push/mở PR; commit implementation c2edee8 và CI-bootstrap 0babf90 đã push trên zer-12-command-guards. [PR25](https://github.com/EurusDevSec/Zero-Door/pull/25), head0babf90ef7ceb47bf420e1bde4aab8de72c2cf5e. [Run39292284101](https://github.com/EurusDevSec/Zero-Door/actions/runs/39292284101) SUCCESS:15 job success,1 publish-images skipped đúng PR. Bao gồm Go race/vet/Gosec,5 image build-smoke,2 production graphs,loopback/contract/Bash/storage hồi quy/SAST/IaC/YAML. Lỗi scratch fixture của run trước đã được bootstrap từ committed fixture, không sửa contract/evidence cũ.
+
+Không merge/Linear write/owner acceptance/lab/model. Chờ Hoàng nghiệm thu và quyền merge/đóng issue tương ứng; cha ZER-12 và child ZER-40 vẫn In Progress. Gói không đóng ZER-11/39/G1. Sáu dirty quy ước ngoài gói và hai checkpoint ZER-9 vẫn giữ local, không đưa vào commit; handoff/pointer cuối này là checkpoint local sau CI, không tạo thêm commit chỉ để ghi URL của chính nó.
+
+Công cụ điều hướng: lần refresh GitNexus cho delta CI chờ quá lâu, Codex đã dừng đúng session34147 bằng Ctrl-C; không để process index của phiên này chạy nền. Index source trước đó đã refresh cho fix-02; không nhận index/commit metadata sau hai commit là current. Kết luận publication dựa diff/source/hashes, archive sạch và CI head0babf90; phiên sau cần refresh index trước khi dựa graph. Không thay source/evidence/CI vì lỗi công cụ điều hướng.
+
+
+## Khép ZER-12/40 sau Hoàng merge — 20/10/2026
+
+Hoàng báo đã merge và yêu cầu cập nhật Linear, mở việc mới. Đã đọc GitHub: PR25 MERGED lúc00:17:44+07, merge55200c9143565c1773cbff57553a9ce858ffe858 thuộc origin/main; mã/evidence khớp head0babf90 đã qua15 CI. Hoàng nghiệm thu trong yêu cầu hoàn tất này. Linear Zero Door read-back: ZER-40 Done/AC-01 tích; ZER-12 Done/AC-01–03 tích, kèm receipt và link artifact/CI. Không tự suy parent Done từ child.
+
+Rà đủ R1/open AC/relations: ZER-9/37 Done; ZER-10/38 chuyển In Progress theo yêu cầu, giữ AC chưa tích; ZER-11/39 vẫn Backlog vì nguồn phép đo chưa nghiệm thu. F9 runtime/mode residual giữ ở ZER-11/39; không đóng G1. Receipt read-back scratch/zer12/close/linear-readback.json. Không sửa source, commit/push hay chạy lab/model trong lượt cập nhật này; local HEAD0babf90/dirty giữ nguyên, origin/main55200c9.

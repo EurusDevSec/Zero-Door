@@ -1,0 +1,64 @@
+{
+  "at": "2026-10-28T09:49:26.346385+00:00",
+  "issue": "ZER-17",
+  "verdict": "PARENT_AC01_AC02_TECHNICALLY_SATISFIED",
+  "head": "73ebeadd9dac69808ce54e0958e698d4cb1cd16b",
+  "implementation_merge": "6bf7d558d569b75af8d85ab108984d1ecd96623d",
+  "merge_tree_matches_head": true,
+  "artifact_manifest_files_verified": 1795,
+  "source_pins_verified": 12,
+  "successful_raw_receipts": 324,
+  "fixture_http_raw_access_joins": 29,
+  "node_args": {
+    "k3d-zero-door-agent-0": [
+      "agent",
+      "--kubelet-arg",
+      "kube-reserved=cpu=1500m,memory=3Gi",
+      "--kubelet-arg",
+      "enforce-node-allocatable=none"
+    ],
+    "k3d-zero-door-server-0": [
+      "server",
+      "--kubelet-arg",
+      "kube-reserved=cpu=3000m,memory=4Gi",
+      "--kubelet-arg",
+      "enforce-node-allocatable=none",
+      "--disable",
+      "traefik",
+      "--tls-san",
+      "host.docker.internal",
+      "--tls-san",
+      "k3d-zero-door-serverlb"
+    ]
+  },
+  "ttl_seconds": 180,
+  "first_post_expiry_probe_seconds": 5.674971,
+  "component_resource_cleanup": "CLEAN",
+  "runtime_rerun": false,
+  "new_application_code": false,
+  "new_tests": false,
+  "limits": [
+    "Boutique business NOT_MET",
+    "production consumer/LLM/end-to-end not accepted",
+    "ZER-47 rollback and scale/HPA remain supplemental and unaccepted"
+  ],
+  "acceptance": "HOANG_ACCEPTED_PARENT_AC01_AC02",
+  "ac01": "SATISFIED_BY_MERGED_SOURCE_AND_RUNTIME09",
+  "ac02": "SATISFIED_BY_MERGED_SOURCE_AND_RUNTIME09",
+  "existing_independent_review": "docs/evidence/ZER-46/runtime-09/independent-review.md",
+  "new_independent_review": false,
+  "local_report_unpublished": true,
+  "remote_implementation_and_raw_evidence": "https://github.com/EurusDevSec/Zero-Door/tree/6bf7d558d569b75af8d85ab108984d1ecd96623d/docs/evidence/ZER-46",
+  "linear_status": "Done",
+  "preservation": {
+    "tracked_files_checked": 5400,
+    "unexpected_changes": [],
+    "primary_status_unchanged": true,
+    "index_empty": true,
+    "head_unchanged": true,
+    "diff_check": "PASS"
+  },
+  "authorization": "Chấp nhận nghiệm thu ZER-17 và chuyển Done",
+  "completedAt": "2026-10-28T09:51:50.797Z",
+  "linear_url": "https://linear.app/zero-door/issue/ZER-17/block-ip-va-ttl-cho-sqli-giu-traffic-lanh-tinh"
+}

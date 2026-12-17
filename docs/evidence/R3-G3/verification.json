@@ -1,0 +1,399 @@
+{
+  "at": "2026-10-28T12:52:57.860220+00:00",
+  "timezone": "UTC; Asia/Saigon=UTC+07:00",
+  "assessment": "COMPLETE",
+  "g3_verdict": "NOT_VERIFIED_INTEGRATION_EVIDENCE_MISSING",
+  "component_acceptance": "ZER-16/17/18 remain accepted and Done within their approved component scopes",
+  "authorization": "Owner requested an evidence-backed G3 conclusion without prolonged lab retries; offline assessment and local documentation only",
+  "scope": {
+    "code_changes": 0,
+    "new_tests": 0,
+    "lab_requests": 0,
+    "build_deploy": 0,
+    "model_calls": 0,
+    "git_publication": 0,
+    "linear_writes": 0,
+    "files": [
+      "docs/evidence/R3-G3/README.md",
+      "docs/evidence/R3-G3/verification.json",
+      "docs/delivery/milestones/R3-recovery/README.md",
+      "docs/delivery/NOW.md"
+    ]
+  },
+  "linear_read_at": "2026-10-28 12:51:40 UTC",
+  "milestone": {
+    "id": "a18fdda5-205d-4a29-9511-c726044650da",
+    "name": "R3 — Phục hồi và block IP",
+    "description": "## Outcome và exit gate\n\n**Gate G3:** Scale up/down, block IP và rollback có tác động thật; phân biệt API chấp nhận với hồi phục; có kiểm tra restart, HPA và trạng thái thất bại.\n\n## Issues tích hợp\n\n* Trạng thái hồi phục và scale\n* Block IP thực thi được và rollback đúng phiên bản\n* Consumer, retry và tương tác controller\n\nNghiệm thu bằng kết quả tích hợp có revision/config và evidence truy cập được; số issue Done không tự thay gate. G5/PASS pilot chưa là hoàn tất nghiên cứu; biên nhận nộp bài chưa là chấp nhận đăng. Không áp lịch nguồn hoặc assignment tự động.\n\nNguồn kỹ thuật: `docs/delivery/milestones/R3-recovery/README.md` (working tree chưa push). Scope/code/evidence ở repo; verdict và metadata delivery tại Linear.",
+    "progress": 100,
+    "sortOrder": 3079,
+    "interpretation": "Progress 100 reflects issue completion, not G3 acceptance"
+  },
+  "live_issues": {
+    "ZER-16": {
+      "url": "https://linear.app/zero-door/issue/ZER-16/xac-minh-trang-thai-va-ket-qua-phuc-hoi-sqli",
+      "status": "Done",
+      "updatedAt": "2026-10-28T10:29:25.210Z",
+      "completedAt": "2026-10-28T10:29:25.198Z"
+    },
+    "ZER-17": {
+      "url": "https://linear.app/zero-door/issue/ZER-17/block-ip-va-ttl-cho-sqli-giu-traffic-lanh-tinh",
+      "status": "Done",
+      "updatedAt": "2026-10-28T09:51:50.811Z",
+      "completedAt": "2026-10-28T09:51:50.797Z"
+    },
+    "ZER-18": {
+      "url": "https://linear.app/zero-door/issue/ZER-18/consumer-retry-va-restart-cho-djuong-sqli",
+      "status": "Done",
+      "updatedAt": "2026-10-28T12:42:46.057Z",
+      "completedAt": "2026-10-28T12:42:16.754Z"
+    },
+    "ZER-50": {
+      "url": "https://linear.app/zero-door/issue/ZER-50/noi-quyet-djinh-llm-cua-hephaestus-qua-policy-guard",
+      "status": "Backlog",
+      "updatedAt": "2026-10-21T17:55:15.551Z",
+      "completedAt": null
+    }
+  },
+  "scope_source": {
+    "path": "R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/SCOPE.md",
+    "owner_decision": "2026-10-28 SQLi-only",
+    "supplemental_not_accepted": [
+      "scale up/down",
+      "HPA",
+      "multi-replica/PodKill",
+      "bad-release rollback"
+    ],
+    "linear_milestone_scope_text_stale": true,
+    "school_amendment_verified": false,
+    "sha256": "7d7b365a3e84b0e716939b1129895bd067663a08934fca253bdff98407ebb8cd"
+  },
+  "checks": {
+    "at": "2026-10-28T12:52:57.860220+00:00",
+    "head": "0b72eddff03e86fea0d19ac593da34c59479aaaa",
+    "manifest_checks": {
+      "ZER-46": {
+        "files": 1795,
+        "mismatch": []
+      },
+      "ZER-16": {
+        "files": 20,
+        "mismatch": []
+      },
+      "ZER-18": {
+        "files": 30,
+        "mismatch": []
+      }
+    },
+    "source_checks": {
+      "ZER-46": {
+        "revision": "6bf7d558d569b75af8d85ab108984d1ecd96623d",
+        "pins": 12,
+        "files": {
+          "services/sqli-fixture/app.py": {
+            "expected": "f187074b6ea6519bd10ad8d3ab285262fa5a00e12afa71993a2fa3a50a7a7a3e",
+            "current_sha256": "f187074b6ea6519bd10ad8d3ab285262fa5a00e12afa71993a2fa3a50a7a7a3e",
+            "published_blob_sha256": "f187074b6ea6519bd10ad8d3ab285262fa5a00e12afa71993a2fa3a50a7a7a3e",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "services/sqli-fixture/containment.py": {
+            "expected": "d54284a2871d967906b5c675af7ba708efd26ed993e4bef73e9d645fd99e8e89",
+            "current_sha256": "d54284a2871d967906b5c675af7ba708efd26ed993e4bef73e9d645fd99e8e89",
+            "published_blob_sha256": "d54284a2871d967906b5c675af7ba708efd26ed993e4bef73e9d645fd99e8e89",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "services/sqli-fixture/Dockerfile": {
+            "expected": "5fb3345371ff51e204cc67e8d4b75ce47e6a136b028b96bc8f9bc9210756b1a6",
+            "current_sha256": "5fb3345371ff51e204cc67e8d4b75ce47e6a136b028b96bc8f9bc9210756b1a6",
+            "published_blob_sha256": "5fb3345371ff51e204cc67e8d4b75ce47e6a136b028b96bc8f9bc9210756b1a6",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "services/sqli-fixture/README.md": {
+            "expected": "5bdc8ac75ccbc477501be69ea27f1f959ab27915f6b2a2e0844e56f6a49cc704",
+            "current_sha256": "5bdc8ac75ccbc477501be69ea27f1f959ab27915f6b2a2e0844e56f6a49cc704",
+            "published_blob_sha256": "5bdc8ac75ccbc477501be69ea27f1f959ab27915f6b2a2e0844e56f6a49cc704",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "agent-orchestrator/hephaestus/sqli_containment.py": {
+            "expected": "85be039617014b0ea0ed9136771aad5d99c404bf424b0f0aec78bf55bd192744",
+            "current_sha256": "85be039617014b0ea0ed9136771aad5d99c404bf424b0f0aec78bf55bd192744",
+            "published_blob_sha256": "85be039617014b0ea0ed9136771aad5d99c404bf424b0f0aec78bf55bd192744",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "tests/test_sqli_containment.py": {
+            "expected": "3e2a17723a0422d9df4d351dba84ac42b4891ac314b5b36ed236a1ef07d658c4",
+            "current_sha256": "3e2a17723a0422d9df4d351dba84ac42b4891ac314b5b36ed236a1ef07d658c4",
+            "published_blob_sha256": "3e2a17723a0422d9df4d351dba84ac42b4891ac314b5b36ed236a1ef07d658c4",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "infrastructure/manifests/sqli-containment-lab.yaml": {
+            "expected": "0c4f63ccd572ea8c22b55b35ecc34aa5bfe1457b139816619518b21ff49779c6",
+            "current_sha256": "0c4f63ccd572ea8c22b55b35ecc34aa5bfe1457b139816619518b21ff49779c6",
+            "published_blob_sha256": "0c4f63ccd572ea8c22b55b35ecc34aa5bfe1457b139816619518b21ff49779c6",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          ".github/workflows/ci.yml": {
+            "expected": "7ad61fc2afbc47b8f4f87375565a619e0055c01e53defe742b135648eca1de0c",
+            "current_sha256": "1a01bf6e9b282bcabd6ca0498636bd696ad0aaf0f8e6c465239f8aadeeae079f",
+            "published_blob_sha256": "7ad61fc2afbc47b8f4f87375565a619e0055c01e53defe742b135648eca1de0c",
+            "current_matches_pin": false,
+            "published_matches_pin": true
+          },
+          "services/sqli-fixture/seed.json": {
+            "expected": "ec9f818b85a3dce1dbe4b7d87572890b6bbf244ffaea33df549f6079612af90b",
+            "current_sha256": "ec9f818b85a3dce1dbe4b7d87572890b6bbf244ffaea33df549f6079612af90b",
+            "published_blob_sha256": "ec9f818b85a3dce1dbe4b7d87572890b6bbf244ffaea33df549f6079612af90b",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "docs/evidence/ZER-46/runtime-prep/render.py": {
+            "expected": "44cb280912f18cb874fdd3a5ed098f8406976bd85031486045c9b92560633b18",
+            "current_sha256": "44cb280912f18cb874fdd3a5ed098f8406976bd85031486045c9b92560633b18",
+            "published_blob_sha256": "44cb280912f18cb874fdd3a5ed098f8406976bd85031486045c9b92560633b18",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "docs/evidence/ZER-41/runtime-02/scripts/runtime-recovered.yaml": {
+            "expected": "2496320bb45471fac8ccd5e2eecac8558b7efb1262c24ba34ebd5471ac4ba720",
+            "current_sha256": "2496320bb45471fac8ccd5e2eecac8558b7efb1262c24ba34ebd5471ac4ba720",
+            "published_blob_sha256": "2496320bb45471fac8ccd5e2eecac8558b7efb1262c24ba34ebd5471ac4ba720",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "tests/check_guard_manifests.py": {
+            "expected": "0f1000cf5b2594a2054f6d5cc7c164b6ae668282c1a78ba242759c0013ddfd5e",
+            "current_sha256": "0f1000cf5b2594a2054f6d5cc7c164b6ae668282c1a78ba242759c0013ddfd5e",
+            "published_blob_sha256": "0f1000cf5b2594a2054f6d5cc7c164b6ae668282c1a78ba242759c0013ddfd5e",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          }
+        }
+      },
+      "ZER-16": {
+        "revision": "2f489e61c38a33c2d5cce03580e0462df84dd206",
+        "pins": 5,
+        "files": {
+          "agent-orchestrator/hephaestus/sqli_action_state.py": {
+            "expected": "91accb364d36757cf226e6e258d2e32a0a81288be71b7e1a9c1ae5c7d02832d2",
+            "current_sha256": "91accb364d36757cf226e6e258d2e32a0a81288be71b7e1a9c1ae5c7d02832d2",
+            "published_blob_sha256": "91accb364d36757cf226e6e258d2e32a0a81288be71b7e1a9c1ae5c7d02832d2",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "tests/test_sqli_action_state.py": {
+            "expected": "ef54dc91c3eba560303d55b943e9f6a6eb4558223141d4714d75649e21243620",
+            "current_sha256": "ef54dc91c3eba560303d55b943e9f6a6eb4558223141d4714d75649e21243620",
+            "published_blob_sha256": "ef54dc91c3eba560303d55b943e9f6a6eb4558223141d4714d75649e21243620",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "docs/evidence/ZER-16/reconcile.py": {
+            "expected": "67c5cda02add38da0837cefc0a70844025889bc773418d2f1c4fa839f6ff3dbc",
+            "current_sha256": "67c5cda02add38da0837cefc0a70844025889bc773418d2f1c4fa839f6ff3dbc",
+            "published_blob_sha256": "67c5cda02add38da0837cefc0a70844025889bc773418d2f1c4fa839f6ff3dbc",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "agent-orchestrator/hephaestus/Dockerfile": {
+            "expected": "b2725a31f150bd17a93b51e9f4dff34aeca404d36ed5495fc723869807c32908",
+            "current_sha256": "b2725a31f150bd17a93b51e9f4dff34aeca404d36ed5495fc723869807c32908",
+            "published_blob_sha256": "b2725a31f150bd17a93b51e9f4dff34aeca404d36ed5495fc723869807c32908",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          ".github/workflows/ci.yml": {
+            "expected": "bba2596962e6203e001a757779f50f471c9399b51595708231d1c887bdd9b40d",
+            "current_sha256": "1a01bf6e9b282bcabd6ca0498636bd696ad0aaf0f8e6c465239f8aadeeae079f",
+            "published_blob_sha256": "bba2596962e6203e001a757779f50f471c9399b51595708231d1c887bdd9b40d",
+            "current_matches_pin": false,
+            "published_matches_pin": true
+          }
+        }
+      },
+      "ZER-18": {
+        "revision": "33001a34e4e0283fee4c2b710ab3abb4a4bd0a94",
+        "pins": 14,
+        "files": {
+          "agent-orchestrator/event_pipeline/adapters.py": {
+            "expected": "83895229f3967339ab3fcb8d767f7ee300a451358198de1dd70b3a552c840e11",
+            "current_sha256": "83895229f3967339ab3fcb8d767f7ee300a451358198de1dd70b3a552c840e11",
+            "published_blob_sha256": "83895229f3967339ab3fcb8d767f7ee300a451358198de1dd70b3a552c840e11",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "agent-orchestrator/event_pipeline/client.py": {
+            "expected": "d19ad91c057941e199d1089159694b9f534a6468f16b08273a9ac8b8356c2cd3",
+            "current_sha256": "d19ad91c057941e199d1089159694b9f534a6468f16b08273a9ac8b8356c2cd3",
+            "published_blob_sha256": "d19ad91c057941e199d1089159694b9f534a6468f16b08273a9ac8b8356c2cd3",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "agent-orchestrator/event_pipeline/decision_journal.py": {
+            "expected": "1270d6a698fef3eab4511f1f6921d1733ef84d13ffc6b8dcd2a8414dc0a037f3",
+            "current_sha256": "1270d6a698fef3eab4511f1f6921d1733ef84d13ffc6b8dcd2a8414dc0a037f3",
+            "published_blob_sha256": "1270d6a698fef3eab4511f1f6921d1733ef84d13ffc6b8dcd2a8414dc0a037f3",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "agent-orchestrator/hephaestus/main.py": {
+            "expected": "575234405834008e0ac824e8fc4d20e78ff30b68a09fa11338349b28507ab33c",
+            "current_sha256": "575234405834008e0ac824e8fc4d20e78ff30b68a09fa11338349b28507ab33c",
+            "published_blob_sha256": "575234405834008e0ac824e8fc4d20e78ff30b68a09fa11338349b28507ab33c",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "tests/test_hephaestus_consumer.py": {
+            "expected": "19180409d5c703a5560b2a23b757fcca6e4c3fccb2cc79517ec46ef75db00f9b",
+            "current_sha256": "19180409d5c703a5560b2a23b757fcca6e4c3fccb2cc79517ec46ef75db00f9b",
+            "published_blob_sha256": "19180409d5c703a5560b2a23b757fcca6e4c3fccb2cc79517ec46ef75db00f9b",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "tests/test_event_agents.py": {
+            "expected": "950c78627e0e82f528d4e8102591266835c9ea0fd2751e826d30b3e149368580",
+            "current_sha256": "950c78627e0e82f528d4e8102591266835c9ea0fd2751e826d30b3e149368580",
+            "published_blob_sha256": "950c78627e0e82f528d4e8102591266835c9ea0fd2751e826d30b3e149368580",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "chaos-worker/internal/guard/sqli_restart_test.go": {
+            "expected": "b32f9b2e67fa40ae4a9acad302fa6b19a7b3fecfa11d17d4394057a329bc9b89",
+            "current_sha256": "b32f9b2e67fa40ae4a9acad302fa6b19a7b3fecfa11d17d4394057a329bc9b89",
+            "published_blob_sha256": "b32f9b2e67fa40ae4a9acad302fa6b19a7b3fecfa11d17d4394057a329bc9b89",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          ".github/workflows/ci.yml": {
+            "expected": "1a01bf6e9b282bcabd6ca0498636bd696ad0aaf0f8e6c465239f8aadeeae079f",
+            "current_sha256": "1a01bf6e9b282bcabd6ca0498636bd696ad0aaf0f8e6c465239f8aadeeae079f",
+            "published_blob_sha256": "1a01bf6e9b282bcabd6ca0498636bd696ad0aaf0f8e6c465239f8aadeeae079f",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "tests/test_event_pipeline.py": {
+            "expected": "c919e32949c03908f937e7c73fd58f84c46ce6ccf67087d4bd217e5cb670294a",
+            "current_sha256": "c919e32949c03908f937e7c73fd58f84c46ce6ccf67087d4bd217e5cb670294a",
+            "published_blob_sha256": "c919e32949c03908f937e7c73fd58f84c46ce6ccf67087d4bd217e5cb670294a",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "infrastructure/scripts/verify-event-actors.py": {
+            "expected": "fc771680ac05cab2b8d55d0f561c706dfaa92a110fbc10dcbc78ec2b459b343b",
+            "current_sha256": "fc771680ac05cab2b8d55d0f561c706dfaa92a110fbc10dcbc78ec2b459b343b",
+            "published_blob_sha256": "fc771680ac05cab2b8d55d0f561c706dfaa92a110fbc10dcbc78ec2b459b343b",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "tests/test_event_actor_verifier.py": {
+            "expected": "9388a072e91115feaae23015ee50e51cd609ef2447d4673e1c023625c2b305d0",
+            "current_sha256": "9388a072e91115feaae23015ee50e51cd609ef2447d4673e1c023625c2b305d0",
+            "published_blob_sha256": "9388a072e91115feaae23015ee50e51cd609ef2447d4673e1c023625c2b305d0",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "tests/test_dashboard_modes.py": {
+            "expected": "6c5767df7dfd55ee722bf3d66bab4e627f05aa9c43422c9ab2229302630852ad",
+            "current_sha256": "6c5767df7dfd55ee722bf3d66bab4e627f05aa9c43422c9ab2229302630852ad",
+            "published_blob_sha256": "6c5767df7dfd55ee722bf3d66bab4e627f05aa9c43422c9ab2229302630852ad",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "tests/test_dashboard_mode_runtime.py": {
+            "expected": "c3709a661fb2c8b423c60730783d795344c6f928e47ba6550deb9226d20b2808",
+            "current_sha256": "c3709a661fb2c8b423c60730783d795344c6f928e47ba6550deb9226d20b2808",
+            "published_blob_sha256": "c3709a661fb2c8b423c60730783d795344c6f928e47ba6550deb9226d20b2808",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          },
+          "infrastructure/scripts/r1_mode_runtime.py": {
+            "expected": "6f8674bbd0ee708deefa17f427fee6c80598a02231714ab7c171e4d743fd4643",
+            "current_sha256": "6f8674bbd0ee708deefa17f427fee6c80598a02231714ab7c171e4d743fd4643",
+            "published_blob_sha256": "6f8674bbd0ee708deefa17f427fee6c80598a02231714ab7c171e4d743fd4643",
+            "current_matches_pin": true,
+            "published_matches_pin": true
+          }
+        }
+      }
+    },
+    "merge_checks": {
+      "6bf7d558d569b75af8d85ab108984d1ecd96623d": {
+        "reviewed_head": "73ebeadd9dac69808ce54e0958e698d4cb1cd16b",
+        "trees_equal": true,
+        "ancestor_of_latest_merge": true
+      },
+      "2f489e61c38a33c2d5cce03580e0462df84dd206": {
+        "reviewed_head": "b60cc55c693a462909b7b3c70edcadf344019b72",
+        "trees_equal": true,
+        "ancestor_of_latest_merge": true
+      },
+      "33001a34e4e0283fee4c2b710ab3abb4a4bd0a94": {
+        "reviewed_head": "0b72eddff03e86fea0d19ac593da34c59479aaaa",
+        "trees_equal": true,
+        "ancestor_of_latest_merge": true
+      }
+    },
+    "new_lab_requests": 0
+  },
+  "source_observations": [
+    {
+      "path": "agent-orchestrator/event_pipeline/adapters.py",
+      "lines": "53-109",
+      "observation": "RulesConsumer records/publishes decision proposals; it does not invoke real containment."
+    },
+    {
+      "path": "agent-orchestrator/hephaestus/main.py",
+      "lines": "439-478,580-633",
+      "observation": "Journal consumer is owned and polled, with R1_EXECUTOR=None; admitted trigger refused when executor disabled."
+    }
+  ],
+  "missing_evidence": [
+    {
+      "gap": "Correlated execution through current consumer/guard/containment/state/probe boundary with bounded retry/restart/missing semantics",
+      "existing": "Runtime09 proves writer/fixture containment; ZER-16 is derived offline replay; ZER-18 tests use component transport/effects, no real executor",
+      "consequence": "No integrated G3 PASS inferred",
+      "mapping": "Existing ZER-50 action/guard integration and ZER-23 pipeline AC; no issue/relationship created, no AC moved"
+    }
+  ],
+  "decision": {
+    "run_lab_now": false,
+    "reason": "Repeating runtime09 cannot prove a currently unwired consumer-to-action boundary",
+    "reopen_accepted_issues": false,
+    "next": "Complete action integration in its authorized package, reuse existing sufficient evidence, then collect only missing correlated execution proof",
+    "stop": "Future bounded execution requires locked config/guards/expected results; failure closes a blocker, no automatic retry"
+  },
+  "limits": [
+    "No new integrated runtime or formal recovery proof",
+    "Boutique NOT_MET remains; no KPI/end-to-end/whole-lab PASS",
+    "No new PVC/LLM requirement imposed on G3; deployed durability is not inferred from process/emptyDir tests",
+    "Graph older/incomplete/missing FTS; source verified directly",
+    "Existing CI/review receipts reused, no new independent review",
+    "Local documentation only; no Linear write or Git publication"
+  ],
+  "preservation": {
+    "checkout": {
+      "baseline_files": 5459,
+      "unexpected_changed_or_missing": [],
+      "unexpected_added": [],
+      "head_unchanged": true,
+      "status_unchanged": false
+    },
+    "primary": {
+      "baseline_files": 6527,
+      "unexpected_changed_or_missing": [],
+      "unexpected_added": [],
+      "head_unchanged": true,
+      "status_unchanged": true
+    },
+    "index_empty": true,
+    "diff_check_exit": 0
+  },
+  "finalized_at": "2026-10-28T12:57:06.111839+00:00",
+  "report_sha256": "1eeea6ad89224bad5af1d9de566c0f1d44efa44bece764ec211959476b841838"
+}

@@ -1,3 +1,7 @@
+## ZER-18 published and component accepted — 28/10/2026
+
+PR33 merged 33001a34e4e0283fee4c2b710ab3abb4a4bd0a94,18CI jobs pass, independent agent review READY, owner conditional acceptance fulfilled; Linear read-back Done/AC01/03checked. [Final receipt](publication.json). No supplementalAC02/deployedPVC/broker/Podreplacement/Boutique/KPI/G3/end-to-end PASS. Earlier checkpoints below remain historical. This closing ledger is local post-merge; committed evidence and PR/Linear retain publication outcome.
+
 ## Hoàng đã duyệt publication ZER-18 — 28/10/2026
 
 Hoàng duyệt publication và nghiệm thu component khi đủ gate; [authorization](publication-authorization.json) giữ nguyên trả lời và proposal hash. Đang publication; remote CI/merge/Done còn chờ. Không lab/deploy mới hoặc G3 PASS. Các trạng thái chờ duyệt bên dưới là checkpoint lịch sử.

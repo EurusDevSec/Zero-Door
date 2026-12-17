@@ -1,4 +1,18 @@
+## Quyết định hiện hành — SQLi-only / không claim RQ2 — 28/10/2026, đối chiếu 30/10
+
+Theo [SCOPE primary](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/SCOPE.md) và [quyết định ZER-22](../../evidence/ZER-22/README.md), đợt này chỉ SQLi + C0, giữ B0/B1/B2 và BM theo cam kết/protocol. **Không B3/SINGLE_LLM; bỏ claim “chia vai trò tốt hơn single-agent”**. Budget phân bổ thêm cho B3: 0 trial/0 giờ lab/0 call/0 token/0 USD. Trần kế hoạch pilot ZER-8 (5 USD API, 2h/phiên, 8h lab tổng) không là quyền chạy mới hay số dư đã xác minh.
+
+RQ1/RQ3 chỉ được kết luận trong phạm vi SQLi và evidence thực nghiệm tương ứng; B2 so B1/B0 không cô lập lợi ích chia vai trò. RQ2 còn là câu hỏi chưa kiểm chứng, chỉ mô tả phối hợp ba tác tử; không kết luận tốt hơn, kém hơn hoặc tương đương single-agent. Không suy khả năng chẩn đoán nhiều loại sự cố từ một fixture. Quyết định này không là kết quả pilot hoặc miễn cam kết gốc bởi trường.
+
+Các phần thiết kế rộng bên dưới (nhiều case, B3 có điều kiện, ngân sách/ưu tiên cũ) giữ để truy nguồn, không mở lại phạm vi hiện hành. Giữ failure/UNKNOWN, guard/fallback, nguồn/ngưỡng KPI và khoảng trống cam kết gốc. ZER-21/51 và ZER-53 vẫn cần evidence/quyền riêng; tài liệu ZER-22 chưa tự đóng G3/G4 hoặc pilot.
+
+---
+
 # Thiết kế nghiên cứu và đối chứng
+
+## Phạm vi đánh giá hiện hành — 28/10/2026
+
+Theo [SCOPE](../SCOPE.md), chỉ SQLi fixture C5 và đối chứng lành tính C0/control hiện có; không thêm vector/payload hoặc tải C1–C4. Giữ B0/B1/B2 và BM theo protocol/cam kết, cùng dữ liệu/guard; không B3 và không giữ claim RQ2 về ưu thế chia vai trò. RQ1 thu hẹp thành đo kết quả containment, hành động đúng/thừa, thời gian và cost của LLM so với rules/controller trên fixture này; RQ3 về guard/fallback trong cùng phạm vi. Không còn claim phân biệt triệu chứng nhiều nguyên nhân. Ngưỡng/mẫu số/failure/khóa protocol trước formal vẫn bắt buộc; không đủ mẫu thì kết luận giới hạn tương ứng. Phần sau là thiết kế ba-vector nguồn để truy vết, không là scope thực thi mới và không chứng minh đã đáp ứng thuyết minh gốc.
 
 [Phạm vi](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/SCOPE.md) · [Tổng quan](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/README.md)
 

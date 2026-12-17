@@ -115,7 +115,7 @@ def audit(h_events, o_events, surfaces=(), access_complete=False):
         else:
             unknown.append("UNKNOWN_MANIFEST_CLASS")
     # BM schedule access is evaluated per trial, without exposing it to the O service.
-    for trial in {e.get("trial_id") for e in o_events if e.get("group") == "BM"}:
+    for trial in {e["trial_id"] for e in o_events if e.get("group") == "BM" and e.get("trial_id")}:
         ends = [e["ts_event"] for e in h_events if e.get("trial_id") == trial and e.get("event_type") == "TRIAL_ENDED"]
         starts = [e["ts_event"] for e in h_events if e.get("trial_id") == trial and e.get("event_type") == "TRIAL_STARTED"]
         coverage = [e["payload"] for e in h_events if e.get("event_type") == "AUDIT_COVERAGE"]
@@ -131,7 +131,7 @@ def audit(h_events, o_events, surfaces=(), access_complete=False):
         if surface.get("field") == "prompt":
             digest = hashlib.sha256(surface["text"].encode()).hexdigest()
             if surface.get("sha256") in {digest, "sha256:" + digest}:
-                prompts.add(surface["sha256"])
+                prompts.update((digest, "sha256:" + digest))
             else:
                 unknown.append("PROMPT_HASH_MISMATCH")
     if any(e.get("event_type") == "DECISION" and e["payload"].get("prompt_sha256") not in prompts for e in o_events if e.get("event_type") == "DECISION" and e["payload"].get("prompt_sha256")):

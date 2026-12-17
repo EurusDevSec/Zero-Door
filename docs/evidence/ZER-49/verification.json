@@ -1,6 +1,6 @@
 {
   "issue": "ZER-49",
-  "updated_at": "2026-10-29T05:31:47.682Z",
+  "updated_at": "2026-10-29T12:10:16.142Z",
   "base_head": "9b5287c140d704b8009f6dfe53f31f720b4b23a4",
   "branch": "codex/zer-49-gaia-diagnosis",
   "offline": {
@@ -65,10 +65,11 @@
     "source": "READY",
     "wrapper_proposal": "READY_FOR_OWNER_APPROVAL",
     "inference": "INDEPENDENT_NOT_MET_CONFIRMED",
-    "inference02": "READY_FOR_SCOPED_PUBLICATION"
+    "inference02": "READY_FOR_SCOPED_PUBLICATION",
+    "packaging": "READY_EXACT_TREE_93c1a85"
   },
-  "publication": "AUTHORIZED_READY_PENDING_GIT_CI_MERGE",
-  "done": false,
+  "publication": "MERGED_PR36_CI_SUCCESS",
+  "done": true,
   "preserved_dirty_paths": {
     "docs/delivery/NOW.md": true,
     "docs/delivery/milestones/R3-recovery/README.md": true,
@@ -154,5 +155,6 @@
       "raw_directory": "inference-02",
       "source_pins_unchanged": true
     }
-  }
+  },
+  "closure_receipt": "publication.json"
 }

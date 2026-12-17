@@ -846,3 +846,15 @@ Hoàng trực tiếp yêu cầu hoàn tất đúng AC ZER-9, đồng ý gói run
 Implementation b47e77deb1cd1a707a9ddf0dbae1f744c779ff38 đã push trên zer-9-event-pipeline; [PR24](https://github.com/EurusDevSec/Zero-Door/pull/24). [Release source manifest](../../../evidence/ZER-9/release-source-manifest.json) chốt28 file mã/CI/test; 138 blob evidence trong index khớp byte local, không token tạm. .gitattributes giữ nguyên CRLF/bytes evidence; chỉ log/diff thô được miễn whitespace, source/doc vẫn kiểm. [Runtime](../../../evidence/ZER-9/actor-runtime/README.md)10/10 và đối chiếu68/68 bao gồm chuỗi OCI index→manifest→config digest đúng với CRI.
 
 Phần sửa sản phẩm đã được Claude review, sửa gom fix-01..03 và Codex retest độc lập; runtime actor và verifier bổ sung do Codex thực hiện trong quyền trực tiếp Hoàng. CI/merge/receipt commit cuối ở PR; trạng thái nghiệm thu sống ở Linear. Quyền Hoàng cấp có điều kiện hoàn tất đúng AC, không bỏ qua CI/finding chặn. Trước merge phải kiểm latest head, mọi job bắt buộc đạt và cây mã/evidence không đổi; không suy Done/G1 từ commit hay số lượng test. Không gửi Claude/thông báo bên ngoài.
+
+
+## Checkpoint quyền merge — 19/10/2026
+
+PR24 head4bec8ced17a137cdbde446b3066e578fd8935fc4 đã push,11/11 job kiểm SUCCESS; publish-images SKIPPED đúng workflow PR. Auto-review từ chối exec merge trước khi lệnh chạy: quyền commit/PR/publication không được xem là phê duyệt cụ thể merge PR24 vào main. Không thử đường vòng. Cần Hoàng cho phép rõ merge PR24 vào main; sau đó kiểm latest head/CI, merge và read-back main rồi cập nhật AC/Done Linear. Linear vẫn In Review, chưa có write. Receipt runtime10/10 và reconcile68/68 không đổi; cleanup đã xác nhận. Snapshot preflight và rejection ở scratch/zer9/actors/merge-blocked.json.
+
+
+## Hoàn tất sau merge — 19/10/2026
+
+Hoàng xác nhận đã merge và trực tiếp yêu cầu hoàn thành ZER-9. Codex read-back [PR24](https://github.com/EurusDevSec/Zero-Door/pull/24) MERGED13:32:23UTC/20:32:23+07, merge c09452ac975ec581bbc2ff1f0fb5ca94f58b5267. Fetch origin/main chứa merge; diff cây merge với head4bec8ce rỗng, đúng mã/evidence đã qua11/11 CI PR. Không chạy lại lab hoặc sửa nguồn. [Evidence runtime](../../../evidence/ZER-9/actor-runtime/README.md)10/10, đối chiếu68/68 và cleanup giữ nguyên.
+
+Đã tích AC-01/02/03, bổ sung receipt/link theo commit đã merge và chuyển [ZER-9](https://linear.app/zero-door/issue/ZER-9/thong-nhat-hop-djong-su-kien-va-luu-dau-vet) sang Done; đọc lại xác nhận13:34:05UTC/20:34:05+07. Giữ outcome/scope/prerequisite/metadata khác, không đóng G1. Workflow push trên merge commit là lượt tự động riêng, còn đang chạy tại mốc đọc đầu phiên; không đánh đồng publish với11 job PR. Quyền merge bị chặn ở checkpoint trước đã được giải quyết bởi thao tác merge Hoàng xác nhận và GitHub read-back. Dirty quy ước ngoài gói không đổi; checkpoint local này không tạo thêm PR tài liệu hay sửa evidence đã đóng hash.

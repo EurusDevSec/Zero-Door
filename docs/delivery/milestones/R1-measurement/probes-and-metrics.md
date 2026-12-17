@@ -310,3 +310,29 @@ Publication preparation found core.autocrlf=input. To retain accepted raw/snapsh
 [Runtime-01](../../../evidence/ZER-10/runtime-01/README.md) theo quyền Hoàng:24mẫu/8phase/66rawrecord,2đích thật Boutique vàSQLite; frontenddown/checkoutdown/DBexclusive-lock đượcprobephát hiện, healthy/recovery saukhôiphụcđạt. Auditđộclậphash/ID/seq/thờiđiểm/cadence/spec/rollbackPASS. Frontend1/1,checkout3/3;DB0row;3namespacekhôngcòn. Successfulpod321.7s;21giao dịchBoutique gồmfailedwarmups và9fixture tổngqua cáclầnchuẩnbị, dưới30/đích. Giữ coldtimeout, failedwarmup, sự cốCRLFrollbackđãkhắcphục,watchdeletehếtgiờ vàreadbackcleanup. KhôngLLM/APItrảphí.
 
 AC01 = ZER38 cóPASSruntime;AC02–04 cóPASScontrolledrawrecomputevàmetriccases. Không gánKPIformal/detector/LLMchoacceptanceprofileN0EMPTY,khôngđóngZER41/G1. Hoàng vừa cấp publication trực tiếp:commit/push/mởPRđúnggói. CònremoteCI,mergevàHoàngchấpnhậntrướcDone;chưaLinearwrite. NOWchỉstagecon trỏmới,cácdirtyownerngoàigóigiữnguyên.
+
+## Publication receipt — ZER-10/38 — 20/10/2026
+
+Hoàng cho phép commit/push và mởPR trực tiếp. Commit169413303340fc01eea8597c121ce39455892af0 đã push trên zer-10-independent-measurement; [PR26](https://github.com/EurusDevSec/Zero-Door/pull/26) vào main. Trướccommit:409indexblobkhớpacceptedhash,389stagedfilesđúngallowlist;graphscope2253symbolđượckiểmquabốnpartitionkhôngtruncatevàrestoređúngindex tree. ChỉstagepointerNOWmới;8fileownerngoàigóivàNOWcũgiữnguyên. CIđangtạorun;chưamerge, chưaLinearDone.
+
+## CI từ xa hoàn tất — ZER-10/38 — 20/10/2026 23:43 +07
+
+[PR #26](https://github.com/EurusDevSec/Zero-Door/pull/26), head `169413303340fc01eea8597c121ce39455892af0`, OPEN/MERGEABLE. [CI run 39458586842](https://github.com/EurusDevSec/Zero-Door/actions/runs/39458586842): 16 job SUCCESS; publish image SKIPPED đúng điều kiện PR. Job measurement trên Ubuntu/Python 3.11.9 chạy 134/134 test, E01 30/60/90/19, toàn bộ 40/40 mutant trong một lệnh chuẩn (control125/125), đối chiếu178/178. Kiểm sau commit:386file/protected20/historical48/snapshot57,0problem; GitNexus exact HEAD và content current876file, incompleteReasons rỗng. Log/JSON receipt ở scratch/zer10/{measurement-ci.log,pr-final-status.json,postcommit-package.json,postcommit-graph-status.txt}. Source/evidence đã commit không đổi; chỉ nối receipt và NOW local. Chờ Hoàng nghiệm thu + quyền merge/Linear riêng theo WORKING-AGREEMENT §4; chưa đánh Done, chưa chạy thêm lab hay model.
+
+## Kiểm đóng issue — 21/10/2026
+
+Hoàng báo đã merge sau đề nghị nghiệm thu/merge/Linear. Đọc trực tiếp GitHub GraphQL và REST: PR #26 vẫn OPEN, merged=false, auto_merge=null; head169413303340fc01eea8597c121ce39455892af0 có16SUCCESS/1SKIPPED. Package386file/protected20/historical48/snapshot57 vẫn0problem; dirty owner giữ nguyên. Codex chuẩn bị merge exact-head nhưng bộ duyệt tự động từ chối trước khi lệnh chạy: lời báo “đã merge” chưa được coi là quyền thực hiện một merge mới vào main. Không thử đường vòng, chưa thay Linear. ZER-10/38 đọc đúng workspace/team/project: In Progress, AC chưa tích; chờ Hoàng cho phép rõ “merge PR #26 và cập nhật ZER-10/ZER-38 Done”. Không lab/model hoặc thay mã. REST merge_commit_sha khi merged=false là merge preview, không coi là receipt merge.
+
+
+## Xác minh merge PR #26 — 21/10/2026
+
+Hoàng báo đã merge; GitHub REST/GraphQL xác nhận MERGED, commit `22a89db11a041faa1db797a6a9f1afee1abde647`, head đã nghiệm thu `169413303340fc01eea8597c121ce39455892af0`. Đã fetch origin/main và xác nhận merge là ancestor, cây nội dung không khác head nghiệm thu. 16 job CI SUCCESS, image publication SKIPPED đúng điều kiện PR; không chạy lại lab/model.
+
+Lệnh cập nhật ZER-38 Done/AC-01/receipt trên Linear bị duyệt tự động từ chối trước khi thực thi vì không coi lời báo “đã merge” là quyền cập nhật Linear. Không thử đường vòng; chờ Hoàng xác nhận rõ cho ZER-10 và ZER-38 sang Done. Source/evidence và dirty owner giữ nguyên.
+
+
+## Hoàn tất ZER-10 và ZER-38 — 21/10/2026
+
+Hoàng trả lời trực tiếp “có” cho đề nghị cập nhật ZER-10 và ZER-38 sang Done. Đã ghi đúng workspace zero-door/team ZER/project P-ZER-1 và đọc lại: ZER-38 Done, AC-01 tích; ZER-10 Done, AC-01–04 tích. Cả hai có receipt nghiệm thu, link PR #26, CI và permalink fix-03/runtime-01 tại merge `22a89db11a041faa1db797a6a9f1afee1abde647`. Nội dung merge khớp head đã kiểm, 16 job CI đạt.
+
+AC-01 có runtime Boutique/SQLite thật (24 mẫu, 8 pha, 66 raw); AC-02–04 được kiểm qua controlled raw/counterexample. N=0/EMPTY của runtime không phải KPI nghiên cứu formal; không đóng ZER-41/R2/G1/ZER-11/39. Không thay source, chạy lab/model hay tạo commit mới trong lượt đóng Linear. Các thay đổi riêng của Hoàng giữ nguyên; checkpoint đóng issue này chỉ nối note và thêm con trỏ NOW local.

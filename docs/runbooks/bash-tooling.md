@@ -12,6 +12,9 @@ Tên phase trong tên file giữ tương thích với runbook kỹ thuật cũ; 
 
 ## Entry point
 
+Khi chỉ bật/tắt cụm đã có để làm việc hằng ngày, dùng [profile tài nguyên local](local-resources.md):
+`bash infrastructure/scripts/local-lab-profile.sh lab` hoặc `offline`. Không chạy lại các script setup/build chỉ để mở lab.
+
 | Bash hiện hành | Chức năng | Lưu ý |
 | --- | --- | --- |
 | `bash start-demo.sh` | Kiểm tra HTTP, giữ 4 port-forward cho Nemesis, Hephaestus, Prometheus, Grafana | Lab phải được triển khai trước; giữ terminal mở, Ctrl+C dừng đúng child process của script |

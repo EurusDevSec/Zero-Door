@@ -1,0 +1,135 @@
+{
+  "at": "2026-10-28T09:35:42.616Z",
+  "issue": "ZER-46",
+  "url": "https://linear.app/zero-door/issue/ZER-46/kiem-chung-block-ip-ttl-va-benign-traffic",
+  "status": "Done",
+  "completedAt": "2026-10-28T09:34:49.647Z",
+  "ac01": true,
+  "ac02": true,
+  "authorization": "Hoang: Duyet publication va dong Done khi du gate",
+  "pr": "https://github.com/EurusDevSec/Zero-Door/pull/31",
+  "base": "26872976813c83699973d9e42235c2e985175d76",
+  "reviewedHead": "73ebeadd9dac69808ce54e0958e698d4cb1cd16b",
+  "mergedCommit": "6bf7d558d569b75af8d85ab108984d1ecd96623d",
+  "mergedAt": "2026-10-28T09:34:14Z",
+  "mergedTreeMatchesReviewedHead": true,
+  "ci": {
+    "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40664009180",
+    "successfulJobs": 18,
+    "expectedSkipped": "Build & Push Docker Images to GHCR",
+    "checks": [
+      {
+        "name": "Build & Push Docker Images to GHCR",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "name": "Build R1 images without pushing (hephaestus, ./agent-orchestrator, ./agent-orchestrator/hephaestu...",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "R2 fixture offline (hephaestus)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Guard entrypoints on production dependency pins (hephaestus)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Build R1 images without pushing (gaia, ./agent-orchestrator, ./agent-orchestrator/gaia/Dockerfile...",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Build Python Agent Orchestrator (hephaestus)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "R2 fixture offline (nemesis)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Guard entrypoints on production dependency pins (nemesis)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Build Python Agent Orchestrator (gaia)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Build R1 images without pushing (chaos-worker, ./chaos-worker, ./chaos-worker/Dockerfile, --help,...",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Build R1 images without pushing (nemesis, ./agent-orchestrator/nemesis, ./agent-orchestrator/neme...",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Kubernetes Manifests Security Scan",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Bash syntax and isolated CLI tests",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Build Python Agent Orchestrator (nemesis)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Build Go Chaos Worker",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "R1 independent measurement offline (probe, recovery evaluator, raw scorer)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Build R1 images without pushing (events, ./agent-orchestrator, ./agent-orchestrator/event_pipelin...",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "R1 agents over loopback HTTP (no Kafka, Kubernetes or LLM)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Helm Chart Lint",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "review": {
+    "verdict": "READY_NO_BLOCKING_FINDING",
+    "url": "https://github.com/EurusDevSec/Zero-Door/pull/31#issuecomment-6465423100",
+    "sourcePins": 12,
+    "acceptedCoreFiles": 7,
+    "manifestFiles": 1795,
+    "totalEvidenceBlobs": 1796,
+    "graphPdgCoverage": false,
+    "copilot": "QUOTA_UNAVAILABLE_NOT_APPROVAL"
+  },
+  "runtimeRerun": false,
+  "parentChanged": false,
+  "limits": [
+    "Boutique business NOT_MET",
+    "no whole-lab/R1/KPI/production-healing/LLM/end-to-end PASS"
+  ],
+  "primaryDirtyWorkPreserved": true
+}

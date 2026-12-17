@@ -229,3 +229,15 @@ PASS kỹ thuật, chưa nghiệm thu/publication/Done. [Báo cáo, mục 9](R:/
 Hoàng trả lời “được” cho đề nghị nghiệm thu gói ZER-34/ZER-6, commit/push nhánh zer-34-lab-acceptance và cập nhật hai issue thành Done. Kết quả review kỹ thuật và giới hạn trong báo cáo mục 9 được chấp nhận; không cần thử lại bootstrap hoặc kiểm nội dung dữ liệu ngoài lab. Phạm vi publication: docs/evidence/ZER-34/claude-review.md (SHA-256 d7e758476c7567ff5229f6c7a3d97751cda3c819ade2f979c65cb0ee68dd5a0c) và ghi chú local-lab.md này. NOW chỉ cập nhật checkpoint, không gộp dirty quy ước/README/AGENTS/WORKFLOW/WORKING-AGREEMENT.
 
 Báo cáo tài liệu được chia sẻ tại repository GitHub hiện có trong quyền vừa cấp; AC-06 chỉ được checked sau khi push và kiểm artifact remote. Gói này không sửa source/runtime, nên không có PR/CI/merge mới cần chạy; mã lab đã có review/verification/merge ZER-35 (PR #19), còn nghiệm thu ZER-6 dựa vào đối chiếu tích hợp trong báo cáo. Quyền này không chốt G0 hoặc các issue R0 khác, không cho phép gọi LLM/chi phí.
+
+
+### Codex — sửa tài nguyên local theo yêu cầu Hoàng — 26/10/2026
+
+Hoàng yêu cầu khắc phục CPU/RAM sau chẩn đoán chỉ đọc. Gói vận hành đã chạy, chưa commit/push/Linear; không thay nghiệm thu R0/R1/R2 hoặc code ZER-42. [Báo cáo](../../../evidence/local-resource-repair/README.md), [hướng dẫn bật/tắt](../../../runbooks/local-resources.md).
+
+Đã thay shared Hephaestus legacy bằng image RT2 có source khớp HEAD 7db9d9f, trả Boutique 9×1, pause bốn shared agent, thêm profile lab/measurement/offline và ngân sách kubelet chia đúng VM 4 vCPU/7GB. Hai node Ready; ba PVC UID/volume giữ nguyên; stop/start và một checkout đạt; 15 mẫu khoảng 10 phút không tăng restart, container RAM 3.0–3.2GiB. Host vẫn 93–95% khi lab chạy với cache WSL; không gọi đó là đã giảm RAM host. Cuối lượt đã stop lab rồi restart Docker Desktop khi không có container/distro khác chạy: host77%, trống3.586GiB. Hiện cả ba container k3d stopped, restart=no; Docker Desktop vẫn hoạt động. Muốn mở lại dùng bash infrastructure/scripts/local-lab-profile.sh lab; không chạy setup/build chỉ để mở cụm. Không auto-bật shared actors; runtime tiếp theo theo runbook của issue.
+
+
+### Cập nhật cuối sửa tài nguyên — 26/10/2026
+
+Hoàng xác nhận lần start17:40 là tự bấm Start, không phải policy hỏng/GitNexus tự bật. Sau đó chốt “Cho phép6GB và restart để kiểm lại”. Đã backup .wslconfig, đổi6GB/4CPU/swap2GB và kiểm runtime. Reservation cuối server4Gi/3000m, agent3Gi/1500m; giữ scheduler allocatable3.5CPU/~4.58GiB nhưng bỏ parent-pod cap bị chia nhỏ bằng enforce-node-allocatable=none; pod limits vàVM cap giữ nguyên. Lượt cuối checkout đạt,11 test biên đạt, không tăng restart; CPU/memory/I/O PSI avg60 cuối~2.04/0.21/2.03%. Lab hiện **đang chạy**, không còn là checkpoint offline trước đó. Ba PVC UID/volume như lúc đầu. HostRAM vẫn cao khi có thêm Chrome/Zalo; không coi77% offline là bằng chứngRAM full-stack. Chi tiết các pha/timeout/giới hạn ở báo cáo đã dẫn. GitNexusrefresh có timeout và đã hủy đúng câyowned, graph chưa xác minh mới. Không publication/Linear và không sửa nguồn ZER-42.

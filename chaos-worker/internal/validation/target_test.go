@@ -1,6 +1,41 @@
 package validation
 
-import "testing"
+import (
+	"encoding/json"
+	"os"
+	"testing"
+)
+
+// TestHTTPRouteCanonicalizationParity drives ValidateHTTPRoute from the shared fixture that the Python mirror
+// (tests/test_http_route.py) asserts against, so a canonicalization drift between the two languages fails here.
+func TestHTTPRouteCanonicalizationParity(t *testing.T) {
+	raw, err := os.ReadFile("../../../tests/fixtures/zer43/http-route-cases.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var cases struct {
+		Canonical string   `json:"canonical"`
+		Accept    []string `json:"accept"`
+		Reject    []string `json:"reject"`
+	}
+	if err = json.Unmarshal(raw, &cases); err != nil {
+		t.Fatal(err)
+	}
+	if cases.Canonical != "http://traefik.kube-system.svc.cluster.local/" || len(cases.Accept) == 0 || len(cases.Reject) == 0 {
+		t.Fatal("fixture shape", cases.Canonical)
+	}
+	for _, in := range cases.Accept {
+		got, err := ValidateHTTPRoute(in)
+		if err != nil || got != cases.Canonical {
+			t.Fatal("route rejected or not canonical", in, got, err)
+		}
+	}
+	for _, in := range cases.Reject {
+		if _, err := ValidateHTTPRoute(in); err == nil {
+			t.Fatal("route admitted", in)
+		}
+	}
+}
 
 func TestExactTargetAndDerivedURL(t *testing.T) {
 	v := New([]string{"target-app", "monitoring"})

@@ -50,3 +50,8 @@ Hoàng giao chốt ZER17 và làm riêng ZER16. AC01 sống đã đọc cùng pr
 [Evidence và AC map](../../../evidence/ZER-16/README.md):14state+24containment trên mỗi productionpin, 12recovery+37scorer+6CIguard=131lượt đạt; packaged import simulation đạt, chưa Dockerbuild. Replay45hash-verified raw09inputs phân biệt API-only/completion/restart và giữ Boutique false/noformalrecovery. APIack chỉ cận trên từ raw0116, derived assessment không là event lịch sử/KPI. Review độc lập READY trên5sourcehash; Bandit high/high không finding. GitNexus incomplete/FTSmissing/oldprimary index, không graph/PDGcoverage.
 
 Kết luận READY_FOR_PUBLICATION_REVIEW ở mức component, chưa commit/push/remoteCI/merge/Hoàngacceptance/Done. [Gói publication](../../../evidence/ZER-16/publication-package.md) đã cụ thể; cần quyền riêng vì quyềnZER46 đã dùng. Không thêm runtime hoặc mởZER18. BoutiqueNOT_MET, production/LLM/end-to-end/KPI và gateR3 chưaPASS.
+
+
+### ZER-16 — publication/owner acceptance đã khép — 28/10/2026
+
+PR32 merge 2f489e61c38a33c2d5cce03580e0462df84dd206 lúc2026-10-28T10:28:37Z; headreviewb60cc55/tree khớp,18CIjobs đạt. Review độc lập đã kiểm5sourcehash/20evidenceblobs/26pathscope/proposalhash, no blocker; Copilot quota unavailable không được tính approval. Hoàng duyệt publication và Done khi đủ gate, Linear đã read-back Done tại2026-10-28T10:29:25.198Z/AC01checked. [Receipt](../../../evidence/ZER-16/publication.json) và [ACmap](../../../evidence/ZER-16/README.md) giữ source/offline component acceptance, raw09 replay không là historical events. Không thêm lab/deployment; originalwriter/fixture/raw09, dirtyZER17/primaryR giữ nguyên. Production observer/consumer/LLM/end-to-end/KPI/G3 khôngPASS/BoutiqueNOT_MET. ZER18 và gateR3 chưa khép, không tự bắt đầu issue tiếp theo.

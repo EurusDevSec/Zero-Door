@@ -1,0 +1,10 @@
+{
+  "reviewer": "/root/zer50_review",
+  "verdict": "ONE_SAME_HEAD_FAILED_JOB_RERUN_JUSTIFIED",
+  "product_change": false,
+  "confirmed_failure": "test_dashboard_baseline_runtime.py:502 controller-claim assertion only; nemesis cancelled by fail-fast",
+  "source_parity": "test/runtime/evaluator/workflow/locks identical to base a917843 and prior CI-passing PR37 ac76128",
+  "hypothesis": "existing fake-time timing boundary consistent with source; exact root cause not proven because raw trial timestamps absent",
+  "rerun_limit": 1,
+  "repeat_failure": "stop retry; obtain raw timestamps and fix confirmed blocker without weakening guard"
+}

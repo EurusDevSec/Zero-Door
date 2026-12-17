@@ -1,0 +1,37 @@
+{
+  "_comment": "ZER-43 monitored HTTP-load route canonicalization vectors. Single source of truth asserted by both chaos-worker/internal/validation (Go ValidateHTTPRoute) and tests/test_http_route.py (Python http_route_valid), so any cross-language drift fails a test rather than admitting a mismatch. The only accepted route is the monitored Traefik ingress root; every other authority, port, path, scheme or encoding is refused.",
+  "canonical": "http://traefik.kube-system.svc.cluster.local/",
+  "accept": [
+    "http://traefik.kube-system.svc.cluster.local/",
+    "http://traefik.kube-system.svc.cluster.local",
+    "http://traefik.kube-system.svc.cluster.local:80/",
+    "http://traefik.kube-system.svc.cluster.local:80"
+  ],
+  "reject": [
+    "",
+    "https://traefik.kube-system.svc.cluster.local/",
+    "http://traefik.kube-system.svc.cluster.local:8080/",
+    "http://traefik.kube-system.svc.cluster.local:/",
+    "http://traefik.kube-system.svc.cluster.local/admin",
+    "http://traefik.kube-system.svc.cluster.local:80/admin",
+    "http://traefik.kube-system.svc.cluster.local/?x=1",
+    "http://traefik.kube-system.svc.cluster.local/?",
+    "http://traefik.kube-system.svc.cluster.local/#x",
+    "http://traefik.kube-system.svc.cluster.local/%2f",
+    "http://traefik.kube-system.svc.cluster.local@outside.invalid/",
+    "http://user:pass@traefik.kube-system.svc.cluster.local/",
+    "http://traefik.kube-system.svc.cluster.local.outside.invalid/",
+    "http://outside.invalid/.kube-system.svc.cluster.local",
+    "http://TRAEFIK.kube-system.svc.cluster.local/",
+    "http://frontend.target-app.svc.cluster.local/",
+    "http://zer41-private-ingress.zd-sqli-lab.svc.cluster.local:8000/fixture/catalog/search",
+    "http://traefik.kube-system.svc.cluster.local\\@outside.invalid/",
+    "http://127.0.0.1/",
+    "http://[::1]/",
+    "http://traefik.kube-system.svc.cluster.local/ ",
+    "\u0000http://traefik.kube-system.svc.cluster.local/",
+    "\u000bhttp://traefik.kube-system.svc.cluster.local/",
+    "\u001fhttp://traefik.kube-system.svc.cluster.local/",
+    "http://traefik.kube-system.svc.cluster.local/"
+  ]
+}

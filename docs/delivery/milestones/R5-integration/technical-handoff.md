@@ -188,3 +188,11 @@ Báo kết quả theo từng AC. Ghi phát hiện chặn nghiệm thu cùng đư
 | Log 57 test ngoại tuyến | `cf19a0b7eac6958f052a502c6f4990e4de2b83b175189d28222de120d512f5f1` |
 
 Log 57 test: `scratch/zer25-work/r5-final-candidate-offline.log`. Bản lưu: `local-evidence/ZER-55/`. Biên bản phát lại ghi 20 tệp kiểm checksum và 9.968 thành viên ZIP, PASS trên Python 3.11.9.
+
+## Nghiệm thu tích hợp R5 — 11/11/2026
+
+Hoàng nghiệm thu R5. PR #44 đã merge vào main tại `4da12036b2f4dbf705c523951c6835244adf6c71` với đúng 11 tệp. CI sau merge đạt 19/19 job. Đã đọc lại ZER-25 và ZER-55 ở Done, milestone R5 100% với kết luận G5 PASS trong phạm vi SQLi-only.
+
+57/57 kiểm tra hồi quy ngoại tuyến đạt theo biên bản đã review. Bản lưu riêng trên laptop đã kiểm khôi phục bằng Python 3.11.9. Replay khớp 12 ca pilot, 40 dòng legacy và 0 ca formal. Hồ sơ giữ 7 lượt dừng và các kết quả UNKNOWN. Có bằng chứng dựng fixture, worker và Nemesis từ nguồn đã đối chiếu. Chưa xác minh tái tạo đúng ba image lịch sử của pilot. Hồ sơ giữ kết luận PARTIAL_REBUILD_VERIFICATION theo phạm vi nghiệm thu R5. Protocol ZER-53 giữ SHA-256 `c9a6950de02a0d7e33417194da82afef317ee69a3e429e06653cc844b81ecfd8`. Thực nghiệm chính thức giữ FORMAL_HOLD.
+
+[PR #44](https://github.com/EurusDevSec/Zero-Door/pull/44) · [CI main 19/19](https://github.com/EurusDevSec/Zero-Door/actions/runs/42986709464) · [Hồ sơ R5](https://github.com/EurusDevSec/Zero-Door/blob/4da12036b2f4dbf705c523951c6835244adf6c71/docs/evidence/ZER-25/README.md) · [ZER-25](https://linear.app/zero-door/issue/ZER-25/chot-ky-thuat-va-luu-ho-so-r5) · [ZER-55](https://linear.app/zero-door/issue/ZER-55/djong-bang-ban-dung-runbook-va-dataset-manifest)

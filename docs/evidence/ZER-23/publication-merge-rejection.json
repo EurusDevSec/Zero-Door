@@ -1,0 +1,10 @@
+{
+  "issue": "ZER-23",
+  "pr": "https://github.com/EurusDevSec/Zero-Door/pull/40",
+  "head": "6012a945abfad320f96ce46ba31fe371129ade5f",
+  "action": "merge PR40 into main after CI/review gates",
+  "executed": false,
+  "layer": "automatic approval review",
+  "reason": "Merging PR40 into the default main branch is a consequential repository mutation, and the user authorized completing ZER-23 but did not explicitly authorize this merge; project instructions also separate merge/owner acceptance from routine issue work.",
+  "next": "Explicit combined owner result acceptance/merge/Linear closure approval; no workaround or repeated merge attempt."
+}

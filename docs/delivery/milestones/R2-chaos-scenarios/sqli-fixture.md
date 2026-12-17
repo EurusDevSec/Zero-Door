@@ -245,6 +245,11 @@ Phê duyệt trực tiếp: “Nghiệm thu và cho phép chốt ZER-41 khi CI �
 Publication thêm .gitattributes với pattern chỉ ZER-41, theo quy ước ZER-9/10 hiện có: giữ nguyên byte source đã build và raw evidence/checksum; whitespace trong output gốc được giữ, không sửa lịch sử để làm sạch diff.
 
 
+### Chốt ZER-41 — Git/Linear verified — 22/10/2026
+
+Hoàng đã nghiệm thu private profile. PR #29 https://github.com/EurusDevSec/Zero-Door/pull/29 merge lúc 11:18:38Z sau 18 job CI SUCCESS; job GHCR push-only SKIPPED đúng cấu hình. Main commit ab1003bd3bbba5684fccd34dfe6e9d68c0fe898f khớp toàn gói head 7db9d9f và ba hash app/Dockerfile/seed đã chạy runtime; 222 checksum runtime nguyên byte trong Git. Linear ZER-41 AC-01 checked, Done lúc 11:19:22Z, có comment nghiệm thu và link PR/evidence. ZER-13 và ZER-42 không đổi (đều In Progress theo readback hiện tại). Không thêm lab/model. Dirty ngoài gói giữ nguyên. Receipt publication chi tiết lưu scratch/zer13/codex-completion/publication-receipt.json; receipt chia sẻ bền ở comment Linear và PR. Bản nối checkpoint này để local, không tạo vòng publication tài liệu riêng.
+
+
 ## Gói tiếp theo cho Claude — ZER-42 và tích hợp ZER-13 AC-03/04 — 22/10/2026
 
 ### Kết quả và ranh giới
@@ -425,3 +430,47 @@ literal sensitive environment value. Thêm .gitattributes chỉ scope ZER-42 đ�
 
 Gates còn thực hiện: commit/push → PR/CI Linux/race → merge read-back → nghiệm thu và ZER-42 Done trên
 Linear Zero Door. ZER-13 đối chiếu AC-01..04 riêng; chưa suy Done từ con. Không chạy thêm lab.
+
+## Chốt ZER-42 — Git/CI/Linear read-back — 27/10/2026
+
+Hoàng cấp quyền publication và nghiệm thu cuối qua yêu cầu trực tiếp ở ZD2-CODEX. Commit
+`9567830020954bf3f30fd5a74240747be0c8ec1c` trên nhánh `zer-42-bounded-sqli`; [PR #30](https://github.com/EurusDevSec/Zero-Door/pull/30)
+merge main `26872976813c83699973d9e42235c2e985175d76` lúc 17:56:12 Asia/Saigon. [CI run](https://github.com/EurusDevSec/Zero-Door/actions/runs/40491129375)
+18 SUCCESS + GHCR push-only SKIPPED đúng điều kiện PR, gồm race/Go bridge/production pins/image/SAST.
+
+Read-back merge tree khớp chính xác head đã review và 160 artifact gốc nguyên byte trong commit main.
+Review Claude toàn gói và ZD2-CODEX delta cuối không có finding chặn; Copilot không review do quota, không tính
+là approval. Giữ limitation GitNexus chưa fresh, actor imageID/PodIP snapshot và signing keys không được lưu;
+formal safe/benign UNKNOWN_EFFECT không bị nâng thành NO_EFFECT/KPI. Cleanup receipt CLEAN còn nguyên.
+
+Đã tạo comment nghiệm thu `e588b5fd-9604-4830-9c9f-7821a85f02a1`, check đúng AC-01 và chuyển riêng ZER-42 Done;
+read-back đúng workspace/project/team và completedAt 10:57:34Z (17:57:34 +07). ZER-13 giữ In Progress sau
+đối chiếu AC-01/02 từ ZER-41, AC-03/04 từ ZER-42; không suy Done từ con. Không mở vector/lab mới.
+Dirty ngoài allowlist nguyên hash, staging rỗng. Receipt cuối ở `docs/evidence/ZER-42/publication.json`;
+checkpoint/handoff này giữ local, receipt bền trên PR/Linear/main, không tạo thêm vòng commit tài liệu.
+
+## Nghiệm thu tích hợp ZER-13 — 27/10/2026
+
+Hoàng yêu cầu thực hiện đối chiếu đủ bốn AC và chốt issue cha khi đạt. Live Linear đọc lại:
+**ZER-13 Done**, completedAt **2026-10-27T11:42:20.046Z** (18:42:20 Asia/Saigon), cả AC-01…AC-04 checked.
+[Issue và bảng đối chiếu nghiệm thu](https://linear.app/zero-door/issue/ZER-13/fixture-va-executor-sql-injection);
+comment `daf453ff-c6a9-4f5e-8ea0-4c155177b024` chứa từng AC, link revision và giới hạn.
+
+- AC-01: thiết kế fixture catalog/SQLite/dữ liệu giả/safe-vulnerable/IP và liên hệ Boutique đã được triển khai, review và chấp nhận trong private profile ZER-41.
+- AC-02: PR #29/main `ab1003bd`; imageID, 48 request/48 joins, CRUD ownership/delete, ES sentinels, trusted IP/anti-spoof và restore đã nghiệm thu.
+- AC-03: PR #30/main `26872976`; 4 bounded commands/results, template invalid bị từ chối, admission/parity/budget/cancel/replay; 26/26 test mỗi pin theo retest độc lập.
+- AC-04: 12 request join độc lập; safe disclosure 0 so với vulnerable đúng 3 restricted SKU giả; benign hai profile cùng 2 public row; 4 source controls, distinct PodIP và chống giả XFF. So sánh trước/sau theo profile; không suy thành healing.
+
+Lượt này kiểm lại GitHub: PR #29/#30 merged, mỗi PR CI 18 SUCCESS + 1 GHCR push-only SKIPPED.
+Evidence/runbook khớp merged `26872976813c83699973d9e42235c2e985175d76`; tree giống head
+`9567830020954bf3f30fd5a74240747be0c8ec1c`. Read-only checker PASS: original160/source7/exports4/joins12/controls4/CLEAN.
+Live prerequisite ZER-6/9/12 và children ZER-41/42 đều Done.
+
+Cleanup là receipt lịch sử đã lưu 27/10 17:17:34: namespace/topic owned vắng, deployment/PVC3 bảo toàn.
+Lượt đóng cha không chạy lab, phát request, đổi source, payload, workload, model/cloud hoặc publication Git.
+Scope đã ghi trước khi sửa tại `scratch/zer13/acceptance/intake.json`; HEAD/dirty giữ nguyên ngoài append note,
+prepend NOW và scratch. Bàn giao phiên này ở local; bảng nghiệm thu bền vững đã đăng Linear.
+
+Giữ private profile; stock shared-controller Ingress chưa runtime. H vẫn 1 CONFIRMED/3 UNKNOWN_EFFECT,
+thiếu actor final imageID/PodIP/key và UNKNOWN clock như receipt. Không suy KPI/NO_EFFECT/containment/AI/uptime/lỗ hổng Boutique.
+**R2/G2 chưa đóng**; bước ưu tiên tiếp theo là chuẩn bị ZER-14 và các sub-issue, sau đó ZER-15; chưa cấp thêm quyền runtime.

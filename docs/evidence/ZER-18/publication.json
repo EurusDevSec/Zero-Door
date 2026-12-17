@@ -1,0 +1,242 @@
+{
+  "at": "2026-10-28T12:42:55.067655+00:00",
+  "issue": "ZER-18",
+  "status": "DONE_COMPONENT_ACCEPTED",
+  "url": "https://linear.app/zero-door/issue/ZER-18/consumer-retry-va-restart-cho-djuong-sqli",
+  "linear_completed_at": "2026-10-28T12:42:16.754Z",
+  "pr": "https://github.com/EurusDevSec/Zero-Door/pull/33",
+  "head": "0b72eddff03e86fea0d19ac593da34c59479aaaa",
+  "merge": "33001a34e4e0283fee4c2b710ab3abb4a4bd0a94",
+  "mergedAt": "2026-10-28T12:41:47Z",
+  "merge_tree_matches_reviewed_head": true,
+  "review": {
+    "verdict": "READY",
+    "url": "https://github.com/EurusDevSec/Zero-Door/pull/33#issuecomment-6469098431",
+    "kind": "INDEPENDENT_AGENT_NOT_HUMAN_APPROVAL"
+  },
+  "ci": {
+    "run": 40688660064,
+    "url": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40688660064",
+    "success": 18,
+    "expected_skip": "Build & Push Docker Images to GHCR",
+    "checks": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T12:33:52Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40688660064/job/122817518340",
+        "name": "Bash syntax and isolated CLI tests",
+        "startedAt": "2026-10-28T12:32:39Z",
+        "status": "COMPLETED",
+        "workflowName": "Zero Door CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T12:41:24Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40688660064/job/122817518740",
+        "name": "R1 independent measurement offline (probe, recovery evaluator, raw scorer)",
+        "startedAt": "2026-10-28T12:32:39Z",
+        "status": "COMPLETED",
+        "workflowName": "Zero Door CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T12:35:42Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40688660064/job/122817518805",
+        "name": "R1 agents over loopback HTTP (no Kafka, Kubernetes or LLM)",
+        "startedAt": "2026-10-28T12:32:39Z",
+        "status": "COMPLETED",
+        "workflowName": "Zero Door CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T12:35:38Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40688660064/job/122817518707",
+        "name": "Guard entrypoints on production dependency pins (nemesis)",
+        "startedAt": "2026-10-28T12:32:39Z",
+        "status": "COMPLETED",
+        "workflowName": "Zero Door CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T12:35:59Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40688660064/job/122817518919",
+        "name": "Guard entrypoints on production dependency pins (hephaestus)",
+        "startedAt": "2026-10-28T12:32:39Z",
+        "status": "COMPLETED",
+        "workflowName": "Zero Door CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T12:33:53Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40688660064/job/122817518659",
+        "name": "R2 fixture offline (nemesis)",
+        "startedAt": "2026-10-28T12:32:39Z",
+        "status": "COMPLETED",
+        "workflowName": "Zero Door CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T12:33:46Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40688660064/job/122817518700",
+        "name": "R2 fixture offline (hephaestus)",
+        "startedAt": "2026-10-28T12:32:39Z",
+        "status": "COMPLETED",
+        "workflowName": "Zero Door CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T12:34:13Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40688660064/job/122817518903",
+        "name": "Build R1 images without pushing (chaos-worker, ./chaos-worker, ./chaos-worker/Dockerfile, --help,...",
+        "startedAt": "2026-10-28T12:32:39Z",
+        "status": "COMPLETED",
+        "workflowName": "Zero Door CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T12:33:12Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40688660064/job/122817518725",
+        "name": "Build R1 images without pushing (nemesis, ./agent-orchestrator/nemesis, ./agent-orchestrator/neme...",
+        "startedAt": "2026-10-28T12:32:39Z",
+        "status": "COMPLETED",
+        "workflowName": "Zero Door CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T12:33:00Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40688660064/job/122817518852",
+        "name": "Build R1 images without pushing (events, ./agent-orchestrator, ./agent-orchestrator/event_pipelin...",
+        "startedAt": "2026-10-28T12:32:39Z",
+        "status": "COMPLETED",
+        "workflowName": "Zero Door CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T12:33:12Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40688660064/job/122817518745",
+        "name": "Build R1 images without pushing (gaia, ./agent-orchestrator, ./agent-orchestrator/gaia/Dockerfile...",
+        "startedAt": "2026-10-28T12:32:39Z",
+        "status": "COMPLETED",
+        "workflowName": "Zero Door CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T12:33:27Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40688660064/job/122817518860",
+        "name": "Build R1 images without pushing (hephaestus, ./agent-orchestrator, ./agent-orchestrator/hephaestu...",
+        "startedAt": "2026-10-28T12:32:39Z",
+        "status": "COMPLETED",
+        "workflowName": "Zero Door CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T12:32:59Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40688660064/job/122817518572",
+        "name": "Helm Chart Lint",
+        "startedAt": "2026-10-28T12:32:39Z",
+        "status": "COMPLETED",
+        "workflowName": "Zero Door CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T12:33:02Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40688660064/job/122817518788",
+        "name": "Build Python Agent Orchestrator (gaia)",
+        "startedAt": "2026-10-28T12:32:39Z",
+        "status": "COMPLETED",
+        "workflowName": "Zero Door CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T12:33:03Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40688660064/job/122817518817",
+        "name": "Build Python Agent Orchestrator (nemesis)",
+        "startedAt": "2026-10-28T12:32:39Z",
+        "status": "COMPLETED",
+        "workflowName": "Zero Door CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T12:33:05Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40688660064/job/122817518791",
+        "name": "Build Python Agent Orchestrator (hephaestus)",
+        "startedAt": "2026-10-28T12:32:39Z",
+        "status": "COMPLETED",
+        "workflowName": "Zero Door CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T12:34:20Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40688660064/job/122817518846",
+        "name": "Build Go Chaos Worker",
+        "startedAt": "2026-10-28T12:32:39Z",
+        "status": "COMPLETED",
+        "workflowName": "Zero Door CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T12:32:55Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40688660064/job/122817518767",
+        "name": "Kubernetes Manifests Security Scan",
+        "startedAt": "2026-10-28T12:32:39Z",
+        "status": "COMPLETED",
+        "workflowName": "Zero Door CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-28T12:35:59Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/EurusDevSec/Zero-Door/actions/runs/40688660064/job/122819133638",
+        "name": "Build & Push Docker Images to GHCR",
+        "startedAt": "2026-10-28T12:36:00Z",
+        "status": "COMPLETED",
+        "workflowName": "Zero Door CI"
+      }
+    ],
+    "linux_go_race": "PASS within Build Go Chaos Worker",
+    "local_cgo_limitation_resolved_by_linux_ci": true
+  },
+  "initial_failed_ci": {
+    "run": 40680244467,
+    "head": "c676c7a3763a6770f60f138419adedb44a0d04e4",
+    "two_failed_jobs": [
+      122788841416,
+      122788841558
+    ],
+    "resolution": "Reviewed direct caller migration in0b72edd; failures retained."
+  },
+  "owner_reply": "Duyệt publication ZER-18 và nghiệm thu component khi đủ gate",
+  "accepted": [
+    "AC01 component consumer/ack/dedup/cooldown/bounded retry",
+    "AC03 component process/ledger restart and truthful missing telemetry"
+  ],
+  "not_accepted": [
+    "SupplementalAC02",
+    "deployedPVC/broker/Podreplacement",
+    "Boutique/recovery/KPI/end-to-end/G3"
+  ],
+  "python_test_runs": 171,
+  "source_pins": 14,
+  "outside_scope_files_unchanged": 5412,
+  "primary_head_status_unchanged": true,
+  "new_lab_deploy_model_runs": 0,
+  "closing_ledger": "Local post-merge receipt; committed package remains the pre-merge checkpoint. Linear and PR contain final public outcome."
+}

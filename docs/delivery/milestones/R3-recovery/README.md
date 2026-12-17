@@ -1,4 +1,12 @@
+## G3 — đối chiếu hoàn tất, chưa đủ bằng chứng tích hợp — 28/10/2026
+
+[Ma trận và kết luận](../../../evidence/R3-G3/README.md): ZER-16/17/18 giữ Done trong scope component được chấp nhận. 1.845 artifact và31 source pin tại đúng merge khớp. Consumer hiện chỉ ghi proposal, executor vẫn tắt; chưa có proof tới containment/state/probe cùng execution. **G3 NOT_VERIFIED**, không lặp fixture hoặc mở issue mới. Phần nối action đã có ở ZER-50, pipeline ở ZER-23; chưa thực thi. SQLi-only theo SCOPE primary28/10 giữ nguyên; scale/HPA/rollback là bổ sung chưa đạt. Gate nguồn bên dưới và mô tả Linear còn phạm vi lịch sử; progress100% không là acceptance. Không tự sửa Linear/AC hoặc coi G3 PASS.
+
 # Milestone R3 — Phục hồi và block IP
+
+## Scope28/10 — containment SQLi
+
+Theo [SCOPE](../../SCOPE.md), giữ block IP/TTL/gỡ chặn/benign ZER-17/46, state và probe độc lập ZER-16, bounded consumer/retry/restart/missing ZER-18. Scale/HPA/multi-replica/PodKill và bad-release rollback ZER-47 chuyển bổ sung. G3 hiện hành cần bằng chứng đúng toàn bộ phần còn giữ; API_ACCEPTED không là RECOVERY_VERIFIED. Gate tổng nguồn bên dưới là lịch sử, không được báo đã đạt.
 
 [Tổng quan](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/README.md) · [Checkpoint](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/NOW.md)
 

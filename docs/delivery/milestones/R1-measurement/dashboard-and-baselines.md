@@ -343,3 +343,12 @@ RT1 vẫn nguyên, gồm controller recovery 39,997 s, HPA no-effect/quota, PROB
 ## Publication được duyệt — ZER-11/39 — 22/10/2026
 
 Hoàng cho phép commit/push và mở PR qua call_4e706a19074148bbb3082807c6248004; chưa cho merge hoặc đổi Linear. Nhánh zer-11-dashboard-baselines được tạo từ origin/main 22a89db, tree trùng baseline 1694133 của evidence. Chỉ stage allowlist gói này; giữ chín file dirty ngoài phạm vi. Evidence được đặt -text riêng để blob Git giữ đúng byte/hash, kể cả CRLF; whitespace trong CLI log/capture/unified diff được giữ theo precedent ZER-9/10. Credential pattern scan bao gồm ZIP lồng nhau đạt; không publication bundle private hoặc scratch. Kế tiếp PR/CI từ xa; chưa Done/G1.
+
+
+## Nghiệm thu và cập nhật Linear — ZER-11/39 — 22/10/2026
+
+Hoàng báo đã merge, rồi nghiệm thu và cho phép cập nhật Done qua call_18825a23733c4666a2b91dcdff853bb3. Đọc GitHub: [PR #27](https://github.com/EurusDevSec/Zero-Door/pull/27) MERGED lúc 09:09:35 giờ Việt Nam, main 5d55ac35f0e3aefb6147536747e593a1965df921, tree trùng bản kiểm 7d095fd; 16 job CI đạt. Đọc live Linear Zero Door sau ghi: ZER-11 và ZER-39 Done, AC đã tick và có receipt/link report theo revision merge. Không đổi ngày, assignee, relations hoặc milestone metadata.
+
+R1 hiện không còn issue mở (8/8 Done theo read-back), nhưng chưa tự kết luận G1 PASS. Bước kế đối chiếu gate tích hợp từ evidence ZER-9/10/12 và RT1/RT2, giữ giới hạn HPA no-effect, AI disabled/scripted BM và các missing/failure. Không chuyển sang R2 chỉ từ số issue Done. Không chạy lại lab hoặc model trong lượt xác nhận merge này.
+
+Đây là checkpoint local sau publication; code/evidence đã nằm trên main. Giữ toàn bộ dirty ngoài gói; không tạo PR chỉ để lặp metadata GitHub/Linear.

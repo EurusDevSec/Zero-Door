@@ -1,3 +1,7 @@
+# ZER-20 — publication và nghiệm thu hoàn tất — 30/10/2026
+
+[PR #38](https://github.com/EurusDevSec/Zero-Door/pull/38) merge a593885e15dc474b83590c4dcf1b214395492fcf lúc 2026-10-29T17:12:35Z; [CI](https://github.com/EurusDevSec/Zero-Door/actions/runs/40917071733)18/18 validation jobs PASS trên head 26d8c2926fc4042111d3823a8c0b148216b110fb; review cuối APPROVE. Hoàng đã chấp nhận kết quả cha; Linear Zero Door đọc lại Done. [Receipt đóng phiên](publication.json) ghi checkpoint sau merge. Không sửa product hoặc chạy thêm model/lab; 38dirtyhash và2dirtysuffix cũ bảo toàn. Chỉ nghiệm thu chức năng ZER-20, không suy thành integrated SQLi/G3/G4/H/KPI. CI attempt1 có một assertion baseline cũ thất bại và một job bị fail-fast hủy; đã lưu nguyên kết quả, chạy lại failed jobs đúng một lần trên cùng commit và kiểm final PASS trước merge. Không sửa/nới assertion. Các checkpoint bên dưới là lịch sử.
+
 # ZER-20 — ready for parent functional acceptance
 
 29/10/2026, Asia/Saigon. Base a917843ff38e6a207539d98c9ba46e4f7f688eaa, branch zer-20-gaia-hephaestus-acceptance. [Scope and dirty baseline](scope.json).

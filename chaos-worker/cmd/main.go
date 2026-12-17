@@ -13,6 +13,7 @@ import (
 	"github.com/eurusdevsec/zero-door/chaos-worker/internal/config"
 	"github.com/eurusdevsec/zero-door/chaos-worker/internal/guard"
 	kafkaclient "github.com/eurusdevsec/zero-door/chaos-worker/internal/kafka"
+	"github.com/eurusdevsec/zero-door/chaos-worker/internal/validation"
 	"k8s.io/client-go/kubernetes"
 	"k8s.io/client-go/rest"
 	"k8s.io/client-go/tools/clientcmd"
@@ -66,6 +67,16 @@ func runWithContext(ctx context.Context) int {
 			return 1
 		}
 	}
+	// The L7 HTTP-load executor is pinned to the one monitored ingress route only when the opt-in capability is
+	// enabled; otherwise it stays empty and the executor refuses any ingress-routed command (ZER-43).
+	var httpRoute string
+	if policy.HTTPRoute != nil && policy.HTTPRoute.Enabled {
+		httpRoute, err = validation.ValidateHTTPRoute(policy.HTTPRoute.Endpoint)
+		if err != nil {
+			slog.Error("HTTP route capability enabled with an invalid monitored ingress endpoint", "error", err)
+			return 1
+		}
+	}
 	key, err := guard.LoadKey(cfg.SignerFile)
 	if err != nil {
 		slog.Error("Signer configuration unavailable")
@@ -106,6 +117,7 @@ func runWithContext(ctx context.Context) int {
 			MaxRPS:         policy.RPS,
 			MaxRequests:    policy.RPS * policy.MaxDurationSec,
 			GlobalMaxSec:   policy.MaxDurationSec,
+			ApprovedRoute:  httpRoute,
 		},
 		"CPU_STRESS": &attack.CPUStressExecutor{
 			KubeClient:   kubeClient,

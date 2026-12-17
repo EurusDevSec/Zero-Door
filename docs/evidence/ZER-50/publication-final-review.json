@@ -1,0 +1,17 @@
+{
+  "verdict": "APPROVE",
+  "head": "ac76128a0522120c0f74e629d39b85d1d48f7d47",
+  "reviewer": "zer50_review",
+  "scope": "Exact final commit and package; reuses independently accepted source/runner/raw review",
+  "findings": [],
+  "checked": {
+    "committed_paths": 397,
+    "artifact_hashes": 389,
+    "executed_snapshots": 78,
+    "unrelated_dirty_hashes": 31,
+    "notes": "owned prefixes plus original base only",
+    "index": "empty"
+  },
+  "graph_limit": "stale incomplete index; no graph coverage claimed",
+  "ci": "separate gate before merge"
+}

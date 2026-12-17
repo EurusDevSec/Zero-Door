@@ -57,3 +57,7 @@ Amendment trước sửa: thêm verify-event-actors.py và test_event_actor_veri
 ### CI publication correction — 2026-10-28T12:31:55.221030+00:00
 
 PR33 firstheadc676c7a failed2jobs sharing test_dashboard_modes caller missing mandatory statepath andoldone-tick hook; one matrixjobcanceled. Scope amendedbeforeedit with test_dashboard_modes.py,test_dashboard_mode_runtime.py,r1_mode_runtime.py. Migratedcallers/bundle and requiredDockerCOPYmodules; keptallassertions,main/guardsunchanged.22additional localtests passed,171total. See docs/evidence/ZER-18/ci-fix.md. RemoteCI/review/merge stillrequired; noDone/lab/G3claim.
+
+### Publication and owner acceptance — 2026-10-28T12:42:55.067655+00:00
+
+PR33 merged 33001a34e4e0283fee4c2b710ab3abb4a4bd0a94 fromreviewedhead0b72edd,18CI jobsPASS inclLinuxrace/images. TwoinitialCIerrors fixedin one caller migration package; failurelogsretained. IndependentREADYreview https://github.com/EurusDevSec/Zero-Door/pull/33#issuecomment-6469098431. Owner approvedcomponentAC01/03 conditionalongates; LinearDone readback 2026-10-28T12:42:16.754Z. NoAC02/deployedPVC/broker/G3/end-to-endclaim. No newlab/deploy/model.171localtest runs;14sourcepins match;5412outside-scopefiles andprimaryR unchanged. Receipt docs/evidence/ZER-18/publication.json. Stopthisissue; evaluateR3gate separatelybeforechoosingnext.

@@ -1,0 +1,146 @@
+{
+  "timestamp": "2026-10-27T14:09:28.993Z",
+  "timezone": "Asia/Saigon (+07:00)",
+  "head": "9567830020954bf3f30fd5a74240747be0c8ec1c",
+  "surface": "local unstaged/untracked ZER-43; root startup rules separately authorized",
+  "verdict": "OFFLINE_CORRECTIONS_VERIFIED_RUNTIME_PARTIAL",
+  "before": {
+    "actualSourceSHA256": "6da0d07ea53e84920bc11c3b78188d4ec6c88f1e22fca60ad8cbb0f293fa6bd8",
+    "tests": 17,
+    "failures": 44,
+    "errors": 2,
+    "exitCode": 1,
+    "artifact": "audit-offline/fail-before.log"
+  },
+  "checks": [
+    {
+      "pin": "nemesis",
+      "test": "test_command_guards",
+      "count": 8,
+      "passed": true,
+      "artifact": "audit-offline/nemesis-test_command_guards.log"
+    },
+    {
+      "pin": "nemesis",
+      "test": "test_command_modes",
+      "count": 3,
+      "passed": true,
+      "artifact": "audit-offline/nemesis-test_command_modes.log"
+    },
+    {
+      "pin": "nemesis",
+      "test": "test_command_guard_integration",
+      "count": 13,
+      "passed": true,
+      "artifact": "audit-offline/nemesis-test_command_guard_integration.log"
+    },
+    {
+      "pin": "nemesis",
+      "test": "test_sqli_executor",
+      "count": 24,
+      "passed": true,
+      "artifact": "audit-offline/nemesis-test_sqli_executor.log"
+    },
+    {
+      "pin": "nemesis",
+      "test": "test_http_route",
+      "count": 18,
+      "passed": true,
+      "artifact": "audit-offline/nemesis-test_http_route.log"
+    },
+    {
+      "pin": "hephaestus",
+      "test": "test_command_guards",
+      "count": 8,
+      "passed": true,
+      "artifact": "audit-offline/hephaestus-test_command_guards.log"
+    },
+    {
+      "pin": "hephaestus",
+      "test": "test_command_modes",
+      "count": 3,
+      "passed": true,
+      "artifact": "audit-offline/hephaestus-test_command_modes.log"
+    },
+    {
+      "pin": "hephaestus",
+      "test": "test_command_guard_integration",
+      "count": 13,
+      "passed": true,
+      "artifact": "audit-offline/hephaestus-test_command_guard_integration.log"
+    },
+    {
+      "pin": "hephaestus",
+      "test": "test_sqli_executor",
+      "count": 24,
+      "passed": true,
+      "artifact": "audit-offline/hephaestus-test_sqli_executor.log"
+    },
+    {
+      "pin": "hephaestus",
+      "test": "test_http_route",
+      "count": 18,
+      "passed": true,
+      "artifact": "audit-offline/hephaestus-test_http_route.log"
+    }
+  ],
+  "go": {
+    "packages": 6,
+    "test": 0,
+    "vet": 0,
+    "gofmt": 0,
+    "race": "NOT_RUN_WINDOWS_NO_CGO",
+    "artifact": "audit-offline/go.log"
+  },
+  "bandit": {
+    "environment": "scratch/zer12/test-venv",
+    "exitCode": 0,
+    "findings": 0,
+    "artifact": "audit-offline/bandit.log"
+  },
+  "notPerformed": [
+    "lab",
+    "image build/import",
+    "Kafka",
+    "model/cloud",
+    "commit/push/merge",
+    "Linear writes"
+  ],
+  "limits": [
+    "runtime AC not met",
+    "runtime envelope incomplete",
+    "Linux CI/race not run",
+    "GitNexus FTS degraded and MCP stale metadata; direct source verified"
+  ],
+  "finalConsistency": {
+    "timestamp": "2026-10-27T14:19:54.743Z",
+    "startupEntrypointsAndClaudeImport": "PASS",
+    "ciYamlAndTestWiring": "PASS",
+    "sourceHashes": "PASS",
+    "gitDiffCheck": "PASS",
+    "stagedEmpty": true,
+    "headUnchanged": true,
+    "unrelatedBaselineHashes": "PASS",
+    "changedPaths": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "agent-orchestrator/nemesis/command_guard.py",
+      "docs/delivery/NOW.md",
+      "docs/delivery/README.md",
+      "docs/delivery/WORKFLOW.md",
+      "docs/delivery/milestones/R2-chaos-scenarios/ddos-and-resource-exhaustion.md",
+      "docs/evidence/ZER-43/README.md",
+      "docs/evidence/ZER-43/runtime-prep/http_route_reconciler.py",
+      "docs/evidence/ZER-43/runtime-prep/lab-envelope.md",
+      "docs/evidence/ZER-43/source-hashes.txt",
+      "docs/runbooks/agent-safeguards.md",
+      "docs/runbooks/http-load.md",
+      "tests/fixtures/zer43/http-route-cases.json",
+      "tests/test_http_route.py"
+    ],
+    "limitations": [
+      "startup directives/import statically verified; no fresh Claude/Codex client session launched to inspect loaded context",
+      "GitNexus index refreshed; FTS/BM25 unavailable, graph has declared coverage boundaries"
+    ]
+  }
+}

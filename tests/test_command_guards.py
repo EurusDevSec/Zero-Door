@@ -12,8 +12,9 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "agent-orchestrator"))
-from nemesis.command_guard import CommandGuard, Ledger, Refused, strict_json, sign, url_valid
+from nemesis.command_guard import CommandGuard, Ledger, Refused, strict_json, sign, url_valid, http_route_valid
 FIXTURE = json.loads((ROOT / "tests/fixtures/zer12/command-guards.json").read_text())
+HTTP_ROUTE = "http://traefik.kube-system.svc.cluster.local/"
 
 
 class GuardTests(unittest.TestCase):
@@ -86,6 +87,33 @@ class GuardTests(unittest.TestCase):
             self.assertEqual({"status": "PUBLISHED"}, Ledger(path).claim(key, {"value": 1}))
             with self.assertRaisesRegex(Refused, "ADMISSION_RATE"):
                 ledger.claim(str(uuid.uuid4()), {})
+
+    def test_http_route_opt_in_capability_pins_monitored_ingress(self):
+        # Without the opt-in httpRoute capability the ingress route is refused, never silently downgraded.
+        with self.assertRaisesRegex(Refused, "HTTP_ROUTE_DISABLED"):
+            self.guard.command(dict(attackType="HTTP_FLOOD", targetService="frontend", targetURL=HTTP_ROUTE), str(uuid.uuid4()))
+        enabled = deepcopy(FIXTURE["policy"])
+        enabled["httpRoute"] = {"enabled": True, "endpoint": HTTP_ROUTE}
+        guard = CommandGuard(enabled)
+        command = guard.command(dict(attackType="HTTP_FLOOD", targetURL=HTTP_ROUTE, durationSec=3600, concurrency=100), FIXTURE["command"]["commandId"])
+        self.assertEqual("HTTP_FLOOD", command["attackType"])
+        self.assertEqual(HTTP_ROUTE, command["target"]["url"])
+        self.assertEqual(("target-app", "frontend"), (command["target"]["namespace"], command["target"]["service"]))
+        # Shared policy caps clamp the operator over-ask; customParams stay empty and the namespace stays single.
+        self.assertEqual((1, 2), (command["parameters"]["duration"], command["parameters"]["concurrency"]))
+        self.assertEqual({}, command["parameters"]["customParams"])
+        self.assertEqual(["target-app"], command["safetyLimits"]["allowedNamespaces"])
+        for change in [dict(targetService="cartservice"), dict(targetNamespace="kube-system"),
+                       dict(intensity="EXTREME"), dict(concurrency=0), dict(customParams={"header": "x"})]:
+            with self.subTest(change=change), self.assertRaises(Refused):
+                guard.command(dict(attackType="HTTP_FLOOD", targetURL=HTTP_ROUTE, **change), str(uuid.uuid4()))
+        # A near-miss ingress URL is not the monitored route, so it is not admitted as one (falls to legacy reject).
+        with self.assertRaises(Refused):
+            guard.command(dict(attackType="HTTP_FLOOD", targetService="frontend",
+                               targetURL="http://traefik.kube-system.svc.cluster.local:8080/"), str(uuid.uuid4()))
+        # An invalid pinned endpoint fails policy construction closed.
+        with self.assertRaises(Refused):
+            CommandGuard(dict(enabled, httpRoute={"enabled": True, "endpoint": "http://frontend.target-app.svc.cluster.local/"}))
 
     def test_ledger_disk_error_is_visible_before_dispatch(self):
         with tempfile.TemporaryDirectory() as tmp:

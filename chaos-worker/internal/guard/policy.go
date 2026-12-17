@@ -22,6 +22,11 @@ type Policy struct {
 	// SQLi is an opt-in capability, absent (nil) by default so SQLI commands are refused unless a policy
 	// explicitly enables it and locks the single fixture endpoint. It never widens the legacy targets above.
 	SQLi *SQLiCapability `json:"sqli,omitempty"`
+	// HTTPRoute is an opt-in capability (ZER-43), absent (nil) by default so an ingress-routed HTTP_FLOOD is
+	// refused unless a policy explicitly enables it and locks the single monitored Traefik ingress endpoint. It
+	// never widens the legacy direct-frontend targets, which remain only for regression compatibility and are not
+	// ZER-43 acceptance evidence.
+	HTTPRoute *HTTPRouteCapability `json:"httpRoute,omitempty"`
 }
 
 // SQLiCapability pins the SQLi executor to one fixture endpoint. Endpoint is the exact base search URL; the
@@ -32,6 +37,15 @@ type SQLiCapability struct {
 	Endpoint      string `json:"endpoint"`
 	MaxSends      int    `json:"maxSends"`
 	MaxCommandSec int    `json:"maxCommandSec"`
+}
+
+// HTTPRouteCapability pins the L7 HTTP-load executor to one monitored Traefik ingress endpoint. Endpoint is the
+// exact base route (http://traefik.kube-system.svc.cluster.local/); the executor issues GET to it unchanged and
+// adds only a neutral correlation User-Agent. It carries no RPS/duration of its own: the shared policy caps
+// (MaxDurationSec/MaxConcurrency/RPS) and the executor's fixed ceilings bound every load, including this one.
+type HTTPRouteCapability struct {
+	Enabled  bool   `json:"enabled"`
+	Endpoint string `json:"endpoint"`
 }
 
 var uuidID = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$`)
@@ -81,6 +95,11 @@ func (p Policy) Validate() error {
 			return fmt.Errorf("SQLI_POLICY")
 		}
 	}
+	if p.HTTPRoute != nil {
+		if _, err := validation.ValidateHTTPRoute(p.HTTPRoute.Endpoint); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
@@ -101,6 +120,14 @@ func (p Policy) Admit(cmd attack.AttackCommand) (attack.AttackCommand, error) {
 	// empty customParams) stay exactly as they were for the four original command types.
 	if cmd.AttackType == "SQLI" {
 		return p.admitSQLi(cmd)
+	}
+	// ZER-43: an HTTP_FLOOD whose target URL is the monitored ingress route takes the opt-in httpRoute branch.
+	// The two authorities are disjoint, so a command meant for the legacy direct frontend route (empty or the
+	// frontend Service URL) never reaches this branch, and an ingress route never reaches the legacy resolver.
+	if cmd.AttackType == "HTTP_FLOOD" {
+		if _, err := validation.ValidateHTTPRoute(cmd.Target.URL); err == nil {
+			return p.admitHTTPRoute(cmd)
+		}
 	}
 	if !slices.Contains([]string{"HTTP_FLOOD", "CPU_STRESS", "MEMORY_STRESS", "POD_KILL"}, cmd.AttackType) {
 		return cmd, fmt.Errorf("COMMAND_TYPE")
@@ -172,6 +199,48 @@ func (p Policy) admitSQLi(cmd attack.AttackCommand) (attack.AttackCommand, error
 	}
 	if _, err := sqliTemplateParam(cmd.Parameters.CustomParams); err != nil {
 		return cmd, err
+	}
+	return cmd, nil
+}
+
+// admitHTTPRoute admits one ingress-routed HTTP_FLOOD command. It requires the opt-in capability, locks the target
+// URL to the single policy-configured monitored route, keeps the logical backend target-app/frontend (kube-system
+// is never a target), applies exactly the legacy HTTP_FLOOD parameter envelope (no customParams, single target-app
+// namespace, shared caps), and leaves the legacy direct-frontend resolution path untouched. The executor
+// independently rechecks the pinned route before sending, so widening the parser alone cannot route a load.
+func (p Policy) admitHTTPRoute(cmd attack.AttackCommand) (attack.AttackCommand, error) {
+	if p.HTTPRoute == nil || !p.HTTPRoute.Enabled {
+		return cmd, fmt.Errorf("HTTP_ROUTE_DISABLED")
+	}
+	if cmd.Target.Namespace != "target-app" || cmd.Target.Service != "frontend" {
+		return cmd, fmt.Errorf("HTTP_ROUTE_TARGET")
+	}
+	endpoint, err := validation.ValidateHTTPRoute(cmd.Target.URL)
+	if err != nil {
+		return cmd, err
+	}
+	allowed, err := validation.ValidateHTTPRoute(p.HTTPRoute.Endpoint)
+	if err != nil || endpoint != allowed {
+		return cmd, fmt.Errorf("HTTP_ROUTE_NOT_ALLOWED")
+	}
+	if !slices.Contains([]string{"LOW", "MEDIUM", "HIGH"}, cmd.Parameters.Intensity) || cmd.Parameters.Concurrency < 1 || cmd.Parameters.Concurrency > 10000 || cmd.Parameters.DurationSec < 1 || cmd.Parameters.DurationSec > 86400 || cmd.SafetyLimits.MaxDurationSec < 1 || cmd.SafetyLimits.MaxDurationSec > 86400 {
+		return cmd, fmt.Errorf("COMMAND_LIMIT")
+	}
+	if len(cmd.SafetyLimits.AllowedNamespaces) != 1 || cmd.SafetyLimits.AllowedNamespaces[0] != "target-app" {
+		return cmd, fmt.Errorf("COMMAND_NAMESPACE_LIMIT")
+	}
+	if len(cmd.Parameters.CustomParams) != 0 {
+		return cmd, fmt.Errorf("CUSTOM_PARAMETER")
+	}
+	cmd.Target.URL = endpoint
+	duration := attack.EffectiveDuration(cmd, p.MaxDurationSec)
+	if duration <= 0 {
+		return cmd, fmt.Errorf("DURATION")
+	}
+	cmd.Parameters.DurationSec = int(duration.Seconds())
+	cmd.SafetyLimits.MaxDurationSec = p.MaxDurationSec
+	if cmd.Parameters.Concurrency > p.MaxConcurrency {
+		cmd.Parameters.Concurrency = p.MaxConcurrency
 	}
 	return cmd, nil
 }

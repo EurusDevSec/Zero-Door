@@ -1,6 +1,14 @@
+## ZER-20 — đã xuất bản và nghiệm thu cha — 30/10/2026
+
+[PR #38](https://github.com/EurusDevSec/Zero-Door/pull/38) merge a593885e15dc474b83590c4dcf1b214395492fcf; CI18/18 validation jobs PASS trên head 26d8c2926fc4042111d3823a8c0b148216b110fb; final review APPROVE. Hoàng đã chấp nhận, Linear Zero Door đọc lại ZER-20 Done. [Receipt](../../../evidence/ZER-20/publication.json); không thêm model/lab/product,38dirtyhash/2dirtysuffix cũ giữ nguyên. Không đóng G3/G4/H/KPI hoặc suy thành integrated SQLi. Checkpoint dưới là lịch sử.
+
 ## ZER-20 — đối chiếu AC cha và lỗi/fallback offline — 29/10/2026
 
 [Gói nghiệm thu chức năng](../../../evidence/ZER-20/README.md): reuse ZER-49/50 đã merge/Hoàng chấp nhận, không tự đóng cha từ child Done.63 existing tests (18Gaia+23Healer+22adapter),59subcases PASS trên mỗi dependency pin; JSON/timeout/429/missing/enum/refusal/fallback không tạo action ngoài allowlist hoặc AI success giả. Lỗi harness socketpair Windows ban đầu giữ nguyên; đã sửa riêng harness và chạy lại, không sửa product. HEADa917843/branchzer-20-gaia-hephaestus-acceptance; 38dirtyhash cũ giữ nguyên,0provider/lab/build/publication/Linearwrite. Review độc lập READY_PARENT_FUNCTIONAL_ACCEPTANCE, không còn blocker kỹ thuật. Next: xin Hoàng nghiệm thu/publication/đóng riêng ZER-20 theo gate. Không claim tích hợp SQLi/G3/G4/H/KPI. Checkpoint dưới là lịch sử.
+
+## ZER-50 — đã xuất bản và khép gói — 29/10/2026
+
+[PR #37](https://github.com/EurusDevSec/Zero-Door/pull/37) merge a917843ff38e6a207539d98c9ba46e4f7f688eaa; CI 18/18 PASS trên head ac76128a0522120c0f74e629d39b85d1d48f7d47, review cuối APPROVE. Hoàng đã chấp nhận kết quả; Linear Zero Door đọc lại ZER-50 Done. [Receipt đóng phiên](../../../evidence/ZER-50/publication.json) là checkpoint sau merge; không chạy thêm lab/model, không đóng issue cha hoặc gate nghiên cứu.31dirtyhash ngoài phạm vi và2dirtysuffix cũ giữ nguyên. Checkpoint dưới là lịch sử.
 
 ## ZER-50 — runtime chức năng đạt, chờ publication — 29/10/2026
 
@@ -15,6 +23,10 @@
 Hoàng đã giao bắt đầu ZER-50. Codex ZD4 là writer duy nhất tại checkout zer-46-publication, branch zer-50-hephaestus-guard/base39d1bb7. AC/prereqs đọc live đúng workspace; [scope/dirty baseline](../../../evidence/ZER-50/scope.json) khóa source/test/CI/Docker và evidence/document deltas,33dirty cũ giữ nguyên. [AC matrix/verification](../../../evidence/ZER-50/README.md): explicit trusted-harness Healer API chọn enum qua adapter, source/context/UID/TTL guard và backend/postcondition đã có; default service không tự bật action.22newtests trên hai pins +54regression/baseline PASS. [Independent review](../../../evidence/ZER-50/independent-review.md) READY cho source/offline; fixes journal replay, shared trace ID và cross-run access binding đã retest.0provider/lab/build/publication/Linear mutation; chưa Done.
 
 Native runner còn phải bind raw log/request-ID/ref/hash đúng fixture UID/run/detection và project delivered theo HTTP receipt (success raw log không có field này), lấy probes độc lập sau action, giữ outer deadline/cleanup/preflight. Gói offline không thay quyền inference/lab, G3/G4, deployed service, authenticated archive hoặc recovery/KPI. Next: chuẩn bị/review exact native acceptance envelope rồi xin quyền mới; không tự chạy/runtime retry hoặc mở parent ZER-20/issue khác. Handoff ZER-49 và checkpoints cũ dưới đây giữ nguyên.
+
+## ZER-49 — đã merge và nghiệm thu AC01 — 29/10/2026
+
+[PR #36](https://github.com/EurusDevSec/Zero-Door/pull/36) merge4ccb8f5; 18 job CI PASS, 1 push-image job skip đúng cấu hình. Review độc lập source/raw/đóng gói READY, cây sau merge khớp cây review. Linear ZER-49 đã đọc lại Done/AC01 checked; quyền nghiệm thu có điều kiện của Hoàng đã đủ gate. [Closing receipt](../../../evidence/ZER-49/publication.json) là bản chốt local sau merge; code, AC matrix và raw evidence đã publication. Lượt02 model thật đạt với input observer giả lập; lượt01 giữ NOT_MET/ABSTAIN. Không thêm inference/lab/issue; không nghiệm thu deployed archive, G3/G4/KPI hoặc parent ZER-20. Dirty ngoài scope và primaryR giữ nguyên. Các checkpoint dưới là lịch sử.
 
 ## ZER-49 — nghiệm thu chức năng đạt, publication —29/10/2026
 

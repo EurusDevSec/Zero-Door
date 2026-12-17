@@ -8,7 +8,8 @@
     "independent-review.md": "62a92d35d3e31a3def075bca61f97544891bfd5e3742d0fbb41dcfa3d7ca42e4",
     "publication-authorization.json": "07bebafcea8e5de3858d51afb57de550b3ececa61c0071ad2aa7ebba8bf773e2",
     "publication-package.md": "5b17e989ddc69d7319137140b04f41a5b5b61b34572dd4804e715160c15d58be",
-    "README.md": "5e5a925f186adcb0d799f239461efd8a9d1abf20d9c30a9849eb08cac462ab2d",
+    "publication.json": "443e57f06c9dd0fe063b74cea5968f30dc631800656e0c71d7e752bdc2f2c4f2",
+    "README.md": "58cb856ed5c77beb9a0826837fcdd46ff3214120d648782dfab5796098fa4e5e",
     "reconcile.py": "67c5cda02add38da0837cefc0a70844025889bc773418d2f1c4fa839f6ff3dbc",
     "replay.json": "7ec1410586097c657d5ef765b6ff63d8a12a658c1a909eeff5359189ffc7f94d",
     "results/action-state-hephaestus.txt": "a8bd00c9cba87f09c3945cb02be0e8ca19feadde270e9fe9453a97e1c0a1c9e0",
@@ -22,6 +23,6 @@
     "results/recovery.txt": "d14fea084e0de5b0c969f88ba78e4412a2d53c7f5c985f884a1dd11b182c4263",
     "results/scorer.txt": "12a13e2df3d76be309ddb087a7536f12cf2c26d85bca95c45a1453ca9b3bd16c",
     "source-hashes.json": "81d7e11065eb1a46b18e26cafec3ec44d9db701f16b8ea6fcd82cdbfe59ad65e",
-    "verification.json": "2a64f083ce9fca8144d6b3d933b3f3e9d1da49f70cc492d1c99c5f00bb648b07"
+    "verification.json": "7cb286900e7bae4d5de66741ae2421ffe077b31c2f5de78f9a316029c53a4e94"
   }
 }

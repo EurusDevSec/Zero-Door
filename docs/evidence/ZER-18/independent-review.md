@@ -16,3 +16,7 @@ Principal hashes reviewer chốt:
 - decision_journal.py:1270d6a698fef3eab4511f1f6921d1733ef84d13ffc6b8dcd2a8414dc0a037f3
 - hephaestus/main.py:575234405834008e0ac824e8fc4d20e78ff30b68a09fa11338349b28507ab33c
 - verify-event-actors.py:fc771680ac05cab2b8d55d0f561c706dfaa92a110fbc10dcbc78ec2b459b343b
+
+## Final publication review
+
+Independent reviewer sealed READY at0b72eddff03e86fea0d19ac593da34c59479aaaa:46cumulativepaths,14sourcepins,30published evidence files;171test runs reconcile. Final15file correction delta preserved all assertions and disabledexecution. Exact committedbytes/approval/logrendering match; nootherissueleak. Receipt: https://github.com/EurusDevSec/Zero-Door/pull/33#issuecomment-6469098431. CI subsequently passed18jobs; merge tree matchesreviewedhead.

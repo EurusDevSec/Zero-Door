@@ -1,3 +1,9 @@
+## ZER-48 — đã merge và nghiệm thu — 28/10/2026
+
+[PR34](https://github.com/EurusDevSec/Zero-Door/pull/34) merged093e924000861da3096185427994d9ea736df36d lúc21:26:57ViệtNam;18CI jobs đạt,1image-publish skip đúngcondition; independent agent reviewREADY trên exacthead62d637b,40file/5sourcepins/33evidencefiles. Merge tree khớp reviewedhead, khôngbypass. Hoàng conditionalacceptance đã đủgate; Linear ZER48 đọc lạiDone/AC01checked lúc2026-10-28T14:27:57.168Z. [Publication receipt](publication.json).
+
+Đúng1inference thật qua adapter:162+22tokens/4.625s/0.0000272USDestimate;144lượt test áp dụng đạt,3finding đã sửa.0lab/deploy/retry/issue mới. Nghiệm thu sharedadapter; chưa deployedconsumer/durablebudget/G3/G4/KPI/end-to-end. Ledger đóng local này chưa được commit thêm; technicalevidence công bố trongPR34 và outcome hiện hành trênLinear. Checkpoint dưới là lịch sử.
+
 ## ZER-48 — inference thật đạt, publication đã được duyệt — 28/10/2026
 
 Hoàng duyệt toàn bộ [gói hoàn tất](completion-proposal.md); [authorization](completion-authorization.json) giữ exact reply và hash của [proposal đã duyệt](approved-completion-proposal.md). Đúng một inference qua adapter mới lúc14:06:22–14:06:27UTC (21:06 Việt Nam): NORMAL/health-01,1attempt/0retry,162input+22output,4.625s,0.0000272USD ước tính; request req_94202bcdbe4f43c1a56339f4debd4b19. [Receipt](live-receipt.json), [capture provenance](live-capture.json) và verification giữ source/IDs/usage/accounting. Client owned scope kết thúc và helper exit0; không pod/lab/build/deploy. Alias immutable revisionUNKNOWN.

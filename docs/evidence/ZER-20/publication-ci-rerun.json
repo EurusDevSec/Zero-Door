@@ -1,0 +1,9 @@
+{
+  "head": "26d8c2926fc4042111d3823a8c0b148216b110fb",
+  "run": 40917071733,
+  "one_rerun": true,
+  "reason": "One unchanged existing timing-sensitive controller-claim test failed; sibling matrix cancelled by fail-fast. No source/test/workflow diff; prior PR37 exact source passed. Timing hypothesis consistent with source, not proven without raw trial timestamps.",
+  "failure_log_sha256": "638abf75a36faf43635398691b2787ca891ba6c66de92495f16fff7bb9e7d9ae",
+  "reviewer": "/root/zer50_review",
+  "limits": "Rerun failed/cancelled jobs once at same head; if repeat failure, stop retry and investigate raw trial timestamps. Never weaken guard/assertion or merge from prior PASS."
+}
