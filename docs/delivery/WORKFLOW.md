@@ -12,13 +12,13 @@
 | Phạm vi, cam kết và nguồn xác nhận | SCOPE, thuyết minh/bản trích và quyết định có dẫn nguồn |
 | Mã, revision, review, CI, merge | Git/repository host |
 | Thiết kế, file plan, kiểm chứng và bằng chứng | Ghi chú issue, reference và artifact được duyệt |
-| Checkpoint / bước tiếp theo của phiên | NOW; không là bảng trạng thái |
+| Checkpoint / bước tiếp theo của phiên | `.agent/workflows/active_context.md`, NOW trỏ tới đó; không là bảng trạng thái |
 
 Mỗi milestone có gate nghiệm thu tích hợp. Issue có outcome riêng; chỉ tách sub-issue khi có thể bàn giao/kiểm chứng độc lập. Checklist nhỏ nằm trong AC. Không tiếp tục đặt phase/task/subtask làm hệ theo dõi song song; các mã R*-T*-S* trong ghi chú/mapping chỉ là provenance. Dùng mã Linear thật trong giao việc và bằng chứng mới.
 
 ## Bắt đầu và kết thúc một phiên
 
-1. Đầu phiên/sau mất ngữ cảnh, đọc [agent-safeguards](../runbooks/agent-safeguards.md) trước khi lập kế hoạch, review, sửa hoặc vận hành; đọc lại khi hướng dẫn thay đổi. Sau đó đọc NOW, issue Linear được giao và đúng ghi chú kỹ thuật. Chỉ mở reference cần thiết; không hydration lại cả repo.
+1. Đầu phiên/sau mất ngữ cảnh, theo mục 1 của [AGENTS](../../AGENTS.md): đọc `.agent/workflows/active_context.md`, issue Linear được giao và đúng ghi chú kỹ thuật. Chỉ mở reference cần thiết; không hydration lại cả repo.
 2. Ghi ID/URL issue, thời điểm đọc AC, prerequisite thật, HEAD/dirty và phạm vi chính xác gồm file mã, test/probe mới và thao tác. Chưa có issue thì ghi rõ phần chuẩn bị được người dùng cho phép, không tự tuyên bố Ready.
 3. Một bên ghi trên một checkout; bên kia đọc/review. Muốn làm đồng thời cần checkout/file ownership và handoff rõ. Giữ dirty work ngoài scope; không `git add .`.
 4. Kiểm chứng theo hành vi và AC. Bàn giao vào ghi chú issue: revision/dirty diff, command/scenario, time/timezone, môi trường, expected/actual, artifact, giới hạn, phần chưa đạt và next action.
