@@ -46,3 +46,16 @@ config-do
 
 # Local GitNexus knowledge graph
 .gitnexus/
+
+# Internal notes and personal material: keep on this machine, do not publish
+/local-evidence/
+/learning/
+/ZERO_DOOR_RESEARCH_HANDOFF.md
+/ZERO_DOOR_EXPERIMENT_REGISTRY.csv
+/.agent/workflows/session_memory.md
+/docs/detail_zero-door.md
+/docs/delivery/NOW.md
+/docs/delivery/WORKING-AGREEMENT.md
+/docs/delivery/milestones/R6-paper/formal-experiments.md
+/docs/delivery/milestones/R6-paper/tdmu-cong-bo-va-nghiem-thu.md
+/docs/runbooks/agent-safeguards.md
