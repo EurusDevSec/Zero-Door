@@ -22,7 +22,7 @@ const cases = {
     'git add .agent/README.md .gitignore', 'git add ./docs/a.md', 'git status --short', 'git push -u origin feat', 'git reset HEAD a.md',
     'git commit -m "docs(zer-59): add run log"', 'git checkout -- a.md', 'git log --grep "Generated with Claude"',
     'git commit -m "explain why git add . is blocked"', 'echo "git add -f is blocked"', 'rg "docker system prune" docs',
-    "cat > a.md <<'E'\ngit add .\ndocker system prune\nE", 'docker ps -a', 'docker stop k3d-zero-door-server-0', 'codex --version',
+    "cat > a.md <<'E'\ngit add .\ndocker system prune\nE", 'docker ps -a', 'gh pr view 1 --json body | grep -c "generated with claude"', 'docker stop k3d-zero-door-server-0', 'codex --version',
   ],
 };
 let n = 0;

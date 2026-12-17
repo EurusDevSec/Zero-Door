@@ -90,7 +90,7 @@ function checkCommand(text, sealed, cwd) {
     else if (name === 'codex' && words[1] === 'exec') ask = 'Codex CLI: chỉ chạy khi Hoàng yêu cầu. Bình thường chỉ viết file prompt cho astra.';
     reason = reason || removesSealed(words, name, sealed, cwd);
     if (reason) return { decision: 'deny', reason };
-    const publishes = (name === 'git' && words.includes('commit')) || (name === 'gh' && /^(pr|issue)$/.test(words[1] || ''));
+    const publishes = (name === 'git' && words.includes('commit')) || (name === 'gh' && /^(pr|issue)$/.test(words[1] || '') && !/^(view|list|status|checks|diff)$/.test(words[2] || ''));
     if (publishes && AI_CREDIT.test(text)) return { decision: 'deny', reason: 'No AI attribution line in commits, pull requests or comments.' };
   }
   return ask ? { decision: 'ask', reason: ask } : null;
