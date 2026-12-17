@@ -6,9 +6,68 @@ on:
   pull_request:
     branches: [ main, master ]
 
+permissions:
+  contents: read
+
+# A new push to a pull request cancels the run it replaces. Runs on main always finish.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  # Always runs, in under a minute. Decides whether the change needs the full pipeline.
+  quick:
+    name: Quick checks and change scope
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      lane: ${{ steps.scope.outputs.lane }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 2
+      - name: Decide the lane from the changed files
+        id: scope
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # Pull request: HEAD is the test merge and its first parent is the base branch.
+          # Push: compare with the commit that main pointed to. Any doubt means the full pipeline.
+          base=HEAD^1
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            base=$BEFORE
+            git fetch --quiet --depth=1 origin "$base" || base=
+          fi
+          lane=full
+          if [ -n "$base" ] && changed=$(git -c core.quotePath=false diff --no-renames --name-only "$base" HEAD); then
+            printf '%s\n' "$changed"
+            lane=$(printf '%s\n' "$changed" | bash .github/scripts/ci-lane.sh)
+          fi
+          echo "lane=$lane" >> "$GITHUB_OUTPUT"
+          echo "CI lane: **$lane**" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11.9'
+      - name: Check Bash syntax
+        shell: bash
+        run: |
+          while IFS= read -r -d '' script; do
+            bash -n "$script"
+          done < <(find . -name .git -prune -o -name '*.sh' -print0)
+      - name: Test the agent guard hook
+        run: node .agent/hooks/guard.test.cjs
+      - name: Verify the locked event contract and its links into docs
+        run: |
+          mkdir -p scratch/zer37
+          cp docs/evidence/ZER-37/fixtures.json scratch/zer37/fixtures.json
+          [ -e docs/delivery/NOW.md ] || echo "Internal checkpoint, not published." > docs/delivery/NOW.md
+          python -B docs/evidence/ZER-37/verify_release.py
+
   bash-tooling:
-    name: Bash syntax and isolated CLI tests
+    name: Isolated CLI and event transport tests
+    needs: quick
+    if: needs.quick.outputs.lane == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -18,12 +77,6 @@ jobs:
           python-version: '3.11.9'
       - name: Install local tooling test dependency
         run: python -m pip install --require-hashes -r tests/requirements-yaml.lock
-      - name: Check Bash syntax
-        shell: bash
-        run: |
-          while IFS= read -r -d '' script; do
-            bash -n "$script"
-          done < <(find . -name .git -prune -o -name '*.sh' -print0)
       - name: Test local tooling without Docker or Kubernetes access
         shell: bash
         run: bash tests/shell/run.sh
@@ -40,6 +93,8 @@ jobs:
 
   r1-measurement-offline:
     name: R1 independent measurement offline (probe, recovery evaluator, raw scorer)
+    needs: quick
+    if: needs.quick.outputs.lane == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -61,13 +116,32 @@ jobs:
           python -B -m unittest discover -s tests -p test_formal_containment.py
           python -B -m unittest discover -s tests -p test_formal_session.py
           python -B -m unittest discover -s tests -p test_formal_recorder.py
-      - name: Every measurement mutant is caught by the suites
-        run: python -B docs/evidence/ZER-10/check_mutants.py
       - name: Scorer agrees with the accepted ZER-37 contract cases (hand-computed expectations)
         run: python -B docs/evidence/ZER-10/crosscheck_zer37.py
 
+  # The same mutants and control as before, spread over four runners. Separate runners, not parallel
+  # processes: some of the suites measure deadlines.
+  r1-measurement-mutants:
+    name: Every measurement mutant is caught (${{ matrix.shard }})
+    needs: quick
+    if: needs.quick.outputs.lane == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        shard: ['1/4', '2/4', '3/4', '4/4']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.11.9'
+      - name: Break one rule at a time; the suites must fail
+        run: python -B tests/run_measurement_mutants.py --shard ${{ matrix.shard }}
+
   r1-agent-http:
     name: R1 agents over loopback HTTP (no Kafka, Kubernetes or LLM)
+    needs: quick
+    if: needs.quick.outputs.lane == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -86,7 +160,9 @@ jobs:
       - name: Test actual command entrypoints without model, Kafka or Kubernetes access
         run: python -B tests/test_command_guard_integration.py
       - name: Check pinned dependencies, image digests, workflow and manifest boundaries
-        run: python -B tests/test_command_guard_ci.py
+        run: |
+          python -B tests/test_command_guard_ci.py
+          python -B tests/test_ci_lanes.py
       - name: Verify locked event contract release offline
         run: |
           # The sealed historical checker still reads this scratch path.
@@ -108,6 +184,8 @@ jobs:
 
   r1-production-http:
     name: Guard entrypoints on production dependency pins
+    needs: quick
+    if: needs.quick.outputs.lane == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
@@ -160,6 +238,8 @@ jobs:
 
   r2-fixture:
     name: R2 fixture offline (${{ matrix.agent }})
+    needs: quick
+    if: needs.quick.outputs.lane == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
@@ -211,6 +291,8 @@ jobs:
 
   r1-image-build:
     name: Build R1 images without pushing
+    needs: quick
+    if: needs.quick.outputs.lane == 'full'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
@@ -270,7 +352,10 @@ jobs:
   # ─────────────────────────────────────────────
   helm-lint:
     name: Helm Chart Lint
+    needs: quick
+    if: needs.quick.outputs.lane == 'full'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - name: Checkout Code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -305,7 +390,10 @@ jobs:
   # ─────────────────────────────────────────────
   python-build:
     name: Build Python Agent Orchestrator
+    needs: quick
+    if: needs.quick.outputs.lane == 'full'
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     strategy:
       matrix:
         agent: [gaia, nemesis, hephaestus]
@@ -343,7 +431,10 @@ jobs:
   # ─────────────────────────────────────────────
   go-build:
     name: Build Go Chaos Worker
+    needs: quick
+    if: needs.quick.outputs.lane == 'full'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout Code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -397,7 +488,10 @@ jobs:
   # ─────────────────────────────────────────────
   iac-scan:
     name: Kubernetes Manifests Security Scan
+    needs: quick
+    if: needs.quick.outputs.lane == 'full'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout Code
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -418,9 +512,10 @@ jobs:
   # ─────────────────────────────────────────────
   publish-images:
     name: Build & Push Docker Images to GHCR
-    needs: [python-build, go-build, iac-scan, helm-lint, bash-tooling, r1-agent-http, r1-production-http, r1-image-build, r2-fixture]
+    needs: [quick, python-build, go-build, iac-scan, helm-lint, bash-tooling, r1-measurement-offline, r1-measurement-mutants, r1-agent-http, r1-production-http, r1-image-build, r2-fixture]
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       packages: write
@@ -481,4 +576,21 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-
+  # One result for the whole run: the only check a branch rule needs to require.
+  # In the docs lane the other jobs are skipped on purpose; in the full lane a skipped job is a failure.
+  ci-ok:
+    name: CI OK
+    needs: [quick, python-build, go-build, iac-scan, helm-lint, bash-tooling, r1-measurement-offline, r1-measurement-mutants, r1-agent-http, r1-production-http, r1-image-build, r2-fixture]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Every job that this change needs has passed
+        shell: bash
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.value.result)  \(.key)"' <<< "$NEEDS"
+          jq -e '.quick.result == "success" and
+            (.quick.outputs.lane as $lane | [del(.quick)[].result] |
+              if $lane == "docs" then all(. == "skipped") else all(. == "success") end)' <<< "$NEEDS"
