@@ -54,6 +54,7 @@ MAX_HISTORY = 200
 
 # ---- Kafka clients ----
 kafka_producer: Optional[KafkaProducer] = None
+kafka_producer_lock = threading.Lock()
 
 # ---- K8s clients ----
 core_v1: Optional[k8s_client.CoreV1Api] = None
@@ -81,19 +82,35 @@ def init_k8s():
 
 def get_kafka_producer() -> Optional[KafkaProducer]:
     global kafka_producer
-    if kafka_producer is None:
-        try:
-            kafka_producer = KafkaProducer(
-                bootstrap_servers=KAFKA_BOOTSTRAP_SERVERS.split(","),
-                value_serializer=lambda v: json.dumps(v).encode("utf-8"),
-                acks="all",
-                retries=3,
-                request_timeout_ms=10000,
-            )
-            logger.info("Kafka producer initialized.")
-        except Exception as e:
-            logger.error(f"Failed to initialise Kafka producer: {e}")
-    return kafka_producer
+    with kafka_producer_lock:
+        if kafka_producer is None:
+            try:
+                kafka_producer = KafkaProducer(
+                    bootstrap_servers=KAFKA_BOOTSTRAP_SERVERS.split(","),
+                    value_serializer=lambda v: json.dumps(v).encode("utf-8"),
+                    acks="all",
+                    retries=3,
+                    request_timeout_ms=10000,
+                )
+                logger.info("Kafka producer initialized.")
+            except Exception as e:
+                logger.error(f"Failed to initialise Kafka producer: {e}")
+        return kafka_producer
+
+
+def kafka_ready() -> bool:
+    """Report what is known now. A missing connection is retried in the background, so a probe never waits for Kafka."""
+    if kafka_producer is None and not kafka_producer_lock.locked():
+        threading.Thread(target=get_kafka_producer, daemon=True).start()
+    return kafka_producer is not None
+
+
+def close_kafka_producer():
+    global kafka_producer
+    with kafka_producer_lock:
+        producer, kafka_producer = kafka_producer, None
+    if producer is not None:
+        producer.close(timeout=5)
 
 
 # ---- Healing Decision Matrix ----
@@ -518,6 +535,7 @@ async def shutdown_event():
             await consumer_task
         except asyncio.CancelledError:
             pass
+    await asyncio.to_thread(close_kafka_producer)
 
 
 @app.get("/")
@@ -536,7 +554,7 @@ def healthz():
                 "k8s_connected": False, "execution": "DISABLED_PENDING_GUARD",
                 "consumer": dict(consumer_state)}
     k8s_ok = core_v1 is not None
-    kafka_ok = get_kafka_producer() is not None
+    kafka_ok = kafka_ready()
     return {
         "status":           "UP",
         "k8s_connected":    k8s_ok,
@@ -590,6 +608,11 @@ def decision_claim_id(decision_id):
     return str(uuid.UUID(hex=decision_id[4:], version=4))
 
 
+def recorded_decisions(decision_id):
+    return [r["envelope"] for r in r1_client.records() if r["envelope"].get("decision_id") == decision_id
+            and r["envelope"].get("event_type") == "DECISION"]
+
+
 def audit_refusal(route, reason, context):
     # Operational audit (log), not an O event: B0 forbids even GUARD_VERDICT (contract 7.4).
     logger.warning("MODE_AUDIT %s", json.dumps({"route": route, "reason": reason, "context": context}, sort_keys=True))
@@ -604,15 +627,14 @@ async def manual_heal(request: "Request" = None):
     try:
         body = request.state.command_body
         fields(body, {"decision_id"})
-        context = r1_client.context()
+        context = await asyncio.to_thread(r1_client.context)
         context = {key: context.get(key) for key in ("run_id", "trial_id", "group")}
         if context["run_id"] != r1_client.run or context["trial_id"] != r1_client.trial:
             raise Refused("RUN_CONTEXT", 409)
         if context != request.state.command_guard.policy["context"]:
             raise Refused("RUN_CONTEXT", 409)
         # Only authenticated gateway records can supply a proposal, never a request's source label.
-        found = [r["envelope"] for r in r1_client.records() if r["envelope"].get("decision_id") == body["decision_id"]
-                 and r["envelope"].get("event_type") == "DECISION"]
+        found = await asyncio.to_thread(recorded_decisions, body["decision_id"])
         if len(found) != 1:
             raise Refused("DECISION_MISSING_OR_AMBIGUOUS", 409)
         decision = found[0]

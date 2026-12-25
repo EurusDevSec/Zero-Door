@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import time
 from types import SimpleNamespace
 import unittest
 import uuid
@@ -27,6 +28,84 @@ def load(name):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+class KafkaLifecycleTests(unittest.IsolatedAsyncioTestCase):
+    """The producer connects off the request path, exists once and is closed with the process."""
+    def setUp(self):
+        self.modules = [load("nemesis"), load("hephaestus")]
+
+    def fake_kafka(self, module, connect_s=0.0, error=None):
+        made = []
+        class Producer:
+            def __init__(self, **_):
+                time.sleep(connect_s)
+                if error is not None:
+                    raise error
+                self.closed = False
+                made.append(self)
+            def close(self, timeout=None):
+                self.closed = True
+        patcher = patch.object(module, "KafkaProducer", Producer)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        return made
+
+    async def health(self, module):
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=module.app), base_url="http://offline") as client:
+            started = time.monotonic()
+            body = (await client.get("/healthz")).json()
+            return body, time.monotonic() - started
+
+    async def test_health_answers_at_once_while_the_broker_is_down(self):
+        for module in self.modules:
+            with self.subTest(module.__name__):
+                self.fake_kafka(module, connect_s=1.0, error=RuntimeError("no broker"))
+                for _ in range(2):
+                    body, elapsed = await self.health(module)
+                    self.assertIs(False, body["kafka_connected"])
+                    self.assertLess(elapsed, 0.5)  # Kubernetes gives a probe one second
+
+    async def test_health_reports_the_broker_once_connected(self):
+        for module in self.modules:
+            with self.subTest(module.__name__):
+                made = self.fake_kafka(module)
+                for _ in range(100):
+                    if (await self.health(module))[0]["kafka_connected"]:
+                        break
+                    await asyncio.sleep(0.01)
+                self.assertIs(True, (await self.health(module))[0]["kafka_connected"])
+                self.assertEqual(1, len(made))
+
+    async def test_concurrent_first_use_creates_one_producer(self):
+        for module in self.modules:
+            with self.subTest(module.__name__):
+                made = self.fake_kafka(module, connect_s=0.1)
+                got = await asyncio.gather(*(asyncio.to_thread(module.get_kafka_producer) for _ in range(4)))
+                self.assertEqual(1, len(made))
+                self.assertEqual({id(made[0])}, {id(producer) for producer in got})
+
+    async def test_shutdown_stops_the_consumer_and_closes_the_producer(self):
+        for module in self.modules:
+            with self.subTest(module.__name__):
+                made, consumers = self.fake_kafka(module), []
+                class Consumer:
+                    def __init__(self, *_, **__):
+                        self.closed = False
+                        consumers.append(self)
+                    def poll(self, **_):
+                        time.sleep(0.02)
+                        return {}
+                    def close(self):
+                        self.closed = True
+                with patch.object(module, "KafkaConsumer", Consumer):
+                    await module.app.router.startup()
+                    module.get_kafka_producer()
+                    await asyncio.sleep(0.1)
+                    await asyncio.wait_for(module.app.router.shutdown(), 5)
+                    self.assertTrue(made[0].closed)
+                    self.assertTrue(all(consumer.closed for consumer in consumers))
+                    self.assertEqual(module.__name__ == "zer12_nemesis", bool(consumers))
 
 
 class EntrypointTests(unittest.IsolatedAsyncioTestCase):

@@ -76,6 +76,7 @@ app = FastAPI(title="Nemesis Agent — AI Attack Strategist")
 
 # ---- Kafka clients ----
 kafka_producer: Optional[KafkaProducer] = None
+kafka_producer_lock = threading.Lock()
 kafka_consumer: Optional[KafkaConsumer] = None
 
 # ---- LLM client ----
@@ -96,19 +97,35 @@ def get_next_gemini_key() -> str:
 
 def get_kafka_producer() -> KafkaProducer:
     global kafka_producer
-    if kafka_producer is None:
-        try:
-            kafka_producer = KafkaProducer(
-                bootstrap_servers=KAFKA_BOOTSTRAP_SERVERS.split(","),
-                value_serializer=lambda v: json.dumps(v).encode("utf-8"),
-                acks="all",
-                retries=3,
-                request_timeout_ms=10000,
-            )
-            logger.info("Kafka producer initialized.")
-        except Exception as e:
-            logger.error(f"Failed to initialize Kafka producer: {e}")
-    return kafka_producer
+    with kafka_producer_lock:
+        if kafka_producer is None:
+            try:
+                kafka_producer = KafkaProducer(
+                    bootstrap_servers=KAFKA_BOOTSTRAP_SERVERS.split(","),
+                    value_serializer=lambda v: json.dumps(v).encode("utf-8"),
+                    acks="all",
+                    retries=3,
+                    request_timeout_ms=10000,
+                )
+                logger.info("Kafka producer initialized.")
+            except Exception as e:
+                logger.error(f"Failed to initialize Kafka producer: {e}")
+        return kafka_producer
+
+
+def kafka_ready() -> bool:
+    """Report what is known now. A missing connection is retried in the background, so a probe never waits for Kafka."""
+    if kafka_producer is None and not kafka_producer_lock.locked():
+        threading.Thread(target=get_kafka_producer, daemon=True).start()
+    return kafka_producer is not None
+
+
+def close_kafka_producer():
+    global kafka_producer
+    with kafka_producer_lock:
+        producer, kafka_producer = kafka_producer, None
+    if producer is not None:
+        producer.close(timeout=5)
 
 
 def get_llm_client(api_key: Optional[str] = None) -> OpenAI:
@@ -420,10 +437,22 @@ async def consume_results_loop():
 
 # ---- FastAPI startup ----
 
+results_task = None
+
+
 @app.on_event("startup")
 async def startup_event():
-    asyncio.create_task(consume_results_loop())
+    global results_task
+    results_task = asyncio.create_task(consume_results_loop())
     logger.info("Nemesis Agent started. Results consumer loop running.")
+
+
+@app.on_event("shutdown")
+async def shutdown_event():
+    if results_task is not None:
+        results_task.cancel()
+        await asyncio.gather(results_task, return_exceptions=True)
+    await asyncio.to_thread(close_kafka_producer)
 
 
 # ---- REST API Endpoints ----
@@ -440,14 +469,9 @@ def root():
 
 @app.get("/healthz")
 def healthz():
-    try:
-        producer = get_kafka_producer()
-        kafka_ok = producer is not None
-    except Exception:
-        kafka_ok = False
     return {
         "status": "UP",
-        "kafka_connected": kafka_ok,
+        "kafka_connected": kafka_ready(),
         "llm_provider": LLM_PROVIDER,
     }
 

@@ -16,6 +16,7 @@ import re
 import sys
 import tempfile
 import threading
+import time
 import unittest
 import uuid
 from unittest.mock import patch
@@ -194,6 +195,22 @@ class ManualTrigger(unittest.IsolatedAsyncioTestCase):
         self.labs.append(lab)
         lab.gaia.publish_alert("HIGH_CPU", "frontend", "fixture", 90.0, 80.0, "Synthetic transport only", "WARNING")
         return lab
+
+    async def test_slow_event_reads_do_not_block_other_requests(self):
+        lab = self.lab("BM")
+        decision, records = lab.operator_decision(), lab.healer.r1_client.records
+        def slow_records():
+            time.sleep(0.3)
+            return records()
+        lab.healer.r1_client.records = slow_records
+        request, gaps = asyncio.create_task(lab.trigger(decision["decision_id"])), []
+        while not request.done():
+            before = time.monotonic()
+            await asyncio.sleep(0.01)
+            gaps.append(time.monotonic() - before)
+        self.assertEqual(409, request.result().status_code)
+        self.assertEqual({"detail": "R1_EXECUTOR_DISABLED"}, request.result().json())
+        self.assertLess(max(gaps), 0.2)
 
     async def test_bm_operator_decision_is_admitted_but_production_executor_stays_disabled(self):
         lab = self.lab("BM")
