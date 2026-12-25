@@ -87,7 +87,7 @@ func (e *HTTPFloodExecutor) Execute(ctx context.Context, cmd AttackCommand) Atta
 	defer ticker.Stop()
 	start := time.Now()
 	startedAt := NowISO()
-	var attempts, failures int64
+	var attempts, failures, cut int64
 	var wg sync.WaitGroup
 	for i := 0; i < concurrency; i++ {
 		wg.Add(1)
@@ -120,13 +120,20 @@ func (e *HTTPFloodExecutor) Execute(ctx context.Context, cmd AttackCommand) Atta
 				response, err := client.Do(req)
 				if err != nil {
 					atomic.AddInt64(&failures, 1)
+					if bounded.Err() != nil {
+						atomic.AddInt64(&cut, 1)
+					}
 					continue
 				}
 				// Bound response work as well as request count. Redirects are never followed.
 				_, readErr := io.Copy(io.Discard, io.LimitReader(response.Body, 65536))
 				closeErr := response.Body.Close()
-				if response.StatusCode < 200 || response.StatusCode >= 300 || readErr != nil || closeErr != nil {
+				statusOK := response.StatusCode >= 200 && response.StatusCode < 300
+				if !statusOK || readErr != nil || closeErr != nil {
 					atomic.AddInt64(&failures, 1)
+					if statusOK && bounded.Err() != nil {
+						atomic.AddInt64(&cut, 1)
+					}
 				}
 			}
 		}()
@@ -136,15 +143,17 @@ func (e *HTTPFloodExecutor) Execute(ctx context.Context, cmd AttackCommand) Atta
 	result.Details.RequestsSent = int(attempts)
 	// Additive raw F summary for the monitored route; it carries only the correlation prefix, finite
 	// attempt/failure counts and the load-window bounds, never an effect verdict. Legacy results stay unchanged.
+	// Failures keeps every attempt without a good response, including those cut when the window closed.
 	if ingress {
 		result.Details.HTTPLoad = &HTTPLoadObservation{Route: reqURL, CorrelationPrefix: prefix,
 			Attempts: int(attempts), Failures: int(failures), StartedAt: startedAt, FinishedAt: NowISO()}
 	}
 	result.Status = "SUCCESS"
-	if ctx.Err() != nil {
+	if interrupted(ctx, start, duration) {
 		result.Status = "TIMEOUT"
 		result.Details.ErrorMessage = "PARENT_CANCELLED"
-	} else if attempts == 0 || failures > 0 {
+	} else if attempts == cut || failures > cut {
+		// Requests cut by the end of the window do not fail the run, unless nothing completed at all.
 		result.Status = "FAILED"
 		result.Details.ErrorMessage = fmt.Sprintf("HTTP_ATTEMPTS_FAILED:%d", failures)
 	}

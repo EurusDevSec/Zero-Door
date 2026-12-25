@@ -52,3 +52,15 @@ func TestPollDoesNotAckBeforeAdmissionOrPublication(t *testing.T) {
 		t.Fatal("valid ack did not release pending", err)
 	}
 }
+
+// Commands are far smaller than 10 KB; a larger minimum lets the broker hold each one for up to MaxWait (10 s).
+func TestConsumerDoesNotWaitForAFullBatch(t *testing.T) {
+	consumer, err := NewConsumer("127.0.0.1:1", "offline", "offline")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer consumer.Close()
+	if config := consumer.reader.(*kgo.Reader).Config(); config.MinBytes != 1 {
+		t.Fatal("broker may delay a small command", config.MinBytes, config.MaxWait)
+	}
+}

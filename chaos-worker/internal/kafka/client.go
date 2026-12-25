@@ -32,8 +32,8 @@ func NewConsumer(bootstrapServers, groupID, topic string) (*Consumer, error) {
 		Brokers:        []string{bootstrapServers},
 		GroupID:        groupID,
 		Topic:          topic,
-		MinBytes:       10e3,  // 10KB
-		MaxBytes:       65536, // 10MB
+		MinBytes:       1,     // deliver a small command at once instead of waiting for a fuller batch
+		MaxBytes:       65536, // 64 KiB
 		CommitInterval: 0,
 		StartOffset:    kgo.LastOffset, // Only process new commands
 	})

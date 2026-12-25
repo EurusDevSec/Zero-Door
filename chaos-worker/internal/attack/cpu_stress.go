@@ -40,8 +40,7 @@ func (e *CPUStressExecutor) Execute(ctx context.Context, cmd AttackCommand) Atta
 	}
 
 	// Determine CPU workers and memory from intensity
-	cpuWorkers := 1
-	memWorkers := 0
+	var cpuWorkers, memWorkers int
 	switch cmd.Parameters.Intensity {
 	case "HIGH":
 		cpuWorkers = 4
@@ -146,7 +145,7 @@ func (e *CPUStressExecutor) Execute(ctx context.Context, cmd AttackCommand) Atta
 	if delErr != nil {
 		result.Status = "FAILED"
 		result.Details.ErrorMessage = "CLEANUP_FAILED"
-	} else if ctx.Err() != nil {
+	} else if interrupted(ctx, start, duration) {
 		result.Status = "TIMEOUT"
 		result.Details.ErrorMessage = "PARENT_CANCELLED"
 	}
