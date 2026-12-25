@@ -50,6 +50,7 @@ config-do
 # Internal notes and personal material: keep on this machine, do not publish
 /local-evidence/
 /learning/
+/docs/de-tai/
 /ZERO_DOOR_RESEARCH_HANDOFF.md
 /ZERO_DOOR_EXPERIMENT_REGISTRY.csv
 /.agent/workflows/

@@ -35,6 +35,12 @@ its evidence folder. One line per lesson: what happened, then the rule. Re-check
 - Treat null IDs explicitly: a `RUN_CONTEXT` record without `trial_id` was counted as a trial.
 - Python `0.0 == 0` is true. Check the type when a field must be an integer count.
 - Copying a file tree across user IDs can fail with EPERM on metadata. Let the owning process write its own files.
+- A pinned runner may read files outside its own worktree: REP-ORDER pins three under the main `scratch/`. Read its source
+  manifest before removing any old worktree or scratch folder.
+- The measurement suites check deadlines. Other work on the machine made a clean control run fail 2 of 107 tests once (load
+  is inferred). Rerun on an idle machine before blaming the code.
+- CI takes the short docs lane only for paths listed in `.github/scripts/ci-lane.sh`. If a test starts to read one of those
+  files, take its path off the list.
 - Shell files must use LF. CRLF stopped a ZER-52 run.
 - Very long Windows paths break copies. Keep evidence folder names short.
 - Reproduce a defect on the old code before fixing it, and keep the regression test.
@@ -46,3 +52,7 @@ its evidence folder. One line per lesson: what happened, then the rule. Re-check
 - Reach the shop through the ingress on port 8080. A port-forward dies with the pod behind it.
 - HTTP load works only on `frontend`; the backends speak gRPC.
 - The full July list is in `docs/archive/agent-2026-07/rules/LESSONS_LEARNED.md`. Search it, do not load it.
+
+## Verifying recovery
+
+- Checkout returned HTTP 500 after the pod was Ready. Verify recovery with distinct successful orders and their timestamps, not replica counts or the latest Prometheus sample.
