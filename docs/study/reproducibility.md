@@ -23,7 +23,7 @@ python -B docs/evidence/ZER-10/crosscheck_zer37.py
 
 Some tests check deadlines of a few hundred milliseconds and can fail on a busy machine. If one does, close other work and run the command again on its own.
 
-To confirm that the tests can catch mistakes, run them against deliberately broken versions of the scorer. This takes about eight minutes; CI runs the same check in four parts:
+To confirm that the tests can catch mistakes, run them against deliberately broken versions of the scorer. This takes about eight minutes; CI spreads the same broken versions over several runners:
 
 ```bash
 python -B docs/evidence/ZER-10/check_mutants.py
