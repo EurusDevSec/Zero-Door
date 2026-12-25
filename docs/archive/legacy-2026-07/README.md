@@ -9,6 +9,7 @@ Lưu để tra cứu, không chạy và không bảo trì. Không file nào ở 
 | `infrastructure/manifests/target-app-raw.yaml` | Bản gốc của Online Boutique. Bản đang dùng là `infrastructure/manifests/target-app.yaml`. |
 | `agent-orchestrator/src/` | Khung Java ban đầu, dự án đã chuyển sang Python. |
 | `secured_ui.png` | Ảnh giao diện cũ, trước Cloudscape. |
+| `docs/` | Ghi chú phiên, quy trình Scrumban, slide và danh mục tài liệu tham khảo của bản đầu, từ tháng 1 đến 6/2026. Trước đây nằm ở gốc `docs/`. |
 
 Muốn chạy đúng như trước, lấy lại commit `c94119e`, là commit cuối còn các file này ở chỗ cũ.
 
