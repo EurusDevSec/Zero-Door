@@ -16,14 +16,17 @@ import unittest
 
 SOURCE = Path(__file__).resolve().parents[1] / "docs/evidence/ZER-10/check_mutants.py"
 
-# Rough run time of the slow mutants, used only to balance the shards. The rest take a few seconds each.
-SECONDS = {"CANCEL_AS_FAILURE": 79, "HTTP_STATUS_ONLY": 60, "H_INTO_O": 48, "MISSING_COUNTS_AS_PASS": 17,
-           "T_REC_FROM_VERIFIED_AT": 12, "UNKNOWN_EFFECT_LEAVES_N": 12, "NO_EFFECT_WITHOUT_COVERAGE": 12,
-           "UNSYNCED_CLOCK_TRUSTED": 12, "EVALUATOR_TRUSTED": 12, "FIX01_CART_ITEM_ONLY": 13}
+# Seconds measured on a CI runner on 25/12/2026, used only to balance the shards. The rest take a few seconds each.
+SECONDS = {"HTTP_STATUS_ONLY": 57, "CANCEL_AS_FAILURE": 55, "H_INTO_O": 51, "MISSING_COUNTS_AS_PASS": 38,
+           "NO_EFFECT_WITHOUT_COVERAGE": 19, "UNKNOWN_EFFECT_LEAVES_N": 19, "T_REC_FROM_VERIFIED_AT": 15,
+           "FIX02_SLOT_WAIT_UNCAPPED": 12, "EVALUATOR_TRUSTED": 11, "UNSYNCED_CLOCK_TRUSTED": 10,
+           "FIX01_ANY_ACK_ACCEPTED": 10, "FIX01_SINK_FOLLOWS_REDIRECT_AND_PROXY": 10,
+           "FIX02_FLUSH_DEADLINE_NOT_PASSED": 10, "FIX02_SINK_WITHOUT_TOTAL_DEADLINE": 10,
+           "FIX02_CLOCK_READING_UNBOUNDED": 8, "FIX02_EMIT_WITHOUT_DEADLINE": 8, "FIX02_CLEANUP_GRACE_FROM_CAP": 7}
 
 
 def seconds(name):
-    return SECONDS.get(name, 6)
+    return SECONDS.get(name, 3)
 
 
 def load():

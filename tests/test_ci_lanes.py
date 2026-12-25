@@ -92,16 +92,23 @@ class Lanes(unittest.TestCase):
         self.assertEqual(sorted(with_tests), sorted(" ".join(matrix["classes"]).split()))
 
     def test_images_are_published_from_the_cache_of_the_build_that_was_checked(self):
-        def build(job):
-            return next(s["with"] for s in JOBS[job]["steps"] if s.get("uses", "").startswith("docker/build-push-action@"))
+        jobs = {job: [s for s in JOBS[job]["steps"] if s.get("uses", "").startswith("docker/build-push-action@")]
+                for job in ("r1-image-build", "publish-images")}
+        check, = (step["with"] for step in jobs["r1-image-build"])
+        self.assertIs(False, check["push"])
+        self.assertEqual("type=gha,scope=${{ matrix.image }}", check["cache-from"])
         built = {v["image"]: (v["context"], v["file"]) for v in JOBS["r1-image-build"]["strategy"]["matrix"]["include"]}
-        published = {v["image"]: (v["context"], v["file"]) for v in JOBS["publish-images"]["strategy"]["matrix"]["include"]}
-        self.assertEqual({"chaos-worker", "gaia", "hephaestus", "nemesis"}, set(published))
-        self.assertLessEqual(published.items(), built.items())
-        self.assertEqual("type=gha,scope=${{ matrix.image }}", build("publish-images")["cache-from"])
-        self.assertEqual("type=gha,scope=${{ matrix.image }}", build("r1-image-build")["cache-from"])
-        self.assertIs(True, build("publish-images")["push"])
-        self.assertIs(False, build("r1-image-build")["push"])
+        images = JOBS["publish-images"]["strategy"]["matrix"]["image"]
+        self.assertEqual(["chaos-worker", "gaia", "hephaestus", "nemesis"], sorted(images))
+        # Each runner of the matrix takes exactly one of the steps.
+        self.assertEqual([f"matrix.image == '{image}'" for image in images],
+                         [step["if"] for step in jobs["publish-images"]])
+        for image, step in zip(images, jobs["publish-images"]):
+            push = step["with"]
+            self.assertEqual(built[image], (push["context"], push["file"]))
+            self.assertIs(True, push["push"])
+            self.assertEqual(f"type=gha,scope={image}", push["cache-from"])
+            self.assertEqual(f"ghcr.io/eurusdevsec/zero-door/{image}:${{{{ github.sha }}}}", push["tags"])
 
     def test_downloaded_linter_is_checked_before_it_runs(self):
         run = next(s["run"] for s in JOBS["go-build"]["steps"] if "golangci-lint\" run" in s.get("run", ""))
