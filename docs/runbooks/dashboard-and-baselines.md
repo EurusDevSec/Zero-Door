@@ -1,5 +1,23 @@
 # Dashboard kết quả và các chế độ đối chứng (ZER-11, ZER-39)
 
+## Cloudscape
+
+Trang chính dùng HTML, CSS và JS trong `agent-orchestrator/nemesis/static/`. Có ba cách mở cùng giao diện.
+
+| Nguồn | Cách mở | Giới hạn |
+|---|---|---|
+| Bản ghi cục bộ | Mở `Cloudscape.html` đã dựng trong thư mục demo riêng | Chỉ phát lại. Kết quả nghiên cứu ở trang con. Dữ liệu không đi vào image. Các liên kết ngoài chỉ mở khi bấm. |
+| Lab đã được duyệt, profile `measurement` đang chạy | `bash start-demo.sh --observe`, mở `http://127.0.0.1:9093/dashboard/` | Dùng Python của Nemesis trên máy chủ. Không bật bốn tác nhân dùng chung. Không có API ghi, khóa vận hành, dữ liệu nghiên cứu hay quyền đọc điểm. |
+| Deployment Nemesis đã có và đang chạy | `bash start-demo.sh --nemesis-only`, mở `http://127.0.0.1:9092/dashboard/` | Cần khóa operator khi đọc trạng thái và nhật ký. Số replica ở API này là số hiện có. Trang điểm dùng khóa reader riêng. |
+
+Chỉ dùng hai đường cuối trong cửa sổ runtime được duyệt. Trên máy khác, đặt `PYTHON` trỏ tới bản Python cài phụ thuộc Nemesis nếu không có venv mặc định. Script không tạo cụm, bật profile hay thay replica. Đường không có tham số vẫn đòi cả hai agent cũ.
+
+Trong chế độ quan sát, browser yêu cầu một lần khi mở, mỗi 15 giây khi hiển thị, và khi bấm làm mới. Mỗi lần đọc 5 truy vấn Prometheus, 1 đầu dò sức khỏe trực tiếp tới frontend và 1 tới Grafana. Xem giá trị Ready của deployment và CPU trung bình 2 phút. Dấu gạch ngang là thiếu dữ liệu. Kafka JMX chỉ cho biết khả năng thu thập metric. Mở Boutique qua Traefik ở cổng 8080, chọn một sản phẩm rồi đối chiếu bộ đếm sau kỳ thu thập. Nguồn khác cũng có thể làm tăng bộ đếm.
+
+Ctrl+C dừng tiến trình quan sát và các tunnel riêng 18080, 9090, 3000. Kiểm tra chúng đã thoát. Trả profile lab về trạng thái đã duyệt theo [runbook tài nguyên](local-resources.md). Mã HTTP 200 của trang chính không chứng minh giao dịch đặt hàng thành công.
+
+## Hồ sơ gốc ZER-11
+
 Runbook này mô tả phần đã làm, cách kiểm offline và kế hoạch runtime chờ duyệt. Hiện **chưa** chạy cluster, Docker hay model. Bằng chứng nằm ở [docs/evidence/ZER-11](../evidence/ZER-11/README.md).
 
 ## 1. Đã làm gì
