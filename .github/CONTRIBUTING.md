@@ -1,48 +1,68 @@
 # Contributing to ZERO DOOR
 
-First off, thank you for contributing to the **ZERO DOOR** project! This document outlines the standards and workflows for our development process.
+Thank you for your interest in the project. ZERO DOOR is a student research project, so correctness and traceable evidence matter more than new features. Read the [README](../README.md) first for the scope and the safety limits.
 
-## 🛠 Development Workflow
-We follow the **GitHub Flow** and **Scrumban** methodology:
-1. **Pick a Task:** Select an issue from the [GitHub Project Board](https://github.com/EurusDevSec/Zero-Door/projects).
-2. **Branching:** Create a new branch from `main` using the naming convention below.
-3. **Development:** Implement your changes, ensuring code follows the project's tech stack (Java/Go).
-4. **Commit:** Use **Conventional Commits** for all messages.
-5. **Pull Request:** Open a PR against `main` using our PR Template.
+## Report a problem
 
-## 🌿 Branch Naming Conventions
-Branches must follow this format: `<type>/<task-id>-<short-description>`
+Open a [GitHub issue](https://github.com/EurusDevSec/Zero-Door/issues) with the steps to reproduce it, the expected result, the actual result and the commit you used. Remove credentials and personal data from logs before you post them.
 
-* **feature/**: New features (e.g., `feature/s3-gaia-core`)
-* **bugfix/**: Fixing issues (e.g., `bugfix/s10-kafka-connection`)
-* **infra/**: Infrastructure and K8s setup (e.g., `infra/s1-repo-setup`)
-* **docs/**: Documentation changes (e.g., `docs/s11-final-report`)
+## Set up
 
-## 💬 Commit Message Conventions
-We enforce **Conventional Commits** to maintain a clean and readable history:
+You need Git, Bash (Git Bash on Windows), Python 3.11 and, for the Chaos Worker, Go 1.21 or later. The tests need no Docker, cluster or API key.
 
-Format: `<type>: <description>`
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Git Bash on Windows: source .venv/Scripts/activate
+python -m pip install --require-hashes -r tests/requirements-command-guards.lock
+python -m pip install --require-hashes -r tests/requirements-yaml.lock
+python -m pip install --require-hashes -r tests/requirements-lint.lock
+```
 
-* **feat**: A new feature (e.g., `feat: implement anomaly detection in Gaia`)
-* **fix**: A bug fix (e.g., `fix: resolve memory leak in Chaos Worker`)
-* **docs**: Documentation only changes (e.g., `docs: update README with K8s guide`)
-* **style**: Changes that do not affect the meaning of the code (white-space, formatting)
-* **refactor**: A code change that neither fixes a bug nor adds a feature
-* **test**: Adding missing tests or correcting existing tests
-* **chore**: Changes to the build process or auxiliary tools/libraries
+## Make a change
 
-Example: `feat: add Spring AI integration for Nemesis payload generation`
+1. Create a branch from `main`. Start its name with the work item or the type of change, for example `zer-33-baseline-source-ledger` or `fix/worker-status`.
+2. Keep the change focused. Add or update a test when behavior changes.
+3. Update the documentation that describes what you changed.
+4. Write commits as [Conventional Commits](https://www.conventionalcommits.org): `type(scope): what changed`, for example `fix(gaia): handle empty log pages`. Common types are `feat`, `fix`, `docs`, `test`, `refactor`, `ci` and `chore`.
 
-## 🔎 Pull Request Process
-1. Ensure your code compiles successfully (`mvn compile` or `go build`).
-2. Update the `docs/` or `README.md` if your changes introduce new functionality.
-3. Link your PR to the corresponding issue (e.g., `Fixes #1`).
-4. Wait for a review from the Project Lead (Hoàng) or assigned teammate.
+## Check your change
 
-## 🛡️ Coding Standards
-* **Java**: Follow standard Spring Boot coding styles.
-* **Go**: Use `gofmt` for consistent formatting.
-* **K8s**: Ensure all manifests are valid YAML.
+```bash
+ruff check .
+python -B tests/test_command_guards.py    # run the test files that cover your change
+bash tests/shell/run.sh                   # after changing a shell script
+```
 
+For the Chaos Worker:
 
+```bash
+cd chaos-worker
+gofmt -l .                                # prints nothing when the formatting is correct
+go vet ./...
+go test ./...
+```
 
+A new `tests/test_*.py` file must also be added to [`ci.yml`](workflows/ci.yml); a test fails if CI skips it.
+
+## Files that must not change
+
+Results of completed studies refer to exact file contents. Do not edit or reformat these without agreeing on it first:
+
+- Recorded evidence in `docs/evidence/`.
+- Measurement code in `agent-orchestrator/measurement/` and its tests, `tests/test_measurement_*.py`.
+- The command guards: `command_guard.py` in Nemesis and Hephaestus, and `chaos-worker/internal/guard/`.
+- The SQL injection fixture in `services/sqli-fixture/` and the executor in `chaos-worker/internal/attack/sqli*.go`.
+
+Do not run a formatter over the whole repository. The linters only check.
+
+## Open a pull request
+
+1. Open it against `main` and fill in the template. Say what you tested and what you did not.
+2. Make sure CI passes.
+3. Wait for a maintainer's review. Pull requests are merged with a merge commit.
+
+## Safety
+
+- Never commit credentials, `.env` files or Terraform state.
+- Run the fault-injection tools only in an isolated local cluster that you own.
+- Do not add payloads or targets beyond the locked scenario.
