@@ -638,8 +638,7 @@ async def get_api_status():
     errors = []
     queries = {
         "replicas": 'kube_deployment_status_replicas{namespace="target-app"}',
-        # include zero-door for stress pods
-        "cpu": 'sum(rate(container_cpu_usage_seconds_total{namespace=~"target-app|zero-door", container!=""}[2m])) by (pod)',
+        "cpu": 'sum(rate(container_cpu_usage_seconds_total{namespace="target-app", container!="", container!="POD"}[2m])) by (pod)',
     }
     try:
         async with httpx.AsyncClient(timeout=3.0) as client:
@@ -797,7 +796,4 @@ def results_file(run_id: str, name: str):
 
 
 # ---- Mount Dashboard Static Files ----
-try:
-    app.mount("/dashboard", StaticFiles(directory="static", html=True), name="dashboard")
-except Exception as e:
-    logger.warning(f"Failed to mount static directory: {e}")
+app.mount("/dashboard", StaticFiles(directory=Path(__file__).resolve().parent / "static", html=True), name="dashboard")

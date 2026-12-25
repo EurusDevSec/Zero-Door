@@ -66,6 +66,7 @@ function page() {
         // KPI table: header row, then one row per KPI; column 2 is the verdict cell.
         shown: () => ({ state: element("state").textContent, kpi: element("kpi").textContent, downloads: element("downloads").children.length,
                         verdicts: element("kpi").children.slice(1).map(tr => tr.children[2].textContent),
+                        uptime: element("uptime").textContent, rates: element("rates").textContent,
                         run: ctx.document.body.dataset.run, banner: element("banner").textContent }),
     };
     return p;
@@ -85,6 +86,19 @@ const check = (name, fn) => cases.push({ name, fn });
 const cleared = s => s.kpi === "" && s.downloads === 0 && s.run === "";
 const every = (s, verdict) => s.verdicts.length === 4 && s.verdicts.every(v => v === verdict);
 const showsPass = (s, run = RUN_A) => every(s, "PASS") && s.downloads === 3 && s.run === run;
+
+check("formal_exclusions_replace_previous_recovery_results", async () => {
+    const p = await loaded();
+    const v = view(RUN_B, "UNKNOWN");
+    const { mttd, reaction, counts } = v.kpi;
+    v.kpi = { mttd, reaction, counts, labels: {}, recovery: { MTTR: "NOT_EVALUABLE_BY_DESIGN" } };
+    v.uptime = { status: "NOT_MEASURED" };
+    p.ok("/runs/" + RUN_B, v);
+    await p.choose(RUN_B);
+    const s = p.shown();
+    return [s.run === RUN_B && s.verdicts.join(",") === "UNKNOWN,—,—,UNKNOWN" &&
+            s.rates.includes("Excluded by design") && s.uptime.includes("NOT_MEASURED") && !s.kpi.includes("PASS"), s];
+});
 
 // Fatal answers on refresh after a good view: the cached PASS must disappear (ZR11-01).
 for (const [status, detail, state] of [[422, "ARTIFACT_HASH_MISMATCH", "ARTIFACT_ERROR"], [422, "SCHEMA_UNSUPPORTED", "ARTIFACT_ERROR"],

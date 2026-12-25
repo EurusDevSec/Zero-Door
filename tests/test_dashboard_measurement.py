@@ -251,6 +251,34 @@ class AdapterIntegrity(unittest.TestCase):
         self.rewrite("score.json", data.replace(b'"mean_observed_s": 30.0', b'"mean_observed_s": 3.0'), rehash=False)
         self.assertEqual(422, self.refused("ARTIFACT_HASH_MISMATCH").status)
 
+    def test_formal_recovery_exclusion_is_explicit_and_versioned(self):
+        doc = json.loads((self.root / "b1_recovered/score.json").read_bytes())
+        doc["method_version"] = "zer53-formal-v3"
+        doc["inputs"]["formal_evidence_sha256"] = "b" * 64
+        run = doc["runs"][0]
+        metrics = run["metrics"]
+        kpi = metrics["kpi"]
+        for key in ("mttr_120", "mttr_180", "recovered_rate", "failure_rate", "unknown_rate"):
+            kpi.pop(key, None)
+        omitted = "NOT_EVALUABLE_BY_DESIGN"
+        kpi["recovery"] = dict.fromkeys(("M7", "M8", "MTTR", "TotalRecovery"), omitted)
+        metrics["uptime"] = {"status": "NOT_MEASURED"}
+        for incident in run["incidents"]:
+            incident.update(mttr=omitted, total=None)
+        self.mv.check_document(doc, self.entry)
+        v = self.mv.build_view(self.entry, doc)
+        self.assertEqual(v["kpi"], kpi)
+        self.assertEqual(v["uptime"], metrics["uptime"])
+        for obj, key, bad in ((doc, "method_version", "unknown"),
+                              (doc["inputs"], "formal_evidence_sha256", "x"),
+                              (metrics, "uptime", {"status": "OK"}),
+                              (run["incidents"][0], "mttr", 0),
+                              (kpi["recovery"], "MTTR", "PASS"),
+                              (kpi, "mttr_120", {}), (kpi, "reaction", None)):
+            with self.subTest(key=key), patch.dict(obj, {key: bad}):
+                with self.assertRaises(self.mv.ResultError):
+                    self.mv.check_document(doc, self.entry)
+
     def test_malformed_nonfinite_duplicate_and_schema(self):
         good = (self.root / "b1_recovered/score.json").read_bytes()
         for broken, reason in [(good.replace(b'"mean_observed_s": 30.0', b'"mean_observed_s": NaN'), "ARTIFACT_MALFORMED"),
@@ -448,6 +476,14 @@ class Http(unittest.IsolatedAsyncioTestCase):
         run = view_module().register(root, "b1_recovered")["run_id"]
         os.environ["ZD_RESULTS_ROOT"] = str(root)
         return root, run
+
+    async def test_dashboard_mount_is_relative_to_the_module(self):
+        page = await self.request("GET", "/dashboard/")
+        self.assertEqual(200, page.status_code)
+        self.assertIn('data-view="operator"', page.text)
+        for path in ("style.css", "app.js"):
+            self.assertEqual(200, (await self.request("GET", "/dashboard/" + path)).status_code)
+        self.assertEqual(401, (await self.request("GET", "/api/status")).status_code)
 
     async def test_status_reports_no_data_and_source_error_not_zero(self):
         FakeHttp.answers = {"kube_deployment": ConnectionError("down")}
