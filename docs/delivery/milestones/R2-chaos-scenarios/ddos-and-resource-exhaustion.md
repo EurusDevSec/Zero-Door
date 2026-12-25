@@ -4,7 +4,7 @@
 
 Hoàng yêu cầu dừng ZER-43 và chuyển ZER-14/43/44/45 cùng ZER-15 sang bổ sung theo [SCOPE](../../SCOPE.md). Không thực hiện phiên chẩn đoán 60 phút từng đề xuất; mọi proposal/runtime phía dưới là lịch sử, không cấp quyền chạy mới. Giữ runtime07 AC NOT_MET, resource rollback đã kiểm nhưng overall cleanup INCOMPLETE do business0/3. Không thay raw evidence, không mở thêm DNS/CPU/load. Gói này chỉ sửa tài liệu và metadata Linear, chưa commit/push/merge.
 
-[Milestone R2](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R2-chaos-scenarios/README.md) · [Checkpoint](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/NOW.md)
+[Milestone R2](README.md) · Checkpoint (`NOW.md`, chỉ có trên máy)
 
 **Issue Linear:** [ZER-14](https://linear.app/zero-door/issue/ZER-14/ddos-l7-va-can-tai-nguyen-djung-muc-tieu). Nguồn đối chiếu: `R2-T02`. Ghi chú này giữ yêu cầu kỹ thuật và bàn giao; AC/trạng thái/lịch hiện hành đọc issue Linear.
 
@@ -41,13 +41,13 @@ Case catalog, ground truth/action set và seed/tải tái lập; tách biến th
 
 ## Phụ thuộc cần đối chiếu
 
-[R0-T02](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R0-foundations/local-lab.md), [R1-T01](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R1-measurement/event-contract.md), [R1-T04-S01](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R1-measurement/guards-and-ci.md) (mục nguồn trong ghi chú), [R0-T04](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R0-foundations/research-questions.md).
+[R0-T02](../R0-foundations/local-lab.md), [R1-T01](../R1-measurement/event-contract.md), [R1-T04-S01](../R1-measurement/guards-and-ci.md) (mục nguồn trong ghi chú), [R0-T04](../R0-foundations/research-questions.md).
 
 Đây là prerequisite candidate; đọc contract/evidence trước khi tạo relation, không chặn theo thứ tự thư mục.
 
 ## Bàn giao kỹ thuật
 
-Chưa có bàn giao thực thi mới. Khi thực hiện, ghi issue Linear và thời điểm đọc AC, HEAD/dirty, phạm vi file/thao tác, kiểm tra/kết quả, evidence, giới hạn và bước tiếp theo. Theo [WORKFLOW](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/WORKFLOW.md); trạng thái, lịch và phân công cập nhật trên Linear.
+Chưa có bàn giao thực thi mới. Khi thực hiện, ghi issue Linear và thời điểm đọc AC, HEAD/dirty, phạm vi file/thao tác, kiểm tra/kết quả, evidence, giới hạn và bước tiếp theo. Theo [WORKFLOW](../../WORKFLOW.md); trạng thái, lịch và phân công cập nhật trên Linear.
 
 ## Gói kế tiếp duy nhất — ZER-43 cho Claude triển khai offline — 27/10/2026
 

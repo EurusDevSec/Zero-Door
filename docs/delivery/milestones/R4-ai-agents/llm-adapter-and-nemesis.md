@@ -75,9 +75,9 @@ Giữ AC này đầy đủ. ZER-48 chỉ cung cấp AC01 cho parent; không tự
 Làm tại C:/Users/ACER/.codex/worktrees/zer-46-publication/zero_door. HEAD đọc lại 0b72eddff03e86fea0d19ac593da34c59479aaaa; tree tương ứng main merge33001a34e4e0283fee4c2b710ab3abb4a4bd0a94. Đây là checkpoint, Claude phải kiểm HEAD/dirty hiện tại trước sửa; không chạy trên primary R còn mã cũ/dirty.
 
 Đọc theo thứ tự:
-1. AGENTS.md tại checkout; [agent safeguards primary](R:/_Projects/Eurus_Workspace/zero_door/docs/runbooks/agent-safeguards.md) bắt buộc kể cả sau mất context.
+1. AGENTS.md tại checkout; agent safeguards primary (`agent-safeguards.md`, chỉ có trên máy) bắt buộc kể cả sau mất context.
 2. docs/delivery/README.md, NOW.md, WORKFLOW.md; .agent/rules/CONTEXT.md và .agent/workflows/session_memory.md chỉ làm ngữ cảnh, xác minh với Git/source.
-3. [SCOPE primary — quyết định SQLi-only28/10](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/SCOPE.md), note này và AC sống ZER-48/ZER-19 qua named connection linear_zero_door. Không dùng connector S-cool; thiếu công cụ không là lý do thay auth/tokens. Nếu không đọc live được, nêu rõ đang dùng snapshot ngày trên.
+3. [SCOPE primary — quyết định SQLi-only28/10](../../SCOPE.md), note này và AC sống ZER-48/ZER-19 qua named connection linear_zero_door. Không dùng connector S-cool; thiếu công cụ không là lý do thay auth/tokens. Nếu không đọc live được, nêu rõ đang dùng snapshot ngày trên.
 4. docs/evidence/ZER-36/{README.md,verification.md,live-receipt.json,retest.json}; infrastructure/scripts/verify-llm-backend.py và .sh; docs/evidence/ZER-37/ và agent-orchestrator/event_pipeline/contract.py cho trace/schema. Chỉ mở dữ liệu liên quan, không dump raw thư mục hoặc credentials.
 5. docs/evidence/R3-G3/README.md để giữ ranh giới component/integration.
 
@@ -104,7 +104,7 @@ Bàn giao một gói: HEAD/base/dirty và allowlist, diff/source hashes, AC → 
 
 # Issue — LLM adapter chung và Nemesis
 
-[Milestone R4](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R4-ai-agents/README.md) · [Checkpoint](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/NOW.md)
+[Milestone R4](README.md) · Checkpoint (`NOW.md`, chỉ có trên máy)
 
 **Issue Linear:** [ZER-19](https://linear.app/zero-door/issue/ZER-19/llm-adapter-chung-va-nemesis). Nguồn đối chiếu: `R4-T01`. Ghi chú này giữ yêu cầu kỹ thuật và bàn giao; AC/trạng thái/lịch hiện hành đọc issue Linear.
 
@@ -136,10 +136,10 @@ Một phiên tự kết thúc trong budget; log stop/cancel và số gọi model
 
 ## Phụ thuộc cần đối chiếu
 
-[R0-T03](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R0-foundations/llm-backend.md), [R2-T01](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R2-chaos-scenarios/sqli-fixture.md), [R2-T03](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R2-chaos-scenarios/combined-run-and-cleanup.md).
+[R0-T03](../R0-foundations/llm-backend.md), [R2-T01](../R2-chaos-scenarios/sqli-fixture.md), [R2-T03](../R2-chaos-scenarios/combined-run-and-cleanup.md).
 
 Đây là prerequisite candidate; đọc contract/evidence trước khi tạo relation, không chặn theo thứ tự thư mục.
 
 ## Bàn giao kỹ thuật
 
-Chưa có bàn giao thực thi mới. Khi thực hiện, ghi issue Linear và thời điểm đọc AC, HEAD/dirty, phạm vi file/thao tác, kiểm tra/kết quả, evidence, giới hạn và bước tiếp theo. Theo [WORKFLOW](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/WORKFLOW.md); trạng thái, lịch và phân công cập nhật trên Linear.
+Chưa có bàn giao thực thi mới. Khi thực hiện, ghi issue Linear và thời điểm đọc AC, HEAD/dirty, phạm vi file/thao tác, kiểm tra/kết quả, evidence, giới hạn và bước tiếp theo. Theo [WORKFLOW](../../WORKFLOW.md); trạng thái, lịch và phân công cập nhật trên Linear.

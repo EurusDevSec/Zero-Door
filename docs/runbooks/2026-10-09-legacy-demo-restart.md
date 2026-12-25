@@ -1,6 +1,6 @@
 # Chạy lại demo ZERO DOOR bản cũ trên Windows
 
-Hướng dẫn lệnh đã chuyển sang Bash ngày 18/10/2026. Phần quan sát/ngày/revision 09/10 bên dưới vẫn là lịch sử. Chức năng entry point mới, mặc định thực nghiệm và quản lý tunnel xem [Bash tooling](R:/_Projects/Eurus_Workspace/zero_door/docs/runbooks/bash-tooling.md).
+Hướng dẫn lệnh đã chuyển sang Bash ngày 18/10/2026. Phần quan sát/ngày/revision 09/10 bên dưới vẫn là lịch sử. Chức năng entry point mới, mặc định thực nghiệm và quản lý tunnel xem [Bash tooling](bash-tooling.md).
 
 Ngày hướng dẫn: 09/10/2026. Mục tiêu: mở lại bản trước recovery roadmap để quan sát chức năng hiện có. Hướng dẫn đã đối chiếu script/mã tại HEAD 6337b319b075bf389d484a6be13a4bc094f94a82; chưa chạy demo thành công trong lượt soạn này, chưa sửa mã hoặc khởi động cluster.
 
@@ -8,9 +8,9 @@ Snapshot chỉ đọc lúc khoảng 13:21 Asia/Saigon: context hiện tại là 
 
 ## Tài liệu cũ và cách sử dụng
 
-- [demo_script.md](R:/_Projects/Eurus_Workspace/zero_door/docs/demo_script.md): bố cục trình diễn và thao tác dashboard. Các lời thoại về model sẵn sàng, MTTR 1,01s, downtime 1,34s và ưu thế nghiên cứu chưa đủ bằng chứng; dùng quan sát thực tế trong lần chạy mới.
-- [start-demo.sh](R:/_Projects/Eurus_Workspace/zero_door/start-demo.sh): bản Bash từ 18/10 kiểm tra đúng context, quản lý các tunnel của chính nó trong một terminal và thoát lỗi khi kiểm tra thất bại. Không tạo cluster, deploy dịch vụ hay cấu hình ingress. Phần B cho phép chạy từng tunnel thủ công trong terminal riêng.
-- [phase2_runbook.md](R:/_Projects/Eurus_Workspace/zero_door/docs/runbooks/phase2_runbook.md), [phase3_runbook.md](R:/_Projects/Eurus_Workspace/zero_door/docs/runbooks/phase3_runbook.md), [phase4_runbook.md](R:/_Projects/Eurus_Workspace/zero_door/docs/runbooks/phase4_runbook.md): tra thành phần. Một số URL có prefix /nemesis hoặc /hephaestus qua ingress; hướng dẫn này dùng port-forward trực tiếp với URL tương ứng.
+- [demo_script.md](../demo_script.md): bố cục trình diễn và thao tác dashboard. Các lời thoại về model sẵn sàng, MTTR 1,01s, downtime 1,34s và ưu thế nghiên cứu chưa đủ bằng chứng; dùng quan sát thực tế trong lần chạy mới.
+- [start-demo.sh](../../start-demo.sh): bản Bash từ 18/10 kiểm tra đúng context, quản lý các tunnel của chính nó trong một terminal và thoát lỗi khi kiểm tra thất bại. Không tạo cluster, deploy dịch vụ hay cấu hình ingress. Phần B cho phép chạy từng tunnel thủ công trong terminal riêng.
+- [phase2_runbook.md](phase2_runbook.md), [phase3_runbook.md](phase3_runbook.md), [phase4_runbook.md](phase4_runbook.md): tra thành phần. Một số URL có prefix /nemesis hoặc /hephaestus qua ingress; hướng dẫn này dùng port-forward trực tiếp với URL tương ứng.
 
 ## A. Kiểm tra và khởi động cluster cũ
 

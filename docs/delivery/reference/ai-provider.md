@@ -1,6 +1,6 @@
 # Vai trò AI và lựa chọn provider
 
-[Tổng quan](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/README.md)
+[Tổng quan](../README.md)
 
 Đây là thiết kế/đề xuất đã chuyển từ roadmap 17/10, chưa phải xác nhận provider đang hoạt động. Thông tin model, quyền và chi phí phải xác minh lại khi chọn backend. Claude Code là công cụ phát triển, không mặc định là backend runtime.
 

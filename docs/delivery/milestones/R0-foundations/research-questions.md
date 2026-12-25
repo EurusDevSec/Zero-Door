@@ -1,6 +1,6 @@
 # Issue — Khóa câu hỏi nghiên cứu và thiết kế đối chứng
 
-[Milestone R0](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R0-foundations/README.md) · [Checkpoint](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/NOW.md)
+[Milestone R0](README.md) · Checkpoint (`NOW.md`, chỉ có trên máy)
 
 **Issue Linear:** [ZER-8](https://linear.app/zero-door/issue/ZER-8/khoa-cau-hoi-nghien-cuu-va-thiet-ke-djoi-chung). Nguồn đối chiếu: `R0-T04`. Ghi chú này giữ yêu cầu kỹ thuật và bàn giao; AC/trạng thái/lịch hiện hành đọc issue Linear.
 
@@ -32,13 +32,13 @@ Ma trận đối chứng và điều kiện B3; nếu bỏ B3 thì bỏ claim ư
 
 ## Phụ thuộc cần đối chiếu
 
-[R0-T01](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R0-foundations/scope-and-criteria.md).
+[R0-T01](scope-and-criteria.md).
 
 Đây là prerequisite candidate; đọc contract/evidence trước khi tạo relation, không chặn theo thứ tự thư mục.
 
 ## Bàn giao kỹ thuật
 
-Chưa có bàn giao thực thi mới. Khi thực hiện, ghi issue Linear và thời điểm đọc AC, HEAD/dirty, phạm vi file/thao tác, kiểm tra/kết quả, evidence, giới hạn và bước tiếp theo. Theo [WORKFLOW](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/WORKFLOW.md); trạng thái, lịch và phân công cập nhật trên Linear.
+Chưa có bàn giao thực thi mới. Khi thực hiện, ghi issue Linear và thời điểm đọc AC, HEAD/dirty, phạm vi file/thao tác, kiểm tra/kết quả, evidence, giới hạn và bước tiếp theo. Theo [WORKFLOW](../../WORKFLOW.md); trạng thái, lịch và phân công cập nhật trên Linear.
 
 
 ## Gói Claude — ZER-8 và đối chiếu ZER-5 — 19/10/2026, 07:42 +07:00
@@ -101,7 +101,7 @@ Bàn giao nối cuối ghi chú này: HEAD/dirty trước và sau, file/hash art
 
 **Kết quả: gói đủ để Codex review cả hai phần.** Claude nhường quyền ghi checkout cho Codex. Không tự đóng ZER-8/ZER-5, không đổi Linear, không commit/push.
 
-**Artifact.** [docs/evidence/ZER-8/research-design.md](R:/_Projects/Eurus_Workspace/zero_door/docs/evidence/ZER-8/research-design.md), SHA-256 `51ee6e1199a63fdef388ebbbe0857737ae0d146c5ef38742d30b51ff0ec1adfd`, 476 dòng. Đối chiếu ZER-5 nằm ở mục “Đối chiếu nghiệm thu ZER-5 — Claude” cuối [scope-and-criteria.md](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R0-foundations/scope-and-criteria.md).
+**Artifact.** [docs/evidence/ZER-8/research-design.md](../../../evidence/ZER-8/research-design.md), SHA-256 `51ee6e1199a63fdef388ebbbe0857737ae0d146c5ef38742d30b51ff0ec1adfd`, 476 dòng. Đối chiếu ZER-5 nằm ở mục “Đối chiếu nghiệm thu ZER-5 — Claude” cuối [scope-and-criteria.md](scope-and-criteria.md).
 
 **Baseline.**
 - Trước: 07:45:22 +07:00, nhánh zer-34-lab-acceptance, HEAD 968cc50f3797c243b8fa26e5327db647a8644802, staged rỗng. Dirty có sẵn: AGENTS.md, NOW.md, README.md, WORKFLOW.md, research-questions.md (M) và WORKING-AGREEMENT.md (untracked).
