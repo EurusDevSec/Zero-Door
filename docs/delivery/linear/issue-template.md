@@ -31,4 +31,4 @@ Automated/manual/integration phù hợp rủi ro; environment/synthetic data, su
 
 Project/team/milestone/parent theo ID thật. Assignee/priority/estimate/due/cycle chỉ theo quyền và quyết định tương ứng. Mã R*-T*-S* là alias provenance; Linear ID là định danh delivery chuẩn. Không lặp tên/ngày/status trong technical body như một bản metadata khác.
 
-Ready khi contract/AC/prerequisite/metadata/verification đủ rõ và thực thi được trong quyền hiện có. Quyết định bắt buộc còn OPEN thì Backlog, hoặc chỉ mở phần chuẩn bị có boundary rõ. Done theo [QA và Done](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/WORKFLOW.md).
+Ready khi contract/AC/prerequisite/metadata/verification đủ rõ và thực thi được trong quyền hiện có. Quyết định bắt buộc còn OPEN thì Backlog, hoặc chỉ mở phần chuẩn bị có boundary rõ. Done theo [QA và Done](../WORKFLOW.md).

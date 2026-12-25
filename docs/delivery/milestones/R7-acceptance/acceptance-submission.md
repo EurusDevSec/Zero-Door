@@ -1,6 +1,6 @@
 # Issue — Nộp hồ sơ và thực hiện nghiệm thu
 
-[Milestone R7](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R7-acceptance/README.md) · [Checkpoint](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/NOW.md)
+[Milestone R7](README.md) · Checkpoint (`NOW.md`, chỉ có trên máy)
 
 **Issue Linear:** [ZER-31](https://linear.app/zero-door/issue/ZER-31/nop-ho-so-va-thuc-hien-nghiem-thu). Nguồn đối chiếu: `R7-T03`. Ghi chú này giữ yêu cầu kỹ thuật và bàn giao; AC/trạng thái/lịch hiện hành đọc issue Linear.
 
@@ -37,10 +37,10 @@ Hồ sơ/kết quả nghiệm thu thực tế; nếu còn nghĩa vụ bắt bu�
 
 ## Phụ thuộc cần đối chiếu
 
-[R7-T01](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R7-acceptance/peer-review.md), [R7-T02](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R7-acceptance/report-and-deliverables.md).
+[R7-T01](peer-review.md), [R7-T02](report-and-deliverables.md).
 
 Đây là prerequisite candidate; đọc contract/evidence trước khi tạo relation, không chặn theo thứ tự thư mục.
 
 ## Bàn giao kỹ thuật
 
-Chưa có bàn giao thực thi mới. Khi thực hiện, ghi issue Linear và thời điểm đọc AC, HEAD/dirty, phạm vi file/thao tác, kiểm tra/kết quả, evidence, giới hạn và bước tiếp theo. Theo [WORKFLOW](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/WORKFLOW.md); trạng thái, lịch và phân công cập nhật trên Linear.
+Chưa có bàn giao thực thi mới. Khi thực hiện, ghi issue Linear và thời điểm đọc AC, HEAD/dirty, phạm vi file/thao tác, kiểm tra/kết quả, evidence, giới hạn và bước tiếp theo. Theo [WORKFLOW](../../WORKFLOW.md); trạng thái, lịch và phân công cập nhật trên Linear.

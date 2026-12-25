@@ -1,6 +1,6 @@
 # Phạm vi và tiêu chí nghiên cứu
 
-[Tổng quan](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/README.md)
+[Tổng quan](README.md)
 
 ## Quyết định hiện hành — SQLi-only, Hoàng xác nhận 28/10/2026
 
@@ -44,13 +44,13 @@ Bảy issue chuyển phần bổ sung dùng trạng thái Linear **Canceled kèm
 - **Cam kết đăng ký gốc, không phải hàng đợi ba-vector hiện hành:** SQL Injection, DDoS tầng ứng dụng, Resource Exhaustion; scale up/down, block IP và rollback; MTTD <60s, MTTR <2–3 phút, uptime ≥99,9%. Các phần thu hẹp và khoảng trống được ghi ở quyết định 28/10; không xóa yêu cầu gốc khỏi đối chiếu hồ sơ.
 - Kubernetes phải có **tối thiểu 5 microservices mẫu** theo P104 của bản trích thuyết minh; lab cần chứng minh luồng nghiệp vụ hoạt động, không chỉ đủ số pod.
 - **Quyết định lịch sử 17/10, đã được thay thế ngày 28/10:** Hoàng quyết định trước hết vẫn làm cả ba vector dù đã trao đổi việc thầy khuyên thu hẹp và chọn SQLi. Tại thời điểm đó chưa dùng SQLi-only; từ 28/10 SQLi-only là phạm vi thực hiện hiện hành. Không tự ghi thầy vừa phê duyệt lại cả ba hoặc đã sửa hồ sơ. Phản hồi của thầy về block IP được phản ánh vào R3-T02: phải chặn được nguồn thay vì phát hiện/phục hồi lặp mãi.
-- **Đối chiếu DOCX trực tiếp ngày 17/10:** ngoài KPI tổng, P179 có CPU của target app >80%, P187 có phản ứng <1 phút; P100 yêu cầu cô lập và hồi phục không cần can thiệp, P109 dashboard thời gian thực, P176 tích hợp LLM; sản phẩm gồm source/manifests, video, bảng đo, báo cáo, slide/poster. Các mốc phản ứng/phát hiện/hồi phục và mẫu số CPU phải được định nghĩa riêng tại R0-T01-S02/R1, không tự đồng nhất. Xem [bản trích có hash/vị trí đoạn](R:/_Projects/Eurus_Workspace/zero_door/docs/handoff/2026-10-17-registration-requirements-excerpt.md).
+- **Đối chiếu DOCX trực tiếp ngày 17/10:** ngoài KPI tổng, P179 có CPU của target app >80%, P187 có phản ứng <1 phút; P100 yêu cầu cô lập và hồi phục không cần can thiệp, P109 dashboard thời gian thực, P176 tích hợp LLM; sản phẩm gồm source/manifests, video, bảng đo, báo cáo, slide/poster. Các mốc phản ứng/phát hiện/hồi phục và mẫu số CPU phải được định nghĩa riêng tại R0-T01-S02/R1, không tự đồng nhất. Xem [bản trích có hash/vị trí đoạn](../handoff/2026-10-17-registration-requirements-excerpt.md).
 - Bài cần được chấp nhận đăng trong kỷ yếu trường trước nghiệm thu. Tên kỷ yếu, thông báo nhận bài, mẫu bài và lịch nhận bài chưa có; người dùng chọn chốt sau. Các mốc nộp bài dưới đây là mục tiêu nội bộ, không phải lịch do trường xác nhận.
 - Người đang trao đổi là **Lê Văn Hoàng**, phụ trách kỹ thuật. **Nguyễn Ngọc Hòa** phụ trách báo cáo Word. Nội dung và kết luận khoa học cần hai người cùng đối chiếu với dữ liệu và giảng viên hướng dẫn.
 - Hoàng trước đây nói khoảng 10 giờ/tuần, sau đó ngày 17/10 muốn tăng cường làm việc có kiểm soát cho ZERO DOOR. Chưa có quỹ giờ mới được xác nhận; không tiếp tục coi “30h còn lại trong tháng” của lịch 09/10 là nguồn lực hiện có. Lịch mới là mục tiêu theo phụ thuộc, không phải cam kết đủ người/giờ. Codex/Claude hỗ trợ thực hiện và review theo issue; Hoàng giữ quyết định kỹ thuật, provider/chi phí và các thay đổi lab có hệ quả.
 - Cloud cũ đã tắt. Hạ tầng cloud và dùng credit Azure cho compute được hoãn; lab chạy trên máy hiện tại. Có Azure for Students khoảng 100 USD theo người dùng, nhưng chưa kiểm tra số dư, quyền model, quota hoặc endpoint của subscription.
 
-[Rà soát nguồn và dữ liệu](R:/_Projects/Eurus_Workspace/zero_door/docs/reviews/2026-10-09-research-alignment-audit.md) là căn cứ cho các gói sửa. Những nhận xét trong bản rà soát về việc phải xác nhận đổi stack đã được giải quyết bằng thông tin trực tiếp của người dùng ở trên. Các phát hiện về SQLi, rollback, telemetry và dữ liệu chưa thay đổi.
+[Rà soát nguồn và dữ liệu](../reviews/2026-10-09-research-alignment-audit.md) là căn cứ cho các gói sửa. Những nhận xét trong bản rà soát về việc phải xác nhận đổi stack đã được giải quyết bằng thông tin trực tiếp của người dùng ở trên. Các phát hiện về SQLi, rollback, telemetry và dữ liệu chưa thay đổi.
 
 ## Việc hoãn và thứ tự bắt đầu
 
@@ -64,4 +64,4 @@ Hoãn triển khai Azure compute/cloud cũ, SaaS đa khách hàng, framework age
 - **14/11/2026:** mục tiêu nội bộ nộp bản paper đầu, phụ thuộc nơi và đợt nhận bài; chưa là hạn trường công bố.
 - **31/12/2026:** thời hạn Hoàng cung cấp; khác thời gian trong DOCX như đã ghi ở trên, còn phải đối chiếu hồ sơ có thẩm quyền.
 
-Chi tiết lịch/assignment/status cũ chỉ ở [lịch sử](R:/_Projects/Eurus_Workspace/zero_door/docs/archive/planning/README.md). Lịch delivery sống thuộc Linear sau khi xác minh đúng project và được phép áp metadata. Repo giữ scope/tiêu chí nghiên cứu và bằng chứng; issue AC phải phù hợp các cam kết này, không tự thay scope. Xem [Linear delivery](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/linear/README.md).
+Chi tiết lịch/assignment/status cũ chỉ ở [lịch sử](../archive/planning/README.md). Lịch delivery sống thuộc Linear sau khi xác minh đúng project và được phép áp metadata. Repo giữ scope/tiêu chí nghiên cứu và bằng chứng; issue AC phải phù hợp các cam kết này, không tự thay scope. Xem [Linear delivery](linear/README.md).

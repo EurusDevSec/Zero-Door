@@ -1,6 +1,6 @@
 # Linear Zero Door — Kết nối và mapping
 
-[Delivery](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/README.md) · [Import / receipt](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/linear/import.md) · [Mapping](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/linear/mapping.json) · [Mẫu issue](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/linear/issue-template.md)
+[Delivery](../README.md) · [Import / receipt](import.md) · [Mapping](mapping.json) · [Mẫu issue](issue-template.md)
 
 **Project đã thiết lập:** [ZERO DOOR — Nghiên cứu và nghiệm thu](https://linear.app/zero-door/project/zero-door-nghien-cuu-va-nghiem-thu-d14f8467a039), mã `P-ZER-1`, ID `f6343559-080f-465f-aa7a-eda6074de51f`. Dùng project này, không tạo lại khi chuyển phiên.
 
@@ -24,6 +24,6 @@ Dùng lại connection đã lưu, không `mcp add`, tạo server trùng hoặc �
 
 Các lần sau đọc project/issues/bodies/relations trước cập nhật, reuse IDs đã mapping. Không gửi Slack, chạy lab/LLM hoặc Git publication chỉ vì tracking đã sẵn sàng. Nơi evidence dùng chung, provider/chi phí, metadata chưa chốt và các điều kiện Ready/thực thi tiếp tục xử lý trong issue tương ứng.
 
-Mapping giữ alias/ID/URL, nguồn và receipt, không copy live state. Ready/Done và QA theo [WORKFLOW](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/WORKFLOW.md); bổ sung/resume theo import.md. Chưa có artifact nghiên cứu mới được nghiệm thu trong lần thiết lập.
+Mapping giữ alias/ID/URL, nguồn và receipt, không copy live state. Ready/Done và QA theo [WORKFLOW](../WORKFLOW.md); bổ sung/resume theo import.md. Chưa có artifact nghiên cứu mới được nghiệm thu trong lần thiết lập.
 
-Canonical template: [Linear Project Kit](R:/_Dev_tools/obsidian/oBsidianFolder/Eurus_Vault/99_System/01_Templates/Linear_Project_Kit/00_CANONICAL_ENTRYPOINT.md), v1.0; đã đọc đủ năm file theo thứ tự, không sửa master. Kết nối chính thức: [Linear MCP](https://linear.app/docs/mcp#faq), [Codex MCP](https://learn.chatgpt.com/docs/extend/mcp).
+Canonical template: Linear Project Kit (vault cá nhân, ngoài kho), v1.0; đã đọc đủ năm file theo thứ tự, không sửa master. Kết nối chính thức: [Linear MCP](https://linear.app/docs/mcp#faq), [Codex MCP](https://learn.chatgpt.com/docs/extend/mcp).

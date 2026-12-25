@@ -1,6 +1,6 @@
 # Issue — Khóa phạm vi và tiêu chí đánh giá
 
-[Milestone R0](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R0-foundations/README.md) · [Checkpoint](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/NOW.md)
+[Milestone R0](README.md) · Checkpoint (`NOW.md`, chỉ có trên máy)
 
 **Issue Linear:** [ZER-5](https://linear.app/zero-door/issue/ZER-5/khoa-pham-vi-va-tieu-chi-djanh-gia). Nguồn đối chiếu: `R0-T01`. Ghi chú này giữ yêu cầu kỹ thuật và bàn giao; AC/trạng thái/lịch hiện hành đọc issue Linear.
 
@@ -38,7 +38,7 @@ Không có.
 
 ## Bàn giao kỹ thuật
 
-Khi thực hiện, ghi issue Linear và thời điểm đọc AC, HEAD/dirty, phạm vi file/thao tác, kiểm tra/kết quả, evidence, giới hạn và bước tiếp theo. Theo [WORKFLOW](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/WORKFLOW.md); trạng thái, lịch và phân công cập nhật trên Linear.
+Khi thực hiện, ghi issue Linear và thời điểm đọc AC, HEAD/dirty, phạm vi file/thao tác, kiểm tra/kết quả, evidence, giới hạn và bước tiếp theo. Theo [WORKFLOW](../../WORKFLOW.md); trạng thái, lịch và phân công cập nhật trên Linear.
 
 ## Gói giao Claude — ZER-32 — 18/10/2026, 21:25 +07:00
 
@@ -109,7 +109,7 @@ Khi xong, trả một thông báo ngắn cho Hoàng dẫn artifact và bàn giao
 
 **Kết quả: gói đủ để Codex review tổng hợp.** Đây là định nghĩa kèm kiểm logic offline, chưa phải kết quả thực nghiệm. Claude nhường quyền ghi checkout cho Codex. Không tự đóng ZER-32/ZER-5 và không đổi Linear.
 
-**Artifact:** [`docs/evidence/ZER-32/requirements-and-kpi.md`](R:/_Projects/Eurus_Workspace/zero_door/docs/evidence/ZER-32/requirements-and-kpi.md), SHA-256 `afff4068fc0ae5190f2d14f6b089c4e0c883174ff64ce67e6d19e23e6abc370c`, 422 dòng. Nội dung:
+**Artifact:** [`docs/evidence/ZER-32/requirements-and-kpi.md`](../../../evidence/ZER-32/requirements-and-kpi.md), SHA-256 `afff4068fc0ae5190f2d14f6b089c4e0c883174ff64ce67e6d19e23e6abc370c`, 422 dòng. Nội dung:
 - Ma trận RM-01…RM-22.
 - Từ điển phép đo: MTTD, MTTR, total recovery, reaction P187, uptime/downtime, request success rate, CPU P179.
 - Quy tắc dữ liệu và tình huống biên.
@@ -162,15 +162,15 @@ Khi xong, trả một thông báo ngắn cho Hoàng dẫn artifact và bàn giao
 
 ## Review Codex — ZER-32 — 18/10/2026, 22:18 +07:00
 
-**NOT READY:** đã review toàn artifact, đối chiếu AC sống ZER-32/AC-02 ZER-5 và consumer ZER-37/ZER-38. Hash khớp; chạy lại nguyên 112 kiểm OFFLINE đạt. Ba finding P2 tái hiện độc lập: RV-01 hợp khoảng missing/outage sai (có false PASS uptime); RV-02 UNKNOWN_EFFECT thành NO_EFFECT và loại khỏi N; RV-03 N=0 gây lỗi và thiếu verdict. [Báo cáo và gói sửa](R:/_Projects/Eurus_Workspace/zero_door/docs/evidence/ZER-32/codex-review.md) giữ input/expected/actual, giới hạn và yêu cầu sửa gom.
+**NOT READY:** đã review toàn artifact, đối chiếu AC sống ZER-32/AC-02 ZER-5 và consumer ZER-37/ZER-38. Hash khớp; chạy lại nguyên 112 kiểm OFFLINE đạt. Ba finding P2 tái hiện độc lập: RV-01 hợp khoảng missing/outage sai (có false PASS uptime); RV-02 UNKNOWN_EFFECT thành NO_EFFECT và loại khỏi N; RV-03 N=0 gây lỗi và thiếu verdict. [Báo cáo và gói sửa](../../../evidence/ZER-32/codex-review.md) giữ input/expected/actual, giới hạn và yêu cầu sửa gom.
 
 Không sửa artifact/script Claude; chỉ tạo review, scratch reviewer, nối handoff và đổi NOW; giữ dirty ngoài scope. Không lab/LLM/source/Git publication/Linear. Bước tiếp: Claude sửa gom RV-01…RV-03 theo allowlist cũ, tự kiểm/bàn giao hash mới; Codex retest delta/regression. Hoàng chấp nhận D-01…D-05 sau khi sửa logic. Codex nhường ghi khi Hoàng chuyển gói; không tự gửi tin sang phiên khác.
 
 ## Bàn giao Claude — ZER-32 sửa gom RV-01…RV-03 — 18/10/2026, 22:33 +07:00
 
-**Kết quả: đã sửa đủ ba finding, sẵn sàng cho Codex retest delta/regression.** Vẫn là định nghĩa kèm kiểm logic OFFLINE, không phải kết quả lab. Claude nhường quyền ghi checkout cho Codex. Không sửa [báo cáo review](R:/_Projects/Eurus_Workspace/zero_door/docs/evidence/ZER-32/codex-review.md) (`28b58916…cadcfb`, giữ nguyên) và scratch reviewer `codex_review_check.py` (`df66b9c8…40d92`, giữ nguyên).
+**Kết quả: đã sửa đủ ba finding, sẵn sàng cho Codex retest delta/regression.** Vẫn là định nghĩa kèm kiểm logic OFFLINE, không phải kết quả lab. Claude nhường quyền ghi checkout cho Codex. Không sửa [báo cáo review](../../../evidence/ZER-32/codex-review.md) (`28b58916…cadcfb`, giữ nguyên) và scratch reviewer `codex_review_check.py` (`df66b9c8…40d92`, giữ nguyên).
 
-**Artifact:** [`requirements-and-kpi.md`](R:/_Projects/Eurus_Workspace/zero_door/docs/evidence/ZER-32/requirements-and-kpi.md), SHA-256 `12ed9c5a87dc0a9aa77828bd09f6787fad027fa21b5b6aa5a6378d5f325c0f2b`, 526 dòng. Bản trước `afff4068…abc370c`.
+**Artifact:** [`requirements-and-kpi.md`](../../../evidence/ZER-32/requirements-and-kpi.md), SHA-256 `12ed9c5a87dc0a9aa77828bd09f6787fad027fa21b5b6aa5a6378d5f325c0f2b`, 526 dòng. Bản trước `afff4068…abc370c`.
 
 **Baseline lúc nhận gói (22:19):** HEAD `a224ce54…`; artifact `afff4068…`, ghi chú này `98589123…580278`, NOW `f3d579ad…80317`. Ghi chú và NOW vẫn đúng hash đó ngay trước khi nối mục này. Ba file ngoài gói (`AGENTS.md` `fe18d000…`, `docs/delivery/README.md` `c7b9f0f8…`, `WORKING-AGREEMENT.md` `26cd7860…`) không đổi và Claude không động vào.
 
@@ -232,7 +232,7 @@ Hoàng yêu cầu Codex tự sửa phần còn lại, không gửi Claude thêm 
 
 Artifact cuối: SHA-256 eb35f30bdd952ad81ded97d803b7c3cb736cd806dfd09f7a1e13b890646216e9. Checker scratch: ed40ab524c33a8b04374b9b748d6fe8259bac3e252be9e073fc4c9255a8c56f1. HEAD a224ce54fc0e742bbb647c61e6e9201094a9de25, nhánh codex/zer-35-local-lab; không commit.
 
-Kiểm cuối: 190/190 OFFLINE đạt; 18/18 mutant exit 1 có BAD, không crash; phản ví dụ của Codex đúng; link/bảng hợp lệ; git diff --check sạch; hash AGENTS/README/WORKING-AGREEMENT giữ nguyên. Chi tiết actual/expected, hash và giới hạn trong mục “Chốt audit và tự sửa” của [codex-review](R:/_Projects/Eurus_Workspace/zero_door/docs/evidence/ZER-32/codex-review.md).
+Kiểm cuối: 190/190 OFFLINE đạt; 18/18 mutant exit 1 có BAD, không crash; phản ví dụ của Codex đúng; link/bảng hợp lệ; git diff --check sạch; hash AGENTS/README/WORKING-AGREEMENT giữ nguyên. Chi tiết actual/expected, hash và giới hạn trong mục “Chốt audit và tự sửa” của [codex-review](../../../evidence/ZER-32/codex-review.md).
 
 D-01…D-05 đã có khuyến nghị cuối, cần Hoàng chấp nhận phương pháp trước khi dùng làm chuẩn downstream; không tự ghi đã được duyệt. F-01…F-09 ở protocol trước formal run. Gói tài liệu đạt review kỹ thuật; build/CI/runtime/merge N/A có lý do. Chưa đổi Linear/publication, chưa coi kiểm offline là KPI nghiên cứu đạt.
 
@@ -306,7 +306,7 @@ Chỉ hỏi Hoàng khi có mâu thuẫn làm thay đổi cam kết cần quyết
 
 **Kết quả: gói đủ để Codex review; đạt theo snapshot AC trong gói giao.** Claude nhường quyền ghi checkout cho Codex. Không tự đóng ZER-33/ZER-5, không đổi Linear, không commit/push.
 
-**Artifact:** [`docs/evidence/R0-T01-S03/baseline-source-ledger.md`](R:/_Projects/Eurus_Workspace/zero_door/docs/evidence/R0-T01-S03/baseline-source-ledger.md), SHA-256 `383d0b6cd654bfb3bf1fc61219d62f41e40e99a927fe14adf48bacbefafa79d5`, 494 dòng.
+**Artifact:** [`docs/evidence/R0-T01-S03/baseline-source-ledger.md`](../../../evidence/R0-T01-S03/baseline-source-ledger.md), SHA-256 `383d0b6cd654bfb3bf1fc61219d62f41e40e99a927fe14adf48bacbefafa79d5`, 494 dòng.
 
 **Baseline và AC.**
 - Chụp lúc 23:12:07: nhánh `zer-33-baseline-source-ledger`, HEAD `8e7b74f1cacc87387e5f35d078e5b1bb48c318fe`, staged rỗng. Dirty có sẵn gồm 5 file M và `WORKING-AGREEMENT.md` untracked; giữ nguyên, hash ở mục A.1 của artifact.
@@ -341,7 +341,7 @@ Chỉ hỏi Hoàng khi có mâu thuẫn làm thay đổi cam kết cần quyết
 
 ## Codex review và sửa gọn — ZER-33 — 18/10/2026, 23:42 +07:00
 
-**PASS về kỹ thuật tài liệu; chờ Hoàng nghiệm thu.** Codex đã đối chiếu AC sống ZER-33/ZER-5 qua đúng linear_zero_door và review toàn gói; [báo cáo](R:/_Projects/Eurus_Workspace/zero_door/docs/evidence/R0-T01-S03/codex-review.md). Bản nhận 383d0b6c…fa79d5 có một P2 (RV-01): L20/C.4 dẫn tạo/start sang script recreate có xóa cluster. Codex sửa đúng hai hàng 307/330 để dẫn setup-phase1.sh --component cluster và phân biệt nhánh xóa cần quyền riêng; không chuyển thêm vòng Claude. Artifact cuối SHA-256 cbbd334caaeb3e03513939f1ab3563883073d48f38b487087e68ae67a0bb029d.
+**PASS về kỹ thuật tài liệu; chờ Hoàng nghiệm thu.** Codex đã đối chiếu AC sống ZER-33/ZER-5 qua đúng linear_zero_door và review toàn gói; [báo cáo](../../../evidence/R0-T01-S03/codex-review.md). Bản nhận 383d0b6c…fa79d5 có một P2 (RV-01): L20/C.4 dẫn tạo/start sang script recreate có xóa cluster. Codex sửa đúng hai hàng 307/330 để dẫn setup-phase1.sh --component cluster và phân biệt nhánh xóa cần quyền riêng; không chuyển thêm vòng Claude. Artifact cuối SHA-256 cbbd334caaeb3e03513939f1ab3563883073d48f38b487087e68ae67a0bb029d.
 
 Retest: selftest 10/10, run 128 OK/0 FAIL, compare 42/42 nguồn không đổi, link 16/16; exit từng lệnh 0. Kiểm độc lập hash 47 cấu hình, parser JS 8 CSV/40 bản ghi và số liệu/timeline/ảnh/attribution đều khớp. Sau sửa chỉ dẫn nguồn: kiểm đúng delta, bảng/link và bảo toàn; không cần chạy lại suite số học không đổi. ZER-32 giữ nguyên hash. Không chạy lab/model/runner/analysis, không đổi Linear hoặc commit/push. Các UNKNOWN lịch sử/đồng hồ/danh tính/hồ sơ vẫn giữ; PASS này không là runtime/G0.
 
@@ -355,13 +355,13 @@ Publication dùng nhánh zer-33-baseline-source-ledger, cha 8e7b74f1cacc87387e5f
 
 **Kết luận: cả ba AC của ZER-5 có căn cứ kỹ thuật để nghiệm thu; đề nghị Codex review rồi Hoàng quyết định.** Hai issue con ZER-32 và ZER-33 Done không tự đóng issue cha. Nghiệm thu ZER-5 và cập nhật Linear là bước riêng của Hoàng/Codex. Claude không đổi Linear, không commit.
 
-**Phạm vi và nguồn.** Thực hiện trong gói “Gói Claude — ZER-8 và đối chiếu ZER-5” cuối [research-questions.md](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R0-foundations/research-questions.md). Baseline 07:45 +07:00: nhánh zer-34-lab-acceptance, HEAD 968cc50f3797c243b8fa26e5327db647a8644802, staged rỗng; dirty có sẵn ghi ở artifact ZER-8. Claude không đọc được AC sống vì phiên không có linear_zero_door. AC dùng ở đây là ba mục R0-T01-S01…S03 trong [mapping](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/linear/mapping.json) cùng cách đánh số đã dùng trong review ZER-32/33: AC-02 ứng với ZER-32, AC-03 ứng với ZER-33. Codex cần đối chiếu AC sống. Không làm lại ma trận KPI hay ledger đã nghiệm thu.
+**Phạm vi và nguồn.** Thực hiện trong gói “Gói Claude — ZER-8 và đối chiếu ZER-5” cuối [research-questions.md](research-questions.md). Baseline 07:45 +07:00: nhánh zer-34-lab-acceptance, HEAD 968cc50f3797c243b8fa26e5327db647a8644802, staged rỗng; dirty có sẵn ghi ở artifact ZER-8. Claude không đọc được AC sống vì phiên không có linear_zero_door. AC dùng ở đây là ba mục R0-T01-S01…S03 trong [mapping](../../linear/mapping.json) cùng cách đánh số đã dùng trong review ZER-32/33: AC-02 ứng với ZER-32, AC-03 ứng với ZER-33. Codex cần đối chiếu AC sống. Không làm lại ma trận KPI hay ledger đã nghiệm thu.
 
 | AC ZER-5 (snapshot) | Nguồn / file / revision | Bằng chứng đã chấp nhận | Kiểm lại lượt này | Kết luận và khoảng trống |
 | --- | --- | --- | --- | --- |
-| AC-01 — ghi nhận phạm vi đã chốt: Python/Go, Online Boutique, ba vector, KPI, bài được chấp nhận đăng | [SCOPE](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/SCOPE.md) dòng 7 (Python/Go, Boutique), 9 (ba vector, scale/block/rollback, MTTD/MTTR/uptime), 10 (≥5 microservices, P104), 11 (giữ ba vector, quyết định 17/10), 12 (P179/P187/P100/P109/P176 và sản phẩm), 13 (chấp nhận đăng trước nghiệm thu). SHA-256 f73c38d9e9658ddbdbf063ab4c94c80f90fce3faa7af4c448f157711fb4d51c2, revision 1f43ff1, có trong origin/main. [Bản trích DOCX](R:/_Projects/Eurus_Workspace/zero_door/docs/handoff/2026-10-17-registration-requirements-excerpt.md) P104–P109, P208–P211 | ZER-32 RM-01, RM-02, RM-07…RM-10, RM-19…RM-21 truy vết đủ các cam kết này tới phép thử; Hoàng đã nghiệm thu ZER-32 | Đọc từng dòng SCOPE và bản trích; đối chiếu RM tương ứng. Python/Go là USER, khác P208 Java Spring Boot; SCOPE và RM-19 đã ghi lý do. Đối chiếu trích xuất do Codex đọc trực tiếp; tôi chưa trực tiếp đọc DOCX | **Đạt ở mức ghi nhận phạm vi.** Tên kỷ yếu, mẫu và lịch nhận bài còn UNKNOWN; đó là việc của ZER-57, không phải thiếu ghi nhận. Chênh lệch thời hạn tháng 01–06 với 31/12 đã ghi ở SCOPE và ledger ZER-33; đối chiếu hồ sơ ở ZER-64 |
-| AC-02 — ma trận yêu cầu → phép thử; MTTD, MTTR, downtime, uptime, mẫu số | [requirements-and-kpi.md](R:/_Projects/Eurus_Workspace/zero_door/docs/evidence/ZER-32/requirements-and-kpi.md), SHA-256 a5579b900d7f46f34dd95060f28ba179c4d8d94bbbacccdc481f640e4ba3a24c; [review và receipt](R:/_Projects/Eurus_Workspace/zero_door/docs/evidence/ZER-32/codex-review.md), SHA-256 f7c2454e79b8c22d773a3c800abf1778e4be2ef408e886fc902757027098bb16; commit 8e7b74f | Codex review: 190/190 OFFLINE, 18/18 mutant. Hoàng chấp nhận D-01…D-05 lúc 22:48 ngày 18/10. Receipt ghi ZER-32 Done, completedAt 2026-10-18T15:49:46.098Z | Hash file trên đĩa và blob tại 8e7b74f đều khớp a5579b90…; sạch so với HEAD. 13 link local trong artifact và 4 trong review tồn tại. Ngưỡng 60 s, 120/180 s, 99,9% còn nguyên | **Đạt.** F-01…F-09 thuộc protocol ZER-53, không chặn AC-02. Semantics FPR của RM-22 nay có đề xuất ở artifact ZER-8, chờ review |
-| AC-03 — baseline Git/cấu hình, inventory legacy, source ledger H01–H08 | [baseline-source-ledger.md](R:/_Projects/Eurus_Workspace/zero_door/docs/evidence/R0-T01-S03/baseline-source-ledger.md), SHA-256 cbbd334caaeb3e03513939f1ab3563883073d48f38b487087e68ae67a0bb029d; [review](R:/_Projects/Eurus_Workspace/zero_door/docs/evidence/R0-T01-S03/codex-review.md), SHA-256 96ab89ce2def895d59205f025c3424ff87a402b8c31b91126e15915b3b177d7e; commit 10a26b0 | Codex review PASS sau sửa RV-01. Hoàng nghiệm thu 18/10. NOW ghi ZER-33 Done, completedAt 2026-10-18T16:58:27.655Z | Hash file và blob tại 10a26b0 khớp; sạch so với HEAD. 16 link local trong artifact và 1 trong review tồn tại. 9 CSV dưới docs/experiments giữ hash trong suốt lượt này | **Đạt.** Các UNKNOWN lịch sử (chat gốc, hồ sơ gia hạn, danh tính hp8001, log cloud/LLM, nguyên nhân E3 FAILED, chất lượng đồng hồ) là giới hạn nguồn đã ghi đúng theo AC |
+| AC-01 — ghi nhận phạm vi đã chốt: Python/Go, Online Boutique, ba vector, KPI, bài được chấp nhận đăng | [SCOPE](../../SCOPE.md) dòng 7 (Python/Go, Boutique), 9 (ba vector, scale/block/rollback, MTTD/MTTR/uptime), 10 (≥5 microservices, P104), 11 (giữ ba vector, quyết định 17/10), 12 (P179/P187/P100/P109/P176 và sản phẩm), 13 (chấp nhận đăng trước nghiệm thu). SHA-256 f73c38d9e9658ddbdbf063ab4c94c80f90fce3faa7af4c448f157711fb4d51c2, revision 1f43ff1, có trong origin/main. [Bản trích DOCX](../../../handoff/2026-10-17-registration-requirements-excerpt.md) P104–P109, P208–P211 | ZER-32 RM-01, RM-02, RM-07…RM-10, RM-19…RM-21 truy vết đủ các cam kết này tới phép thử; Hoàng đã nghiệm thu ZER-32 | Đọc từng dòng SCOPE và bản trích; đối chiếu RM tương ứng. Python/Go là USER, khác P208 Java Spring Boot; SCOPE và RM-19 đã ghi lý do. Đối chiếu trích xuất do Codex đọc trực tiếp; tôi chưa trực tiếp đọc DOCX | **Đạt ở mức ghi nhận phạm vi.** Tên kỷ yếu, mẫu và lịch nhận bài còn UNKNOWN; đó là việc của ZER-57, không phải thiếu ghi nhận. Chênh lệch thời hạn tháng 01–06 với 31/12 đã ghi ở SCOPE và ledger ZER-33; đối chiếu hồ sơ ở ZER-64 |
+| AC-02 — ma trận yêu cầu → phép thử; MTTD, MTTR, downtime, uptime, mẫu số | [requirements-and-kpi.md](../../../evidence/ZER-32/requirements-and-kpi.md), SHA-256 a5579b900d7f46f34dd95060f28ba179c4d8d94bbbacccdc481f640e4ba3a24c; [review và receipt](../../../evidence/ZER-32/codex-review.md), SHA-256 f7c2454e79b8c22d773a3c800abf1778e4be2ef408e886fc902757027098bb16; commit 8e7b74f | Codex review: 190/190 OFFLINE, 18/18 mutant. Hoàng chấp nhận D-01…D-05 lúc 22:48 ngày 18/10. Receipt ghi ZER-32 Done, completedAt 2026-10-18T15:49:46.098Z | Hash file trên đĩa và blob tại 8e7b74f đều khớp a5579b90…; sạch so với HEAD. 13 link local trong artifact và 4 trong review tồn tại. Ngưỡng 60 s, 120/180 s, 99,9% còn nguyên | **Đạt.** F-01…F-09 thuộc protocol ZER-53, không chặn AC-02. Semantics FPR của RM-22 nay có đề xuất ở artifact ZER-8, chờ review |
+| AC-03 — baseline Git/cấu hình, inventory legacy, source ledger H01–H08 | [baseline-source-ledger.md](../../../evidence/R0-T01-S03/baseline-source-ledger.md), SHA-256 cbbd334caaeb3e03513939f1ab3563883073d48f38b487087e68ae67a0bb029d; [review](../../../evidence/R0-T01-S03/codex-review.md), SHA-256 96ab89ce2def895d59205f025c3424ff87a402b8c31b91126e15915b3b177d7e; commit 10a26b0 | Codex review PASS sau sửa RV-01. Hoàng nghiệm thu 18/10. NOW ghi ZER-33 Done, completedAt 2026-10-18T16:58:27.655Z | Hash file và blob tại 10a26b0 khớp; sạch so với HEAD. 16 link local trong artifact và 1 trong review tồn tại. 9 CSV dưới docs/experiments giữ hash trong suốt lượt này | **Đạt.** Các UNKNOWN lịch sử (chat gốc, hồ sơ gia hạn, danh tính hp8001, log cloud/LLM, nguyên nhân E3 FAILED, chất lượng đồng hồ) là giới hạn nguồn đã ghi đúng theo AC |
 
 **Publication.** Đọc Git chỉ đọc khoảng 07:50 +07:00 (git ls-remote): origin/zer-33-baseline-source-ledger ở 10a26b0, origin/zer-34-lab-acceptance ở 968cc50; cả hai chứa 8e7b74f và 10a26b0. origin/main ở 5471b58 chưa chứa hai commit này; nhánh zer-32-requirements-kpi không có trên remote. Theo WORKFLOW, issue tài liệu có thể ghi merge là N/A có lý do; việc có mở PR đưa các commit tài liệu vào main hay không là quyết định publication riêng, không chặn nghiệm thu ZER-5.
 

@@ -1,6 +1,6 @@
 # Issue — Chốt kỹ thuật và lưu hồ sơ R5
 
-[Milestone R5](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R5-integration/README.md) · [Checkpoint](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/NOW.md)
+[Milestone R5](README.md) · Checkpoint (`NOW.md`, chỉ có trên máy)
 
 **Issue Linear:** [ZER-25](https://linear.app/zero-door/issue/ZER-25/chot-ky-thuat-va-luu-ho-so-r5). Nguồn đối chiếu: `R5-T03`. Ghi chú này giữ yêu cầu kỹ thuật và lưu hồ sơ; AC/trạng thái/lịch hiện hành đọc issue Linear.
 
@@ -32,7 +32,7 @@ Ma trận RQ → cấu hình → metric → claim khớp log/code; source ledger
 
 ## Phụ thuộc cần đối chiếu
 
-[R5-T02](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R5-integration/pilot-and-war-game.md).
+[R5-T02](pilot-and-war-game.md).
 
 Đây là prerequisite candidate; đọc contract/evidence trước khi tạo relation, không chặn theo thứ tự thư mục.
 

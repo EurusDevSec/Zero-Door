@@ -1,6 +1,6 @@
 # Nhập delivery vào Linear — đã thực hiện
 
-[Project P-ZER-1](https://linear.app/zero-door/project/zero-door-nghien-cuu-va-nghiem-thu-d14f8467a039) · [Kết nối và mapping](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/linear/README.md) · [Scope](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/SCOPE.md)
+[Project P-ZER-1](https://linear.app/zero-door/project/zero-door-nghien-cuu-va-nghiem-thu-d14f8467a039) · [Kết nối và mapping](README.md) · [Scope](../SCOPE.md)
 
 Đã thực hiện theo yêu cầu trực tiếp của người dùng ngày 17/10/2026, bằng connection linear_zero_door/team ZER. Mapping có ID/URL thật; không chạy lại như một import mới.
 

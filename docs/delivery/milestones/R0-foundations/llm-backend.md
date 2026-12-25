@@ -1,6 +1,6 @@
 # Issue — Xác nhận một backend LLM thật
 
-[Milestone R0](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R0-foundations/README.md) · [Checkpoint](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/NOW.md)
+[Milestone R0](README.md) · Checkpoint (`NOW.md`, chỉ có trên máy)
 
 **Issue Linear:** [ZER-7](https://linear.app/zero-door/issue/ZER-7/xac-nhan-mot-backend-llm-that). Nguồn đối chiếu: `R0-T03`. Ghi chú này giữ yêu cầu kỹ thuật và bàn giao; AC/trạng thái/lịch hiện hành đọc issue Linear.
 
@@ -32,13 +32,13 @@ Log tình huống lỗi và kiểm chứng fallback không bị ghi nhãn là qu
 
 ## Phụ thuộc cần đối chiếu
 
-[R0-T01](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R0-foundations/scope-and-criteria.md).
+[R0-T01](scope-and-criteria.md).
 
 Đây là prerequisite candidate; đọc contract/evidence trước khi tạo relation, không chặn theo thứ tự thư mục.
 
 ## Bàn giao kỹ thuật
 
-Chưa có bàn giao thực thi mới. Khi thực hiện, ghi issue Linear và thời điểm đọc AC, HEAD/dirty, phạm vi file/thao tác, kiểm tra/kết quả, evidence, giới hạn và bước tiếp theo. Theo [WORKFLOW](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/WORKFLOW.md); trạng thái, lịch và phân công cập nhật trên Linear.
+Chưa có bàn giao thực thi mới. Khi thực hiện, ghi issue Linear và thời điểm đọc AC, HEAD/dirty, phạm vi file/thao tác, kiểm tra/kết quả, evidence, giới hạn và bước tiếp theo. Theo [WORKFLOW](../../WORKFLOW.md); trạng thái, lịch và phân công cập nhật trên Linear.
 
 ## Phạm vi phiên Codex — 19/10/2026, 11:09 +07:00
 
@@ -119,7 +119,7 @@ Baseline HEAD df5d542aaf726e62ea8ccb17a94490cd88322ee0, nhánh zer-5-scope-accep
 
 ## Bàn giao Claude — review độc lập ZER-36/ZER-7, ZER-8 và G0 — 19/10/2026, 11:40 +07:00
 
-**Báo cáo:** [claude-review.md](R:/_Projects/Eurus_Workspace/zero_door/docs/evidence/ZER-36/claude-review.md), SHA-256 8413a2ab834b606f537b6a7f3e36cdf1a031b5b5bb21f45b5f480112a56fcfbe. Review-only; chưa phải Hoàng nghiệm thu hay publication. Quyền ghi trả lại Codex.
+**Báo cáo:** [claude-review.md](../../../evidence/ZER-36/claude-review.md), SHA-256 8413a2ab834b606f537b6a7f3e36cdf1a031b5b5bb21f45b5f480112a56fcfbe. Review-only; chưa phải Hoàng nghiệm thu hay publication. Quyền ghi trả lại Codex.
 
 - **Baseline:** HEAD df5d542aaf726e62ea8ccb17a94490cd88322ee0, nhánh zer-5-scope-acceptance, staged rỗng. Tám hash của gói khớp lúc nhận và không đổi sau review. Delta của Claude: tạo báo cáo, nối mục này, chèn con trỏ NOW. Scratch kiểm riêng ở scratch/zer36/claude/.
 - **AC sống UNKNOWN với Claude:** không có linear_zero_door, không dùng connector thay thế. Review dựa trên snapshot AC trong gói.

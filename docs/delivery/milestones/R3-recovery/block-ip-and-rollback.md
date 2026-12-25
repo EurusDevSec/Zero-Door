@@ -6,7 +6,7 @@ Theo [SCOPE](../../SCOPE.md), ZER-17 chỉ block IP/TTL/benign cho SQLi; giữ y
 
 Phạm vi phiên thu hẹp: HEAD9567830020954bf3f30fd5a74240747be0c8ec1c, branch zer-42-bounded-sqli; dirty giữ nguyên ngoài12file delivery trong scratch/scope-sqli-20261028/intake.json. Chỉ docs + Linear scope/state/dependency; không lab/code/Git publication. AC live đọc cùng parent/sub-issue ngày28/10; source/evidence hiện có chưa đủ để gọi ZER-46 Ready/Done.
 
-[Milestone R3](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R3-recovery/README.md) · [Checkpoint](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/NOW.md)
+[Milestone R3](README.md) · Checkpoint (`NOW.md`, chỉ có trên máy)
 
 **Issue Linear:** [ZER-17](https://linear.app/zero-door/issue/ZER-17/block-ip-thuc-thi-djuoc-va-rollback-djung-phien-ban). Nguồn đối chiếu: `R3-T02`. Ghi chú này giữ yêu cầu kỹ thuật và bàn giao; AC/trạng thái/lịch hiện hành đọc issue Linear.
 
@@ -43,13 +43,13 @@ Danh tính trước/sau và dịch vụ hồi phục; thay annotation riêng l�
 
 ## Phụ thuộc cần đối chiếu
 
-[R1-T02](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R1-measurement/probes-and-metrics.md), [R2-T01](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R2-chaos-scenarios/sqli-fixture.md).
+[R1-T02](../R1-measurement/probes-and-metrics.md), [R2-T01](../R2-chaos-scenarios/sqli-fixture.md).
 
 Đây là prerequisite candidate; đọc contract/evidence trước khi tạo relation, không chặn theo thứ tự thư mục.
 
 ## Bàn giao kỹ thuật
 
-Chưa có bàn giao thực thi mới. Khi thực hiện, ghi issue Linear và thời điểm đọc AC, HEAD/dirty, phạm vi file/thao tác, kiểm tra/kết quả, evidence, giới hạn và bước tiếp theo. Theo [WORKFLOW](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/WORKFLOW.md); trạng thái, lịch và phân công cập nhật trên Linear.
+Chưa có bàn giao thực thi mới. Khi thực hiện, ghi issue Linear và thời điểm đọc AC, HEAD/dirty, phạm vi file/thao tác, kiểm tra/kết quả, evidence, giới hạn và bước tiếp theo. Theo [WORKFLOW](../../WORKFLOW.md); trạng thái, lịch và phân công cập nhật trên Linear.
 
 
 ### ZER-46 technical acceptance and publication — 28/10/2026

@@ -2,7 +2,7 @@
 
 **Điều chỉnh phạm vi 28/10/2026:** [SCOPE](SCOPE.md) khóa SQLi-only theo yêu cầu Hoàng, thay quyết định ba-vector. Gate/AC hiện hành chỉ tính phần còn giữ; yêu cầu chuyển bổ sung vẫn ghi chưa đáp ứng nguồn, không thành PASS/Done. Trước chọn/giao việc phải đọc quyết định này; không mở lại ZER-43 hoặc gây thêm fault chỉ vì note lịch sử yêu cầu. Quy tắc review/evidence/guard và quyền thực thi không thay.
 
-[Tổng quan](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/README.md) · [Checkpoint](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/NOW.md)
+[Tổng quan](README.md) · Checkpoint (`NOW.md`, chỉ có trên máy)
 
 ## Nguồn chuẩn và đơn vị công việc
 
@@ -82,12 +82,12 @@ Milestone cần bằng chứng tích hợp riêng, không đóng vì tất cả 
 - Tách legacy/pilot/formal; giữ mọi failure, ground truth boundary, model/prompt/config/version, usage/cost và đối chứng. Không bắt AI thắng để báo cáo đạt.
 - Test/QA theo thay đổi thực tế; không nhân ma trận tenant/browser hoặc bộ checks S-cool không liên quan.
 
-Report tối thiểu: case/AC, context, steps/data, expected, actual, result, artifact, defect và retest revision/result. Defect có repro, impact, scope và regression cụ thể; dùng convention thực tế của team. Xem [phép đo](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/reference/verification.md) để thiết kế protocol chi tiết.
+Report tối thiểu: case/AC, context, steps/data, expected, actual, result, artifact, defect và retest revision/result. Defect có repro, impact, scope và regression cụ thể; dùng convention thực tế của team. Xem [phép đo](reference/verification.md) để thiết kế protocol chi tiết.
 
 ## Evidence và lịch
 
 Artifact dự kiến tại `docs/evidence/<issue-id>/`; alias cũ chỉ giữ cho đầu ra đã được nêu trong kế hoạch. Cần chốt nơi chia sẻ để Hòa/reviewer truy cập. Đường dẫn `R:` và file dirty không chứng minh reviewer đã xem; không tạo GitHub blob URL khi chưa có revision/file remote. Không upload DOCX cá nhân, secrets hay dữ liệu nhạy cảm ngoài quyền.
 
-Lịch và phân công cũ được giữ trong [archive](R:/_Projects/Eurus_Workspace/zero_door/docs/archive/planning/README.md), không tiếp tục chỉnh như lịch sống. Ngày mới/estimate/assignee/cycle chỉ áp trên Linear khi đã được xác nhận trong quyền được giao. Không bịa capacity hoặc tự dời lịch trường; khi trễ phải ghi gap, ảnh hưởng và dự báo có căn cứ.
+Lịch và phân công cũ được giữ trong [archive](../archive/planning/README.md), không tiếp tục chỉnh như lịch sống. Ngày mới/estimate/assignee/cycle chỉ áp trên Linear khi đã được xác nhận trong quyền được giao. Không bịa capacity hoặc tự dời lịch trường; khi trễ phải ghi gap, ảnh hưởng và dự báo có căn cứ.
 
 Cloud/model/lab/triển khai là hành động riêng. Một issue trong backlog hoặc một phép thử được mô tả không tự cấp quyền chạy nó. Quyết định provider/credential/chi phí, thay đổi cluster có hệ quả và publication vẫn theo Hoàng.

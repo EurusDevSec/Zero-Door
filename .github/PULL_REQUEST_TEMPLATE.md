@@ -16,8 +16,8 @@ Fixes # (issue number)
 - [ ] 🎯 Other (specify)
 
 ## ✅ Definitioni of Done (DoD) Checklist
-- [ ] Code follow convention(Java/Go)
-- [ ] Ran in Test Local and not error compile (`mvn compile` / `go build`)
+- [ ] Code follows the conventions in `CONTRIBUTING.md` (Python/Go)
+- [ ] Lint and the related tests pass locally (`ruff check .` / `go test ./...`)
 - [ ] Wrote Unit Test or Integration Test for new feat
 - [ ] Documentation `docs/` or `READMEmd` are mapping update
 - [ ] Not contain sensitive information(secret key, API key), hard-code in code

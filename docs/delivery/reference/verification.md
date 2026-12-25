@@ -1,6 +1,6 @@
 # Phép đo và kiểm chứng
 
-[Tổng quan](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/README.md)
+[Tổng quan](../README.md)
 
 ## Kiểm chứng và thiết kế thực nghiệm
 

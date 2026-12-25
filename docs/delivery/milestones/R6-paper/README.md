@@ -1,6 +1,6 @@
 # Milestone R6 — Thực nghiệm và bài báo
 
-[Tổng quan](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/README.md) · [Checkpoint](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/NOW.md)
+[Tổng quan](../../README.md) · Checkpoint (`NOW.md`, chỉ có trên máy)
 
 ## Điều kiện nghiệm thu tích hợp
 
@@ -10,9 +10,9 @@ Milestone **R6** đã được tạo trong [project P-ZER-1](https://linear.app/
 
 ## Issues
 
-- [Chuẩn bị bài báo trong lúc hoàn thiện kỹ thuật](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R6-paper/paper-preparation.md) — [ZER-26](https://linear.app/zero-door/issue/ZER-26/chuan-bi-bai-bao-trong-luc-hoan-thien-ky-thuat) (nguồn `R6-T01`).
-- [Thực nghiệm chính thức và khóa dữ liệu](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R6-paper/formal-experiments.md) — [ZER-27](https://linear.app/zero-door/issue/ZER-27/thuc-nghiem-chinh-thuc-va-khoa-du-lieu) (nguồn `R6-T02`).
-- [Hoàn thiện và nộp bản paper đầu](R:/_Projects/Eurus_Workspace/zero_door/docs/delivery/milestones/R6-paper/paper-submission.md) — [ZER-28](https://linear.app/zero-door/issue/ZER-28/hoan-thien-va-nop-ban-paper-djau) (nguồn `R6-T03`).
+- [Chuẩn bị bài báo trong lúc hoàn thiện kỹ thuật](paper-preparation.md) — [ZER-26](https://linear.app/zero-door/issue/ZER-26/chuan-bi-bai-bao-trong-luc-hoan-thien-ky-thuat) (nguồn `R6-T01`).
+- Thực nghiệm chính thức và khóa dữ liệu (`formal-experiments.md`, chỉ có trên máy) — [ZER-27](https://linear.app/zero-door/issue/ZER-27/thuc-nghiem-chinh-thuc-va-khoa-du-lieu) (nguồn `R6-T02`).
+- [Hoàn thiện và nộp bản paper đầu](paper-submission.md) — [ZER-28](https://linear.app/zero-door/issue/ZER-28/hoan-thien-va-nop-ban-paper-djau) (nguồn `R6-T03`).
 
 Đối chiếu evidence của các issue với gate, ghi kết quả kiểm chứng có revision và giới hạn rồi liên kết từ Linear. Tất cả issue Done không tự chứng minh milestone đạt; gate đạt không thay bằng chứng KPI hoặc chấp nhận bài báo.
 
