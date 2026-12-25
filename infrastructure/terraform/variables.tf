@@ -19,7 +19,7 @@ variable "ssh_public_key_path" {
 variable "region" {
   description = "DigitalOcean region"
   type        = string
-  default     = "sgp1"  # Singapore — gần Việt Nam nhất
+  default     = "sgp1" # Singapore — gần Việt Nam nhất
 }
 
 variable "droplet_size" {

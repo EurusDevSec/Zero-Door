@@ -1,0 +1,11 @@
+# golangci-lint 1.64: its default linters plus gofmt.
+linters:
+  enable:
+    - gofmt
+
+issues:
+  exclude-rules:
+    # The guard package is frozen, tests included: evidence refers to its exact source.
+    - path: internal/guard/.*_test\.go
+      linters:
+        - errcheck

@@ -3,7 +3,6 @@ import sys
 import math
 from pathlib import Path
 import json
-import time
 import asyncio
 import logging
 import uuid
@@ -290,7 +289,7 @@ async def call_gemini_native(api_key: str, model: str, system_prompt: str, user_
         res_json = response.json()
         try:
             return res_json["candidates"][0]["content"]["parts"][0]["text"]
-        except (KeyError, IndexError) as e:
+        except (KeyError, IndexError):
             logger.error("Unexpected model response structure")
             raise RuntimeError("Failed to parse response from Gemini API")
 

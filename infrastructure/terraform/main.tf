@@ -23,7 +23,7 @@ resource "digitalocean_ssh_key" "zero_door" {
 resource "digitalocean_droplet" "zero_door" {
   name     = "zero-door-k3s"
   region   = var.region
-  size     = var.droplet_size   # s-4vcpu-8gb (~$48/tháng)
+  size     = var.droplet_size # s-4vcpu-8gb (~$48/tháng)
   image    = "ubuntu-22-04-x64"
   ssh_keys = [digitalocean_ssh_key.zero_door.fingerprint]
 

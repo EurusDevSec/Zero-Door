@@ -8,7 +8,6 @@ from pathlib import Path
 import queue
 import subprocess
 import threading
-import time
 
 from demo_agents import ROOT, OUT, SOURCE, MODEL, NAMESPACE, NAME, OWNER, VERSION, HttpxTransport, new_id, now, canonical
 from event_pipeline.llm import MAX_BYTES

@@ -1,6 +1,7 @@
 """Offline checks that the docs lane, the mutant shards and the final CI gate cannot drop a check."""
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import unittest
@@ -62,6 +63,14 @@ class Lanes(unittest.TestCase):
         self.assertFalse(passes("docs", go_build="failure"))
         self.assertFalse(passes("docs", quick="failure"))
         self.assertFalse(passes("", quick="success", go_build="skipped"))
+
+    def test_every_test_file_runs_in_the_pipeline(self):
+        runs = "\n".join(step.get("run", "") for name in CHECKS for step in JOBS[name]["steps"])
+        called = set(re.findall(r"\btest_\w+\.py\b", runs))
+        self.assertIn("verify-measurement.sh --offline", runs)  # discovers its suites by this name pattern:
+        self.assertIn('pattern="test_measurement_*.py"', (ROOT / "infrastructure/scripts/verify-measurement.py").read_text(encoding="utf-8"))
+        called |= {path.name for path in (ROOT / "tests").glob("test_measurement_*.py")}
+        self.assertEqual(set(), {path.name for path in (ROOT / "tests").glob("test_*.py")} - called)
 
     def test_shards_cover_every_mutant_exactly_once(self):
         mutants = shards.load().MUTANTS
