@@ -2,10 +2,8 @@
 target-version = "py311"
 extend-exclude = [
     "docs",
-    # Legacy runners and cloud deployment helpers, no longer maintained.
-    "infrastructure/scripts/experiment_runner*.py",
+    # Charts for the July 2026 data set, no longer maintained.
     "infrastructure/scripts/analysis.py",
-    "infrastructure/scripts/patch_manifests.py",
 ]
 
 [lint]

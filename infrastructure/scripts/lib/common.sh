@@ -41,6 +41,17 @@ zd_python() {
     done
     zd_die 'Python 3 is required (or set PYTHON to its executable).'
 }
+
+# Interpreter for start-demo.sh: PYTHON, then .venv-demo (setup-demo-env.sh), then the lab environment named in $1.
+zd_demo_python() {
+    local candidate
+    ZD_DEMO_PYTHON=${PYTHON:-}
+    for candidate in "$ZD_ROOT"/.venv-demo/{Scripts/python.exe,bin/python} "$ZD_ROOT/scratch/zer12/$1/Scripts/python.exe"; do
+        [[ -z $ZD_DEMO_PYTHON && -f $candidate ]] && ZD_DEMO_PYTHON=$candidate
+    done
+    [[ -n $ZD_DEMO_PYTHON ]] && "$ZD_DEMO_PYTHON" -B -c 'import fastapi,httpx,pydantic,uvicorn' ||
+        zd_die 'No Python environment for the demo. Run: bash infrastructure/scripts/setup-demo-env.sh (or set PYTHON).'
+}
 zd_kubectl() { command kubectl --context="$ZD_CONTEXT" "$@"; }
 # Helm state stays inside the checkout (gitignored scratch/) unless ZD_HELM_HOME is set,
 # so chart pulls never edit the user's global repositories or cache.

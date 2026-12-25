@@ -19,7 +19,7 @@ task_fixture="$task_temp/checkout with spaces"
 mkdir -p "$task_fixture/infrastructure/scripts/lib" "$task_fixture/infrastructure/manifests" \
     "$task_fixture/infrastructure/helm-values" "$task_temp/bin" "$task_temp/home/.kube"
 for script in start-demo rebuild-nemesis; do cp "$TASK_ROOT/$script.sh" "$task_fixture/"; done
-for script in setup-phase1 setup-phase3 setup-phase4 setup-phase5 setup-local-apps recreate-cluster verify-local-lab; do
+for script in setup-phase1 setup-phase3 setup-phase4 setup-phase5 setup-local-apps setup-demo-env recreate-cluster verify-local-lab; do
     cp "$TASK_ROOT/infrastructure/scripts/$script.sh" "$task_fixture/infrastructure/scripts/"
 done
 cp "$TASK_ROOT/infrastructure/scripts/lib/common.sh" "$task_fixture/infrastructure/scripts/lib/"
@@ -191,11 +191,11 @@ stop_supervisor() {
 }
 
 reset_case
-for script in start-demo.sh rebuild-nemesis.sh infrastructure/scripts/{setup-phase1,setup-phase3,setup-phase4,setup-phase5,setup-local-apps,recreate-cluster,verify-local-lab}.sh; do
+for script in start-demo.sh rebuild-nemesis.sh infrastructure/scripts/{setup-phase1,setup-phase3,setup-phase4,setup-phase5,setup-local-apps,setup-demo-env,recreate-cluster,verify-local-lab}.sh; do
     run_ok "$script" --help
 done
 [[ ! -s $MOCK_LOG ]] || fail '--help called an external CLI'
-pass 'All nine --help paths have no CLI side effects, including a checkout path with spaces'
+pass 'All ten --help paths have no CLI side effects, including a checkout path with spaces'
 
 reset_case
 run_fail infrastructure/scripts/recreate-cluster.sh
@@ -514,29 +514,78 @@ stop_supervisor
 pass 'Phase 5 default only checks HTTP/forwards; no install or smoke run'
 
 reset_case
-run_fail infrastructure/scripts/setup-phase5.sh --run-smoke --smoke-runs 0
-[[ ! -s $MOCK_LOG ]] || fail 'Invalid smoke run count reached a CLI'
-pass 'Invalid experiment arguments fail before touching the lab'
+for option in --run-smoke --smoke-runs; do
+    run_fail infrastructure/scripts/setup-phase5.sh "$option" 1
+    contains "Unknown argument: $option" "$task_temp/output"
+done
+[[ ! -s $MOCK_LOG ]] || fail 'A removed option reached a CLI'
+pass 'The archived legacy runner can no longer be started from phase 5'
 
-# Execute the Python wrapper against a harmless fixture instead of a real chaos runner.
-cat >"$task_fixture/infrastructure/scripts/experiment_runner.py" <<'PY'
-import os, pathlib, sys
-RESULTS_DIR = pathlib.Path("SHOULD_NOT_BE_USED")
-def main():
-    assert sys.argv[1:] == ["--scenario", "E1", "--mode", "AUTO", "--runs", "1", "--skip-steady-state"]
-    assert "k3d-zero-door" in pathlib.Path(os.environ["KUBECONFIG"]).read_text()
-    assert "scratch" in str(RESULTS_DIR)
-    RESULTS_DIR.mkdir(parents=True)
-    (RESULTS_DIR / "fixture-only.csv").write_text("fixture_not_research\n")
-PY
+# start-demo.sh interpreter: a fresh clone has neither scratch/ nor .venv-demo.
+cat >"$task_temp/bin/doppler" <<'MOCK'
+#!/usr/bin/env bash
+{ printf doppler; printf ' <%s>' "$@"; printf '\n'; } >>"$MOCK_LOG"
+MOCK
+fake_python() {
+    mkdir -p "$(dirname -- "$1")"
+    cat >"$1" <<'MOCK'
+#!/usr/bin/env bash
+[[ $2 != -c ]] || exit "${MOCK_IMPORT_EXIT:-0}"
+{ printf '%s' "${0##*checkout with spaces/}"; printf ' <%s>' "$@"; printf '\n'; } >>"$MOCK_LOG"
+MOCK
+    chmod +x "$1"
+}
+chmod +x "$task_temp/bin/doppler"
 reset_case
-run_ok infrastructure/scripts/setup-phase5.sh --run-smoke --smoke-runs 1
-contains '<svc/kafka>' "$MOCK_LOG"
-[[ -n $(find "$task_fixture/scratch/experiments" -name fixture-only.csv -print) ]] || fail 'Smoke output was not isolated'
-while IFS= read -r pid; do
-    if kill -0 "$pid" 2>/dev/null; then fail 'Smoke left a forward running'; fi
-done <"$MOCK_PIDS"
-pass 'Explicit smoke passes the selected context, isolates CSV output and cleans up its forwards'
+for option in --agents --infer --observe; do
+    PYTHON= run_fail start-demo.sh "$option"
+    contains 'infrastructure/scripts/setup-demo-env.sh' "$task_temp/output"
+done
+[[ ! -s $MOCK_LOG ]] || fail 'A missing demo environment reached a CLI'
+pass 'Without a demo environment every demo view names the setup command and starts nothing'
+
+fake_python "$task_fixture/scratch/zer12/production-nemesis/Scripts/python.exe"
+fake_python "$task_fixture/scratch/zer12/production-hephaestus/Scripts/python.exe"
+PYTHON= run_ok start-demo.sh --agents
+contains 'scratch/zer12/production-nemesis/Scripts/python.exe <-B> <infrastructure/scripts/demo_observer.py> <--agents>' "$MOCK_LOG"
+PYTHON= run_ok start-demo.sh --infer
+contains 'scratch/zer12/production-hephaestus/Scripts/python.exe> <-B> <infrastructure/scripts/demo_agents.py>' "$MOCK_LOG"
+pass 'An existing lab checkout keeps its own environments'
+
+reset_case
+fake_python "$task_fixture/.venv-demo/bin/python"
+PYTHON= run_ok start-demo.sh --agents
+contains '.venv-demo/bin/python <-B> <infrastructure/scripts/demo_observer.py> <--agents>' "$MOCK_LOG"
+PYTHON= run_ok start-demo.sh --checkout-ai
+contains '.venv-demo/bin/python> <-B> <infrastructure/scripts/demo_checkout.py> <--single>' "$MOCK_LOG"
+fake_python "$task_temp/bin/python-chosen"
+PYTHON="$task_temp/bin/python-chosen" run_ok start-demo.sh --agents
+contains 'python-chosen <-B> <infrastructure/scripts/demo_observer.py> <--agents>' "$MOCK_LOG"
+: >"$MOCK_LOG"
+export MOCK_IMPORT_EXIT=1
+PYTHON= run_fail start-demo.sh --agents
+contains 'infrastructure/scripts/setup-demo-env.sh' "$task_temp/output"
+unset MOCK_IMPORT_EXIT
+[[ ! -s $MOCK_LOG ]] || fail 'An incomplete demo environment was started'
+pass 'PYTHON wins over .venv-demo, .venv-demo over scratch, and an incomplete environment is refused'
+
+reset_case
+cat >"$task_temp/bin/python-setup" <<'MOCK'
+#!/usr/bin/env bash
+{ printf setup; printf ' <%s>' "$@"; printf '\n'; } >>"$MOCK_LOG"
+[[ $1 != -c || $2 == 'import sys' ]] || exit "${MOCK_VERSION_EXIT:-0}"
+if [[ $1 == -m && $2 == venv ]]; then mkdir -p "$3/bin"; cp "$0" "$3/bin/python"; fi
+MOCK
+chmod +x "$task_temp/bin/python-setup"
+rm -r -- "$task_fixture/.venv-demo"
+MOCK_VERSION_EXIT=1 PYTHON="$task_temp/bin/python-setup" run_fail infrastructure/scripts/setup-demo-env.sh
+contains 'Python 3.11 or 3.12' "$task_temp/output"
+absent '<venv>' "$MOCK_LOG"
+PYTHON="$task_temp/bin/python-setup" run_ok infrastructure/scripts/setup-demo-env.sh
+contains '<-m> <pip> <install> <--require-hashes>' "$MOCK_LOG"
+contains 'requirements-demo.lock>' "$MOCK_LOG"
+[[ -f $task_fixture/.venv-demo/bin/python ]] || fail 'Demo environment was not created in the checkout'
+pass 'Demo setup installs only hash-pinned packages into its own environment'
 
 # Exit code of a fixture script, without letting set -e stop the suite. case_timeout: slower cases (default 15s).
 run_code() { /usr/bin/timeout "${case_timeout:-15s}" bash "$task_fixture/$1" "${@:2}" >"$task_temp/output" 2>&1 && code=0 || code=$?; }

@@ -18,6 +18,7 @@ Khi chỉ bật/tắt cụm đã có để làm việc hằng ngày, dùng [prof
 | Bash hiện hành | Chức năng | Lưu ý |
 | --- | --- | --- |
 | `bash start-demo.sh` | Kiểm tra HTTP, giữ 4 port-forward cho Nemesis, Hephaestus, Prometheus, Grafana | Lab phải được triển khai trước; giữ terminal mở, Ctrl+C dừng đúng child process của script |
+| `bash infrastructure/scripts/setup-demo-env.sh` | Tạo `.venv-demo` cho `start-demo.sh` trên máy mới clone | Cần Python 3.11 hoặc 3.12; tải gói ghim hash từ PyPI; không chạm Docker hay cụm |
 | `bash rebuild-nemesis.sh --no-forward` | Build không cache, import, restart và đợi Nemesis rollout | Không tạo cluster, không sửa Secret; bỏ `--no-forward` để mở tunnel Nemesis trong terminal sau rollout |
 | `bash infrastructure/scripts/setup-phase1.sh` | Dựng lại hạ tầng legacy theo cấu hình repo | Mặc định `all`; ưu tiên `--component` để đo và xử lý từng nhóm |
 | `bash infrastructure/scripts/setup-phase3.sh` | Build/import/deploy worker và Nemesis | Giữ Secret đã có, không chạy `go mod tidy` hoặc attack |
@@ -27,7 +28,7 @@ Khi chỉ bật/tắt cụm đã có để làm việc hằng ngày, dùng [prof
 | `bash infrastructure/scripts/verify-local-lab.sh` | Probe không gây chaos: mua hàng mẫu, Prometheus/cAdvisor/Kafka JMX, log sentinel qua Elasticsearch, Kafka round-trip, `/healthz` agent, hiệu lực NetworkPolicy, đường host `:8080` qua Traefik (route, rewrite, access log, metric, IP nguồn), query consumer của agent | Không gọi attack/heal/reset/LLM, không tạo tải (check `consumers` gửi tối đa 12 request lành). Tạo một pod busybox tạm (`--rm`) trong `target-app` cho check `policies` |
 | `bash infrastructure/scripts/recreate-cluster.sh --help` | Giải thích nhánh xóa cluster rồi cài lại hạ tầng | Chỉ xóa khi có cờ xác nhận riêng; mất dữ liệu cluster, không khôi phục app/agent/dữ liệu cũ |
 
-`infrastructure/scripts/deploy.sh` đã là Bash cho máy cloud Linux; không thuộc luồng local. Chuyển đổi này không kiểm chứng hoặc cho phép triển khai cloud.
+Đường deploy cloud (`deploy.sh`, Terraform) đã [lưu trữ](../archive/legacy-2026-07/README.md), không còn dùng.
 
 ## Cluster và khôi phục từng nhóm
 
@@ -72,7 +73,7 @@ Các namespace phải được tạo trước những nhóm phụ thuộc. Quota
 - Version chart lấy từ một nguồn duy nhất: `infrastructure/helm-values/chart-versions.yaml` (kube-prometheus-stack 92.10.1, Kafka 29.3.2). Script cài chart bằng `--repo`/OCI kèm `--version`, không gọi `helm repo add/update`.
 - Trạng thái Helm (cache, repo, registry) nằm trong `scratch/helm/` của checkout (đã gitignore), không sửa Helm của user. Đặt `ZD_HELM_HOME` nếu muốn thư mục khác.
 - Thiếu pin thì component đó dừng trước preflight, không cài bản mới nhất.
-- Ingress là Traefik (chart `traefik` 42.0.0, app v3.7.14), thay ingress-nginx đã dừng bảo trì; lý do và bằng chứng ở [traefik-migration](R:/_Projects/Eurus_Workspace/zero_door/docs/evidence/ZER-35/traefik-migration.md). `--component ingress` cài release `traefik` vào `kube-system` với `--skip-crds`, nên phải chạy sau `monitoring` (values tạo ServiceMonitor). Không tạo CRD `traefik.io`; rewrite `/nemesis` và `/hephaestus` nằm trong file provider của values.
+- Ingress là Traefik (chart `traefik` 42.0.0, app v3.7.14), thay ingress-nginx đã dừng bảo trì; lý do và bằng chứng ở [traefik-migration](../evidence/ZER-35/traefik-migration.md). `--component ingress` cài release `traefik` vào `kube-system` với `--skip-crds`, nên phải chạy sau `monitoring` (values tạo ServiceMonitor). Không tạo CRD `traefik.io`; rewrite `/nemesis` và `/hephaestus` nằm trong file provider của values.
 
 ### JMX heap và profile probe local
 
@@ -85,7 +86,7 @@ Các namespace phải được tạo trước những nhóm phụ thuộc. Quota
 
 ### Dựng lại lab nền từ cluster có sẵn (đã kiểm 18/10/2026)
 
-Thứ tự dưới đây đã chạy thật trên `k3d-zero-door`; số đo, lỗi và kết quả có trong [lab-restoration](R:/_Projects/Eurus_Workspace/zero_door/docs/evidence/ZER-35/lab-restoration.md). Mọi script kiểm Docker context `desktop-linux` (đổi bằng `ZD_DOCKER_CONTEXT`) và từ chối `DOCKER_HOST`.
+Thứ tự dưới đây đã chạy thật trên `k3d-zero-door`; số đo, lỗi và kết quả có trong [lab-restoration](../evidence/ZER-35/lab-restoration.md). Mọi script kiểm Docker context `desktop-linux` (đổi bằng `ZD_DOCKER_CONTEXT`) và từ chối `DOCKER_HOST`.
 
 Delta CL-01 sau review đổi đường apply target thành tuần tự như mô tả ở trên; delta này mới được kiểm mock và budget, chưa chạy lại trên cluster. Kết quả runtime trước đó không tự chứng minh đường apply mới đã được triển khai.
 
@@ -126,7 +127,7 @@ bash infrastructure/scripts/verify-local-lab.sh --check all
   Chỉ exit `0` là đạt. Exit `3` trong evidence cũ là kết quả trước lượt sửa cuối, không còn là ngoại lệ hiện hành.
 - Kết quả cuối phải lấy từ lần `verify` chạy **sau** mọi build/rollout agent. Kết quả trước build chỉ dùng để chẩn đoán.
 
-Hướng dẫn legacy cũ cho target/Gaia ([2026-10-09](R:/_Projects/Eurus_Workspace/zero_door/docs/runbooks/2026-10-09-legacy-demo-restart.md)) chỉ còn giá trị lịch sử; dùng `setup-local-apps.sh`.
+Hướng dẫn legacy cũ cho target/Gaia ([2026-10-09](2026-10-09-legacy-demo-restart.md)) chỉ còn giá trị lịch sử; dùng `setup-local-apps.sh`.
 
 ## Context, đường dẫn và tiến trình
 
@@ -137,21 +138,9 @@ Hướng dẫn legacy cũ cho target/Gaia ([2026-10-09](R:/_Projects/Eurus_Works
 - Port-forward chỉ bind `127.0.0.1`. Script dùng [Bash trap và signal](https://www.gnu.org/s/bash/manual/html_node/Signals.html), chạy ở foreground, ghi log từng tunnel vào thư mục tạm và giám sát PID. Không kill mọi kubectl, không chiếm cổng bằng cách dừng tiến trình lạ; cổng bận hoặc tunnel chết làm script thoát lỗi và dọn child của nó.
 - Sau rollout, dừng terminal tunnel cũ bằng Ctrl+C rồi mở lại khi cần. Không chạy hai supervisor cùng giữ một bộ cổng.
 
-## Thực nghiệm legacy là thao tác riêng
+## Thực nghiệm legacy đã lưu trữ
 
-Chỉ khi được phép chạy smoke trong lab của nhóm:
-
-```bash
-# Cài dependency vào venv riêng và giữ health tunnels; không tự attack
-bash infrastructure/scripts/setup-phase5.sh --install-deps
-
-# Sau khi dừng session trên bằng Ctrl+C, chạy E1 AUTO rõ ràng
-bash infrastructure/scripts/setup-phase5.sh --run-smoke --smoke-runs 2
-```
-
-Cờ cũ `-SkipExperiments` được thay bằng `--skip-experiments` (hiện cũng là mặc định); `-SmokeRuns` thay bằng `--smoke-runs`. Không truyền cờ PowerShell vào Bash.
-
-Smoke dùng runner Kafka legacy, giữ nguyên các giới hạn về advertised listeners, cách đo và failure handling của runner đó; wrapper không chứng minh nghiên cứu đã được sửa. Child runner nhận kubeconfig tạm chỉ chứa context ZERO DOOR. CSV mới đi vào `scratch/experiments/<timestamp-pid>/raw_data/`, không gộp vào dataset cũ, không tự chạy analysis lên các CSV lịch sử. Exit 0 của runner không chứng minh từng run thành công: phải đọc CSV/log và giữ mọi failure.
+Từ 25/12/2026, `setup-phase5.sh` chỉ kiểm HTTP và mở tunnel. Tùy chọn `--run-smoke` và `--smoke-runs` đã bỏ, vì runner cũ dựa vào API nay đã khóa. Code và lý do nằm ở [legacy-2026-07](../archive/legacy-2026-07/README.md). `--skip-experiments` vẫn được nhận để lệnh cũ không lỗi. Không truyền cờ PowerShell vào Bash.
 
 ## Lịch sử và kiểm chứng chuyển đổi
 
@@ -174,4 +163,4 @@ ZD_PROMTOOL=/path/to/promtool bash tests/shell/test-local-restore.sh
 
 `run.sh` và `test-local-restore.sh` phải đạt cả khi môi trường đặt sẵn `MSYS_NO_PATHCONV=1` và `MSYS2_ARG_CONV_EXCL=*`. Đường dẫn đưa cho chương trình native (Python, Helm) phải đổi qua `cygpath -m` / `zd_path`.
 
-Script cần mạng tới `traefik.github.io`, `helm` và PyYAML. Xem [evidence chuyển đổi](R:/_Projects/Eurus_Workspace/zero_door/docs/evidence/ZER-35/bash-migration.md) để phân biệt kiểm tra cú pháp/mock với runtime rollout đầy đủ.
+Script cần mạng tới `traefik.github.io`, `helm` và PyYAML. Xem [evidence chuyển đổi](../evidence/ZER-35/bash-migration.md) để phân biệt kiểm tra cú pháp/mock với runtime rollout đầy đủ.

@@ -1,5 +1,7 @@
 # Phase 7 — Cloud Deploy Runbook (Terraform + deploy.sh IaC)
 
+> **Đã lưu trữ 25/12/2026.** Đường deploy cloud không còn dùng, đừng chạy các lệnh trong trang này. Code nằm ở [legacy-2026-07](../archive/legacy-2026-07/README.md). Nội dung dưới đây chỉ để tra cứu.
+
 > **Phiên bản:** v2.0 — IaC approach (Terraform + cloud-init)
 > **Cập nhật:** 2026-07-11
 > **Môi trường:** DigitalOcean Droplet — Ubuntu 22.04 LTS, 4vCPU/8GB RAM/160GB SSD

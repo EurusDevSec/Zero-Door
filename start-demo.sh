@@ -9,29 +9,32 @@ if [[ ${1:-} == --help || ${1:-} == -h ]]; then
         '--infer: paid, one teaching run with two model calls at most and an isolated Docker fixture.' \
         '--observe: read-only Cloudscape on :9093 for an existing measurement profile, no shared agents.' \
         'Checks existing services and runs localhost port-forwards in this terminal.' \
+        'First use on a new machine: bash infrastructure/scripts/setup-demo-env.sh' \
         'Does not deploy the lab. Ctrl+C stops only its own child processes.'
     exit 0
 fi
 if [[ $# == 1 && ( $1 == --agents || $1 == --infer || $1 == --chain || $1 == --checkout || $1 == --checkout-ai ) ]]; then
     cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
-    export PYTHONDONTWRITEBYTECODE=1 PYTHONUTF8=1 MSYS_NO_PATHCONV=1
+    source infrastructure/scripts/lib/common.sh
+    export PYTHONDONTWRITEBYTECODE=1
     if [[ $1 == --agents ]]; then
-        exec scratch/zer12/production-nemesis/Scripts/python.exe -B infrastructure/scripts/demo_observer.py --agents
+        zd_demo_python production-nemesis
+        exec "$ZD_DEMO_PYTHON" -B infrastructure/scripts/demo_observer.py --agents
     fi
+    zd_demo_python production-hephaestus
     demo=demo_agents.py
     extra=()
     if [[ $1 == --chain ]]; then demo=demo_chain.py; fi
     if [[ $1 == --checkout ]]; then demo=demo_checkout.py; fi
     if [[ $1 == --checkout-ai ]]; then demo=demo_checkout.py; extra=(--single); fi
     exec doppler run --project zero-door --config dev --only-secrets OPENAI_API_KEY --no-fallback -- \
-        scratch/zer12/production-hephaestus/Scripts/python.exe -B "infrastructure/scripts/$demo" "${extra[@]}"
+        "$(zd_path "$ZD_DEMO_PYTHON")" -B "infrastructure/scripts/$demo" "${extra[@]}"
 fi
 [[ $# == 0 || ( $# == 1 && ( $1 == --nemesis-only || $1 == --observe ) ) ]] || { printf 'Unknown argument\n' >&2; exit 2; }
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/infrastructure/scripts/lib/common.sh"
 zd_require curl
 if [[ ${1:-} == --observe ]]; then
-    py=${PYTHON:-"$ZD_ROOT/scratch/zer12/production-nemesis/Scripts/python.exe"}
-    "$py" -B -c 'import fastapi,httpx,uvicorn' || zd_die 'Set PYTHON to a Nemesis Python environment.'
+    zd_demo_python production-nemesis
     zd_preflight
     zd_forwards_init
     zd_forward monitoring prometheus-operated 9090:9090
@@ -42,7 +45,7 @@ if [[ ${1:-} == --observe ]]; then
     zd_wait_http http://127.0.0.1:3000/api/health
     zd_wait_http http://127.0.0.1:8080/_healthz
     zd_wait_http http://127.0.0.1:18080/_healthz
-    "$py" -B "$(zd_path "$ZD_INFRA/scripts/demo_observer.py")" &
+    "$ZD_DEMO_PYTHON" -B "$(zd_path "$ZD_INFRA/scripts/demo_observer.py")" &
     ZD_FORWARD_PIDS+=("$!")
     ZD_FORWARD_LOGS+=("/dev/null")
     zd_wait_http http://127.0.0.1:9093/dashboard/
