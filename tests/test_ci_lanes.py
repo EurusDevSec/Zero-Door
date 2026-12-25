@@ -111,7 +111,7 @@ class Lanes(unittest.TestCase):
             self.assertEqual(f"ghcr.io/eurusdevsec/zero-door/{image}:${{{{ github.sha }}}}", push["tags"])
 
     def test_downloaded_linter_is_checked_before_it_runs(self):
-        run = next(s["run"] for s in JOBS["go-build"]["steps"] if "golangci-lint\" run" in s.get("run", ""))
+        run = next(s["run"] for s in JOBS["go-checks"]["steps"] if "golangci-lint\" run" in s.get("run", ""))
         self.assertRegex(run, r"[0-9a-f]{64}")
         self.assertLess(run.index("sha256sum --check"), run.index("tar "))
         self.assertLess(run.index("tar "), run.index("golangci-lint\" run"))
@@ -128,7 +128,7 @@ class Lanes(unittest.TestCase):
                 shards.select(mutants, bad)
         self.assertLessEqual(set(shards.SECONDS), set(mutants))
         loads = [sum(shards.seconds(name) for name in shards.select(mutants, shard)) for shard in selected]
-        self.assertLess(max(loads), 100, loads)
+        self.assertLess(max(loads), 65, loads)
 
     def test_a_mutant_counts_as_caught_only_if_the_failure_goes_away_without_it(self):
         state = {"rule": True, "environment": True}
