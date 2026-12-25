@@ -318,6 +318,71 @@ class Cases(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(2, len(published))
         self.assertEqual(1, len(self.fake.requests))
 
+    @staticmethod
+    def log_hit(message):
+        return {"_source": {"message": message, "@timestamp": "2026-10-29T00:00:00.000Z", "kubernetes": {
+            "namespace_name": "target-app", "pod_name": "frontend-a-b", "container_name": "server"}}}
+
+    async def poll_logs(self, module, search):
+        class ES:
+            def search(self, body, **_):
+                return {"hits": {"hits": search(body)}}
+        with patch.object(module, "get_es_client", return_value=ES()):
+            await module.poll_elasticsearch_logs()
+
+    async def test_plain_error_does_not_silence_sqli_alert_of_same_container(self):
+        module, published = self.load_gaia()
+        await self.poll_logs(module, lambda _: [self.log_hit("ERROR cart timeout")])
+        await self.poll_logs(module, lambda _: [self.log_hit("GET /?q=' UNION SELECT 1")])
+        self.assertEqual(["WARNING", "CRITICAL"], [e["payload"]["severity"] for e in published])
+        # The cooldown itself still holds for a repeat of the same kind.
+        await self.poll_logs(module, lambda _: [self.log_hit("GET /?q=' UNION SELECT 2")])
+        self.assertEqual(2, len(published))
+
+    async def test_resending_an_unsent_error_alert_does_not_replace_the_sqli_alert(self):
+        module, published = self.load_gaia()
+        client, deliver, down = module.r1_detector.client, module.r1_detector.client.publish, [True]
+        def publish(event):
+            if down[0]:
+                raise TimeoutError("PUBLISH_RECEIPT_UNKNOWN")
+            deliver(event)
+        client.publish = publish
+        with self.assertRaises(TimeoutError):
+            module.publish_alert("SUSPICIOUS_LOG", "server", "log", 1., 0., "plain error", "WARNING")
+        down[0] = False
+        module.publish_alert("SUSPICIOUS_LOG", "server", "log", 1., 0., "sqli", "CRITICAL")
+        # ZR9-08: the envelope with an unknown outcome is resent first; the new alert must still follow it.
+        self.assertEqual(["WARNING", "CRITICAL"], [e["payload"]["severity"] for e in published])
+
+    async def test_flood_of_error_logs_does_not_crowd_out_sqli(self):
+        module, published = self.load_gaia()
+        store = [self.log_hit("ERROR noise %d" % n) for n in range(200)] + [self.log_hit("GET /?q=' UNION SELECT 1")]
+        def search(body):
+            phrases = [c["match_phrase"]["message"] for c in body["query"]["bool"]["should"]]
+            return [h for h in store if any(p in h["_source"]["message"] for p in phrases)][:body["size"]]
+        with self.assertLogs(module.logger, "WARNING") as logs:
+            await self.poll_logs(module, search)
+        self.assertIn("CRITICAL", [e["payload"]["severity"] for e in published])
+        self.assertTrue(any("limit" in line for line in logs.output))  # a truncated result is never silent
+
+    async def test_failed_poll_is_logged_and_does_not_stop_the_other_poll(self):
+        module, _ = self.load_gaia()
+        ran = asyncio.Event()
+        async def broken():
+            raise RuntimeError("detector unavailable")
+        async def healthy():
+            ran.set()
+        with patch.object(module, "poll_prometheus_metrics", broken), \
+                patch.object(module, "poll_elasticsearch_logs", healthy), \
+                self.assertLogs(module.logger, "ERROR") as logs:
+            loop = asyncio.create_task(module.monitoring_loop())
+            await asyncio.wait_for(ran.wait(), 1)
+            await asyncio.sleep(.05)
+            loop.cancel()
+            with self.assertRaises(asyncio.CancelledError):
+                await loop
+        self.assertTrue(any("detector unavailable" in line for line in logs.output))
+
     async def test_shutdown_drains_cancelled_model_before_closing_journal(self):
         module, _ = self.load_gaia()
         module.diagnosis_engine = self.engine("SLOW")

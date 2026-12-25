@@ -32,8 +32,12 @@ COOLDOWN_PERIOD = int(os.getenv("COOLDOWN_PERIOD", "60"))
 app = FastAPI(title="Gaia Agent - Observer & Monitor")
 
 # State store for deduplication
-# Key: (affectedService, anomalyType), Value: timestamp of last sent alert
-alert_cooldowns: Dict[Tuple[str, str], float] = {}
+# Key: (affectedService, anomalyType, severity), Value: timestamp of last sent alert
+alert_cooldowns: Dict[Tuple[str, str, str], float] = {}
+
+LOG_QUERY_LIMIT = 50
+SQLI_PATTERNS = ("UNION SELECT", "OR '1'='1")
+LOG_PATTERNS = ("ERROR", "Exception", "OOMKilled") + SQLI_PATTERNS
 
 # Clients
 kafka_producer = None
@@ -103,7 +107,8 @@ def send_system_log(level: str, message: str):
 
 def publish_alert(alert_type: str, service: str, metric_name: str, current_value: float, threshold: float, description: str, severity: str = "WARNING", suggested_action: str = "NONE"):
     now = time.time()
-    cooldown_key = (service, alert_type)
+    # Severity is part of the key: a plain ERROR line (WARNING) must not silence an SQL injection (CRITICAL).
+    cooldown_key = (service, alert_type, severity)
     
     # Deduplication check
     if cooldown_key in alert_cooldowns:
@@ -113,7 +118,12 @@ def publish_alert(alert_type: str, service: str, metric_name: str, current_value
             return
 
     if r1_detector:
-        detected = r1_detector.publish(alert_type, service, metric_name, current_value, threshold, description, severity)
+        alert = (alert_type, service, metric_name, current_value, threshold, description, severity)
+        detected = r1_detector.publish(*alert)
+        if detected["payload"]["severity"] != severity:
+            # The detector resent an older alert whose delivery was unknown; this one still has to go out.
+            alert_cooldowns[(service, alert_type, detected["payload"]["severity"])] = now
+            detected = r1_detector.publish(*alert)
         alert_cooldowns[cooldown_key] = now
         return detected
             
@@ -312,6 +322,28 @@ async def poll_prometheus_metrics():
                         suggested_action="RESTART"
                     )
 
+def search_logs(es, patterns):
+    """Recent target-app log lines containing any of the patterns, at most LOG_QUERY_LIMIT."""
+    # Search zero-door-logs-* for documents in the last interval (using 2x interval to account for propagation lag)
+    query_body = {
+        "query": {
+            "bool": {
+                "must": [
+                    {"term": {"kubernetes.namespace_name.keyword": "target-app"}},
+                    {"range": {"@timestamp": {"gte": f"now-{POLL_INTERVAL * 2}s", "lte": "now"}}}
+                ],
+                "should": [{"match_phrase": {"message": pattern}} for pattern in patterns],
+                "minimum_should_match": 1
+            }
+        },
+        "size": LOG_QUERY_LIMIT
+    }
+    # We index under logstash format: zero-door-logs-*
+    return es.search(index="zero-door-logs-*", body=query_body).get("hits", {}).get("hits", [])
+
+def is_sqli(message: str) -> bool:
+    return any(pattern in message for pattern in SQLI_PATTERNS)
+
 async def poll_elasticsearch_logs():
     logger.info("Starting Elasticsearch logs polling...")
     es = get_es_client()
@@ -320,38 +352,13 @@ async def poll_elasticsearch_logs():
         return
 
     try:
-        # Search zero-door-logs-* for documents in the last interval (using 2x interval to account for propagation lag)
-        query_body = {
-            "query": {
-                "bool": {
-                    "must": [
-                        {"term": {"kubernetes.namespace_name.keyword": "target-app"}},
-                        {
-                            "range": {
-                                "@timestamp": {
-                                    "gte": f"now-{POLL_INTERVAL * 2}s",
-                                    "lte": "now"
-                                }
-                            }
-                        }
-                    ],
-                    "should": [
-                        {"match_phrase": {"message": "ERROR"}},
-                        {"match_phrase": {"message": "Exception"}},
-                        {"match_phrase": {"message": "OOMKilled"}},
-                        {"match_phrase": {"message": "UNION SELECT"}},
-                        {"match_phrase": {"message": "OR '1'='1"}}
-                    ],
-                    "minimum_should_match": 1
-                }
-            },
-            "size": 50
-        }
-        
-        # We index under logstash format: zero-door-logs-*
-        res = es.search(index="zero-door-logs-*", body=query_body)
-        hits = res.get("hits", {}).get("hits", [])
+        hits = search_logs(es, LOG_PATTERNS)
         logger.info(f"Elasticsearch log query returned {len(hits)} hits.")
+        if len(hits) >= LOG_QUERY_LIMIT:
+            logger.warning(f"Elasticsearch log query reached its limit of {LOG_QUERY_LIMIT}; some lines were not read.")
+            hits = search_logs(es, SQLI_PATTERNS) + hits
+        # SQL injection first, so a failure while publishing a lesser alert cannot skip it.
+        hits.sort(key=lambda hit: not is_sqli(hit.get("_source", {}).get("message", "")))
         
         # Track matches by pod
         for hit in hits:
@@ -373,7 +380,7 @@ async def poll_elasticsearch_logs():
                 reason = "OOMKilled event detected in container logs."
                 alert_type = "HIGH_MEMORY"
                 severity = "CRITICAL"
-            elif "UNION SELECT" in log_msg or "OR '1'='1" in log_msg:
+            elif is_sqli(log_msg):
                 anomaly_detected = True
                 reason = "SQL Injection payload pattern detected in container logs."
                 severity = "CRITICAL"
@@ -407,11 +414,14 @@ async def monitoring_loop():
     while True:
         try:
             # Poll metrics and logs concurrently
-            await asyncio.gather(
+            results = await asyncio.gather(
                 poll_prometheus_metrics(),
                 poll_elasticsearch_logs(),
                 return_exceptions=True
             )
+            for name, result in zip(("Prometheus", "Elasticsearch"), results):
+                if isinstance(result, BaseException):
+                    logger.error(f"{name} poll failed: {type(result).__name__}: {result}")
         except Exception as e:
             logger.error(f"Error in monitoring loop execution: {e}")
             
