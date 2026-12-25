@@ -1,6 +1,6 @@
 """Run one shard of the ZER-10 mutant check, so that CI can spread the 8-minute step over several runners.
 
-Usage, from the repository root: python -B tests/run_measurement_mutants.py --shard 1/5
+Usage, from the repository root: python -B tests/run_measurement_mutants.py --shard 1/7
 The mutants come unchanged from docs/evidence/ZER-10/check_mutants.py. That script runs every suite once as a
 control. Here the control is closer to each mutant: the tests that failed with the mutant run again at once
 without it, on the same machine, and must pass. The suites as a whole run on unmodified code in the CI job
@@ -67,7 +67,7 @@ def judge(targets, mutant):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--shard", required=True, help="I/N, for example 1/5")
+    parser.add_argument("--shard", required=True, help="I/N, for example 1/7")
     shard = parser.parse_args().shard
     everything = load().MUTANTS
     mutants = select(everything, shard)
