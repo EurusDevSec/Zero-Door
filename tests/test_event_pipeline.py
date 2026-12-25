@@ -296,7 +296,7 @@ class LeakTests(unittest.TestCase):
 class BoundaryTests(unittest.TestCase):
     def test_actual_healer_r1_entrypoints_cannot_execute_legacy_actions(self):
         tree = ast.parse((ROOT / "agent-orchestrator/hephaestus/main.py").read_text())
-        functions = [copy.deepcopy(n) for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name in {"process_alert", "manual_heal"}]
+        functions = [copy.deepcopy(n) for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == "manual_heal"]
         for function in functions:
             function.decorator_list = []
         class Rejected(Exception):
@@ -304,8 +304,6 @@ class BoundaryTests(unittest.TestCase):
                 self.code = kw["status_code"]
         scope = {"r1_client": object(), "HTTPException": Rejected}
         exec(compile(ast.Module(body=functions, type_ignores=[]), "actual-healer-entrypoints", "exec"), scope)
-        with self.assertRaisesRegex(ValueError, "R1 accepts only"):
-            scope["process_alert"]({"type": "HIGH_CPU", "affectedService": "frontend"})
         with self.assertRaises(Rejected) as caught:
             asyncio.run(scope["manual_heal"]({}))
         self.assertEqual(409, caught.exception.code)

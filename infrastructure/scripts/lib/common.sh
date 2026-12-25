@@ -174,26 +174,19 @@ zd_ensure_cluster() {
     zd_kubectl wait --for=condition=Ready nodes --all --timeout=120s
 }
 
-# Prints, as JSON {"gaia.error_rate_query": ..., ...}, the ingress PromQL that Gaia and Nemesis send,
-# read from their source, so probes and tests evaluate exactly what the agents query.
+# Prints, as JSON {"gaia.error_rate_query": ..., ...}, the ingress PromQL that Gaia sends,
+# read from its source, so probes and tests evaluate exactly what the agent queries.
 zd_agent_queries() {
     zd_python
-    "$ZD_PYTHON" - "$(zd_path "$ZD_ROOT/agent-orchestrator/gaia/main.py")" \
-        "$(zd_path "$ZD_ROOT/agent-orchestrator/nemesis/main.py")" <<'PY'
+    "$ZD_PYTHON" - "$(zd_path "$ZD_ROOT/agent-orchestrator/gaia/main.py")" <<'PY'
 import ast, json, sys
 found = {}
-for agent, path in (("gaia", sys.argv[1]), ("nemesis", sys.argv[2])):
-    for node in ast.walk(ast.parse(open(path, encoding="utf-8").read())):
-        if (isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
-                and node.targets[0].id in ("error_rate_query", "latency_query")
-                and isinstance(node.value, ast.Constant)):
-            found[f"{agent}.{node.targets[0].id}"] = node.value.value
-        if isinstance(node, ast.Dict):
-            for key, value in zip(node.keys, node.values):
-                if (isinstance(key, ast.Constant) and key.value in ("http_rps", "error_rate")
-                        and isinstance(value, ast.Constant)):
-                    found[f"{agent}.{key.value}"] = value.value
-wanted = {"gaia.error_rate_query", "gaia.latency_query", "nemesis.http_rps", "nemesis.error_rate"}
+for node in ast.walk(ast.parse(open(sys.argv[1], encoding="utf-8").read())):
+    if (isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+            and node.targets[0].id in ("error_rate_query", "latency_query")
+            and isinstance(node.value, ast.Constant)):
+        found[f"gaia.{node.targets[0].id}"] = node.value.value
+wanted = {"gaia.error_rate_query", "gaia.latency_query"}
 if wanted - found.keys():
     sys.exit("Agent query not found in source: " + ", ".join(sorted(wanted - found.keys())))
 print(json.dumps({name: found[name] for name in sorted(wanted)}))

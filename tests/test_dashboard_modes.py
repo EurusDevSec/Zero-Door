@@ -77,8 +77,7 @@ class Lab:
         self.gaia = self.load("gaia", files["gaia"])
         self.healer = self.load("hephaestus", files["hephaestus"])
         self.guards = [patch.object(module, name, side_effect=AssertionError("no Kafka/Kubernetes/heal offline"))
-                       for module, name in ((self.gaia, "KafkaProducer"), (self.healer, "KafkaProducer"), (self.healer, "KafkaConsumer"),
-                                            (self.healer, "init_k8s"), (self.healer, "action_scale_up"), (self.healer, "action_restart_pod"))]
+                       for module, name in ((self.gaia, "KafkaProducer"), (self.healer, "KafkaProducer"), (self.healer, "KafkaConsumer"))]
         for guard in self.guards:
             guard.start()
 

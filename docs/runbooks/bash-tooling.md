@@ -22,7 +22,7 @@ Khi chỉ bật/tắt cụm đã có để làm việc hằng ngày, dùng [prof
 | `bash rebuild-nemesis.sh --no-forward` | Build không cache, import, restart và đợi Nemesis rollout | Không tạo cluster, không sửa Secret; bỏ `--no-forward` để mở tunnel Nemesis trong terminal sau rollout |
 | `bash infrastructure/scripts/setup-phase1.sh` | Dựng lại hạ tầng legacy theo cấu hình repo | Mặc định `all`; ưu tiên `--component` để đo và xử lý từng nhóm |
 | `bash infrastructure/scripts/setup-phase3.sh` | Build/import/deploy worker và Nemesis | Giữ Secret đã có, không chạy `go mod tidy` hoặc attack |
-| `bash infrastructure/scripts/setup-phase4.sh` | Build/import/deploy Hephaestus, kiểm tra rollout/RBAC | Không gọi healer để kiểm tra sức khỏe |
+| `bash infrastructure/scripts/setup-phase4.sh` | Build/import/deploy Hephaestus, kiểm tra rollout và kiểm Hephaestus không có quyền xóa pod | Cụm dựng trước 25/12/2026 còn Role cũ thì script dừng và in lệnh gỡ, không tự xóa |
 | `bash infrastructure/scripts/setup-phase5.sh` | HTTP health check và port-forward trong terminal | Mặc định không attack, không cài dependency |
 | `bash infrastructure/scripts/setup-local-apps.sh` | Online Boutique nền (9 dịch vụ, 1 replica, không HPA/loadgenerator) cùng PrometheusRule; build/import/restart Gaia và kiểm image ID | Cần namespaces + monitoring (CRD); Gaia cần thêm logging và Kafka. `target` apply cả Ingress frontend (class `traefik`); Ingress chỉ có hiệu lực sau `setup-phase1.sh --component ingress` |
 | `bash infrastructure/scripts/verify-local-lab.sh` | Probe không gây chaos: mua hàng mẫu, Prometheus/cAdvisor/Kafka JMX, log sentinel qua Elasticsearch, Kafka round-trip, `/healthz` agent, hiệu lực NetworkPolicy, đường host `:8080` qua Traefik (route, rewrite, access log, metric, IP nguồn), query consumer của agent | Không gọi attack/heal/reset/LLM, không tạo tải (check `consumers` gửi tối đa 12 request lành). Tạo một pod busybox tạm (`--rm`) trong `target-app` cho check `policies` |
@@ -111,7 +111,7 @@ bash infrastructure/scripts/verify-local-lab.sh --check all
 - Các entry point trên chạy lại an toàn: namespace/target báo `unchanged`; `--component kafka` chạy lại Job provisioning trong quota khi đã đủ agent. Kết quả `verify` là probe kỹ thuật, không phải kết quả nghiên cứu.
 - Profile nền: không HPA, không loadgenerator, không recommendation/ad (frontend chỉ ghi warning, luồng mua hàng vẫn qua). Boutique được kiểm qua port-forward loopback; đường host `:8080` qua Traefik được kiểm riêng bằng `verify-local-lab.sh --check ingress`.
 - Sau migration, `frontend-external` là ClusterIP: nó không còn giữ port 80 của node, nên mọi request từ host `:8080` đi qua Traefik. Check `ingress` in ra `ClientHost` mà Traefik ghi cho request từ host và từ một pod; giới hạn IP nguồn được ghi trong evidence migration.
-- Check `consumers` (cũng chạy ở cuối `ingress` và `all`) kiểm metric Traefik và query của Gaia/Nemesis:
+- Check `consumers` (cũng chạy ở cuối `ingress` và `all`) kiểm metric Traefik và query của Gaia:
   - Mỗi vòng gửi 3 request `GET /_healthz` lành qua `:8080`, rồi chờ một lần scrape có chứa chúng.
   - Ngay sau lần scrape đã xác nhận thứ hai, query đọc từ source phải có giá trị `frontend` lớn hơn 0.
   - Giới hạn: tối đa 4 vòng (12 request), mỗi vòng chờ tối đa 9 lần poll 5s.
@@ -159,7 +159,7 @@ ZD_PROMTOOL=/path/to/promtool bash tests/shell/test-local-restore.sh
 `test-local-restore.sh` là regression thật cho hợp đồng ingress, không mock và không gọi cluster. Script:
 1. Tải chart Traefik đã pin, so SHA-256 với `chart-versions.yaml`.
 2. Render với values repo và kiểm: `honorLabels`, không CRD, rewrite, args, và bản render rollback Service ClusterIP.
-3. Dùng `promtool` (Prometheus 3.15.0, cùng bản lab) đánh giá PrometheusRule cùng query Gaia/Nemesis đọc từ source, trên series Traefik giả lập. Có cả cổng consumer: một loạt request trước lần scrape đầu không bao giờ đạt; hai lần scrape đã xác nhận thì đạt.
+3. Dùng `promtool` (Prometheus 3.15.0, cùng bản lab) đánh giá PrometheusRule cùng query của Gaia đọc từ source, trên series Traefik giả lập. Có cả cổng consumer: một loạt request trước lần scrape đầu không bao giờ đạt; hai lần scrape đã xác nhận thì đạt.
 
 `run.sh` và `test-local-restore.sh` phải đạt cả khi môi trường đặt sẵn `MSYS_NO_PATHCONV=1` và `MSYS2_ARG_CONV_EXCL=*`. Đường dẫn đưa cho chương trình native (Python, Helm) phải đổi qua `cygpath -m` / `zd_path`.
 

@@ -2,7 +2,7 @@
 # Real (non-mocked) regression for the Traefik ingress contract. Reads no cluster state and changes nothing:
 #   1. pinned chart: pull, SHA-256, render with the repo values; ServiceMonitor keeps backend labels
 #      (honorLabels), no CRD, file-provider rewrites, IngressClass, args; the port-80 rollback render.
-#   2. PromQL consumers: promtool evaluates the PrometheusRule alerts and the Gaia/Nemesis queries, read from
+#   2. PromQL consumers: promtool evaluates the PrometheusRule alerts and the Gaia queries, read from
 #      source, on synthetic Traefik series (frontend, a hyphenated service, another namespace, 5xx, latency,
 #      healthy traffic without 5xx, and the exported_service shape a scrape without honorLabels would store),
 #      plus the consumer gate on a cold-start burst (one sample: never passes) and on two confirmed scrapes.
@@ -121,8 +121,7 @@ def sample(value, **labels):
 def gate(expr):
     return f"({expr}) > bool 0"
 def gate_exprs(expected):
-    return [(denominator, sample(expected, service="frontend")), (queries["gaia.latency_query"], sample(expected, service="frontend")),
-            (queries["nemesis.http_rps"], sample(expected))]
+    return [(denominator, sample(expected, service="frontend")), (queries["gaia.latency_query"], sample(expected, service="frontend"))]
 annotations = {
     "HighErrorRate": ("High HTTP 5xx error rate for service frontend", "HTTP 5xx error rate is above 5% on service frontend."),
     "HighLatency": ("High latency on service frontend", "99th percentile of HTTP request duration for service frontend is above 1000ms."),
@@ -136,8 +135,6 @@ tests = [
              "exp_samples": [sample(5, service="frontend"), sample(2, service="redis-cart")]},
             {"expr": queries["gaia.latency_query"], "eval_time": "5m",
              "exp_samples": [sample(2.485, service="frontend"), sample(0.00495, service="redis-cart")]},
-            {"expr": queries["nemesis.http_rps"], "eval_time": "5m", "exp_samples": [sample(7)]},
-            {"expr": queries["nemesis.error_rate"], "eval_time": "5m", "exp_samples": [sample(1 / 7)]},
         ],
         "alert_rule_test": [
             {"alertname": name, "eval_time": "5m", "exp_alerts": [
@@ -153,7 +150,6 @@ tests = [
             {"expr": denominator, "eval_time": "5m", "exp_samples": [sample(4, service="frontend")]},
             {"expr": numerator, "eval_time": "5m", "exp_samples": []},
             {"expr": queries["gaia.error_rate_query"], "eval_time": "5m", "exp_samples": []},
-            {"expr": queries["nemesis.http_rps"], "eval_time": "5m", "exp_samples": [sample(4)]},
         ],
         "alert_rule_test": [{"alertname": "HighErrorRate", "eval_time": "5m", "exp_alerts": []}],
     },
@@ -174,7 +170,7 @@ tests = [
     },
     {   # what verify-local-lab.sh --check consumers produces: 3 requests before the first scrape of the series (30s),
         # 3 more after it, a second scrape (45s) and the queries right after (50s). 65s later, without new requests,
-        # Gaia's 1m window holds no increase again; Nemesis' 2m window still does.
+        # Gaia's 1m window holds no increase again.
         "interval": "15s",
         "input_series": [{"series": f'traefik_service_requests_total{{service="{F}",code="200",method="GET",protocol="http"}}',
                           "values": "_ _ 3 6 6 6 6 6 6 6 6"}]
@@ -183,8 +179,7 @@ tests = [
                                                                  ("1", "_ _ 3 6 6 6 6 6 6 6 6"), ("+Inf", "_ _ 3 6 6 6 6 6 6 6 6"))],
         "promql_expr_test": [{"expr": gate(expr), "eval_time": "50s", "exp_samples": [exp]} for expr, exp in gate_exprs(1)]
                             + [{"expr": gate(expr), "eval_time": "1m50s", "exp_samples": [exp]}
-                               for expr, exp in zip((denominator, queries["gaia.latency_query"], queries["nemesis.http_rps"]),
-                                                    (sample(0, service="frontend"), sample(0, service="frontend"), sample(1)))],
+                               for expr, exp in gate_exprs(0)],
     },
 ]
 # fuzzy_compare: rate() of these exact counters returns e.g. 4.999999999999999 for 5.
@@ -196,7 +191,7 @@ tests = [
     encoding="utf-8")
 PY
 if (cd "$work" && "$promtool" test rules traefik.test.yaml); then
-    pass 'promtool: PrometheusRule alerts, Gaia/Nemesis queries and the consumer gate on synthetic Traefik series'
+    pass 'promtool: PrometheusRule alerts, Gaia queries and the consumer gate on synthetic Traefik series'
 else
     fail 'promtool rule/query tests'
 fi

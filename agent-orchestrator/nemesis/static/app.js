@@ -271,7 +271,7 @@ function display(data,warning="") {
             ["Grafana","Database",check(data?.grafana)],
             ["Online Boutique","Frontend health",check(data?.boutique)],
             ["Kafka JMX","Exporter",check(data?.kafka)]
-        ] : [["Hephaestus","Agent logs",data?.logs?.sources?.hephaestus || "Unknown"]])
+        ] : [["Nemesis","Agent logs",data?.logs?.sources?.nemesis || "Unknown"]])
     ];
     for (const [name,what,status] of lines) {
         const line = el("div",null,"line"), label = el("div");
@@ -321,7 +321,7 @@ async function refresh() {
             try { result.logs = await get("logs"); }
             catch (err) {
                 if (["401","403"].includes(err.message)) throw err;
-                result.logs = {sources:{hephaestus:"Unavailable"}};
+                result.logs = {sources:{nemesis:"Unavailable"}};
             }
         }
         if (controller !== current) return;

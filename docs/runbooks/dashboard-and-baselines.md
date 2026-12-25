@@ -45,8 +45,7 @@ Runbook này mô tả phần đã làm, cách kiểm offline và kế hoạch ru
   - `nemesis-deployment.yaml` hiện không mount root kết quả hay khóa reader. Vì vậy operator BM không xem được S trong lúc run.
 - **API cũ trả lỗi thật:**
   - `/api/status` trả null kèm trạng thái nguồn (OK/PARTIAL/ERROR) khi Prometheus lỗi. Giá trị 0 chỉ khi Prometheus trả 0.
-  - `/api/heal-history` trả 503/502 khi upstream lỗi, không trả danh sách rỗng.
-  - `/api/logs` ghi rõ nguồn nào lỗi.
+  - `/api/logs` chỉ chứa log của Nemesis. `/api/heal-history` đã gỡ ngày 25/12/2026 vì Hephaestus không còn lịch sử vá lỗi.
   - `/api/chat` không còn ghép câu "reasoning" cố định: AI chưa có producer nên trả UNAVAILABLE.
   - Log và text không tin cậy được render bằng `textContent`.
 - **Mode MANUAL=BM, RULES=B1, AI=B2.** B3 là AI_SINGLE, B0 là K8S_BASELINE. Mode lấy từ `group` của run trong `score.json` (nguồn raw), query không đổi được.

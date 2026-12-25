@@ -4,6 +4,8 @@
 > TẠI SAO thiết kế như vậy, cấu trúc hệ thống, và cách vận hành/kiểm thử Phase 4.  
 > Cập nhật: 2026-06-24 | Author: EurusDevSec
 
+> **Phần tự vá lỗi mô tả ở đây đã gỡ ngày 25/12/2026.** Hephaestus chỉ ghi đề xuất, không tác động lên cụm và không có quyền Kubernetes. Các đường `/cooldowns`, `/network-policies`, `/heal/history` không còn. Nội dung dưới đây để tra cứu, code cũ nằm ở commit `ea9bf9f`. Cách chạy hiện tại ở [command guard](r1-command-guards.md) và [event pipeline](r1-event-pipeline.md).
+
 ---
 
 ## 1. Tổng quan — Phase 4 là gì?

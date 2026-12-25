@@ -2,7 +2,7 @@
 set -euo pipefail
 if [[ ${1:-} == --help || ${1:-} == -h ]]; then
     printf '%s\n' 'Usage: bash infrastructure/scripts/setup-phase4.sh' \
-        'Builds/imports/deploys Hephaestus and verifies rollout and expected RBAC boundaries.'
+        'Builds/imports/deploys Hephaestus and verifies the rollout and that it has no cluster permission.'
     exit 0
 fi
 [[ $# == 0 ]] || { printf 'Unknown argument\n' >&2; exit 2; }
@@ -15,8 +15,8 @@ zd_kubectl rollout status deployment/hephaestus -n zero-door --timeout=120s
 zd_verify_image hephaestus:latest zero-door hephaestus
 for ns in target-app kube-system monitoring zero-door; do
     answer=$(zd_kubectl auth can-i --as=system:serviceaccount:zero-door:hephaestus-sa delete pods -n "$ns" || true)
-    expected=no
-    [[ $ns != target-app ]] || expected=yes
-    [[ $answer == "$expected" ]] || zd_die "Unexpected RBAC result for $ns: $answer (expected $expected)"
+    [[ $answer == no ]] || zd_die "Hephaestus can delete pods in $ns: ${answer:-no answer} (expected no)." \
+        'A cluster set up before the healer was removed keeps its old Role until you run:' \
+        'kubectl --context k3d-zero-door -n target-app delete rolebinding/hephaestus-healer-binding role/hephaestus-healer-role'
 done
-zd_log 'Hephaestus rollout and delete-pod RBAC checks passed; healing behavior still requires verification.'
+zd_log 'Hephaestus rollout passed and it has no delete-pod permission; decisions are recorded, not executed.'

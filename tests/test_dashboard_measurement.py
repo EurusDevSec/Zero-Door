@@ -500,13 +500,10 @@ class Http(unittest.IsolatedAsyncioTestCase):
         self.assertIsNone(body["services"]["frontend"]["cpu"])
         self.assertEqual(("PARTIAL", ["CPU_HTTP_500"]), (body["source"]["status"], body["source"]["errors"]))
 
-    async def test_heal_history_and_logs_report_upstream_failure(self):
-        FakeHttp.answers = {"/heal/history": ConnectionError("down")}
-        response = await self.request("GET", "/api/heal-history", self.operator["secret"])
-        self.assertEqual(503, response.status_code)
-        self.assertNotIn("history", response.json())
+    async def test_logs_claim_only_this_agent_and_call_nobody(self):
         body = (await self.request("GET", "/api/logs", self.operator["secret"])).json()
-        self.assertEqual("UNREACHABLE", body["sources"]["hephaestus"])
+        self.assertEqual({"nemesis": "OK"}, body["sources"])
+        self.assertEqual([], FakeHttp.calls)
 
     async def test_chat_generates_no_reasoning(self):
         FakeHttp.answers = {"/heal/history": FakeResponse(200, {"history": [

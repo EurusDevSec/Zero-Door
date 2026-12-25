@@ -4,6 +4,8 @@
 > TẠI SAO thiết kế như vậy, cấu trúc hệ thống, và cách vận hành/kiểm thử Phase 3.  
 > Cập nhật: 2026-06-24 | Author: EurusDevSec
 
+> **Phần LLM của Nemesis đã gỡ ngày 25/12/2026** (mục 3.5 và 6.6). `POST /attack/llm-plan` luôn trả 409 `BENCHMARK_SCENARIO_LLM_DISABLED`. Lệnh tấn công đi qua `POST /attack/trigger` và [command guard](r1-command-guards.md). Code cũ nằm ở commit `ea9bf9f`.
+
 ---
 
 ## 1. Tổng quan Kiến trúc Phase 3

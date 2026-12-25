@@ -25,13 +25,11 @@ done
 cp "$TASK_ROOT/infrastructure/scripts/lib/common.sh" "$task_fixture/infrastructure/scripts/lib/"
 mkdir -p "$task_fixture/infrastructure/helm-postrenderers/kafka-jmx"
 cp "$TASK_ROOT/infrastructure/helm-postrenderers/kafka-jmx/plugin.yaml" "$TASK_ROOT/infrastructure/helm-postrenderers/kafka-jmx/render.py" "$task_fixture/infrastructure/helm-postrenderers/kafka-jmx/"
-cp "$TASK_ROOT/infrastructure/manifests/nemesis-deployment.yaml" "$task_fixture/infrastructure/manifests/"
+cp "$TASK_ROOT/infrastructure/manifests/"{nemesis,hephaestus}-deployment.yaml "$task_fixture/infrastructure/manifests/"
 cp "$TASK_ROOT/infrastructure/manifests/target-app.yaml" "$TASK_ROOT/infrastructure/manifests/target-app-addons.yaml" "$task_fixture/infrastructure/manifests/"
-# verify-local-lab.sh --check consumers reads the agents' PromQL from source (zd_agent_queries).
-for agent in gaia nemesis; do
-    mkdir -p "$task_fixture/agent-orchestrator/$agent"
-    cp "$TASK_ROOT/agent-orchestrator/$agent/main.py" "$task_fixture/agent-orchestrator/$agent/"
-done
+# verify-local-lab.sh --check consumers reads Gaia's PromQL from source (zd_agent_queries).
+mkdir -p "$task_fixture/agent-orchestrator/gaia"
+cp "$TASK_ROOT/agent-orchestrator/gaia/main.py" "$task_fixture/agent-orchestrator/gaia/"
 task_versions="$task_fixture/infrastructure/helm-values/chart-versions.yaml"
 cp "$TASK_ROOT/infrastructure/helm-values/chart-versions.yaml" "$task_temp/chart-versions.orig"
 printf 'ORIGINAL KUBECONFIG\n' >"$task_temp/home/.kube/config"
@@ -119,7 +117,7 @@ with pathlib.Path(sys.argv[2]).open("a", encoding="utf-8") as log:
 PY
                 fi ;;
             *auth\ can-i*)
-                if [[ $flat == *'-n target-app' || ${MOCK_ALLOW_SYSTEM:-0} == 1 ]]; then printf 'yes\n'; else printf 'no\n'; exit 1; fi ;;
+                if [[ -n ${MOCK_CAN_I:-} && $flat == *"-n $MOCK_CAN_I" ]]; then printf 'yes\n'; else printf 'no\n'; exit 1; fi ;;
             *port-forward*)
                 [[ ${MOCK_PORT_BUSY:-0} != 1 ]] || { printf 'address already in use\n' >&2; exit 8; }
                 printf '%s\n' "$$" >>"$MOCK_PIDS"
@@ -160,7 +158,7 @@ pass() { printf 'PASS: %s\n' "$1"; }
 fail() { printf 'FAIL: %s\n' "$1" >&2; cat "$task_temp/output" >&2 2>/dev/null || true; exit 1; }
 reset_case() {
     : >"$MOCK_LOG"; : >"$MOCK_PIDS"; : >"$MOCK_APPLIED"; : >"$MOCK_SCRAPES"
-    unset MOCK_FAIL MOCK_SERVER MOCK_PORT_BUSY MOCK_BAD_JSON MOCK_CLUSTER_PRESENT MOCK_ALLOW_SYSTEM MOCK_TARGETS
+    unset MOCK_FAIL MOCK_SERVER MOCK_PORT_BUSY MOCK_BAD_JSON MOCK_CLUSTER_PRESENT MOCK_CAN_I MOCK_TARGETS
     unset MOCK_GAIA_LOG MOCK_HTTP_CODE MOCK_COUNTER MOCK_CONSUMERS ZD_VERIFY_POLL
     unset MOCK_TARGET_PODS
     unset MOCK_DOCKER_CONTEXT MOCK_RUNNING_ID MOCK_CONFIG_ID DOCKER_HOST ZD_DOCKER_CONTEXT MOCK_HELM_VERSION HELM_PLUGINS
@@ -244,9 +242,16 @@ pass 'Secret API errors do not become permission to overwrite a Secret'
 
 reset_case
 run_ok infrastructure/scripts/setup-phase4.sh
-export MOCK_ALLOW_SYSTEM=1
-run_fail infrastructure/scripts/setup-phase4.sh
-pass 'RBAC expectation mismatch fails the deployment script'
+absent 'kind: Role' "$MOCK_APPLIED"
+for ns in kube-system target-app; do
+    export MOCK_CAN_I=$ns
+    run_fail infrastructure/scripts/setup-phase4.sh
+    contains "Hephaestus can delete pods in $ns" "$task_temp/output"
+done
+# A cluster set up before the healer was removed still has its Role; the script names it and deletes nothing.
+contains 'rolebinding/hephaestus-healer-binding role/hephaestus-healer-role' "$task_temp/output"
+absent '<delete> <role' "$MOCK_LOG"
+pass 'Hephaestus deploys without cluster permission; any leftover permission fails the script'
 
 reset_case
 run_ok infrastructure/scripts/setup-phase1.sh --component namespaces
@@ -636,7 +641,6 @@ case_timeout=90s run_code infrastructure/scripts/verify-local-lab.sh --check con
 [[ $code == 0 ]] || fail "two confirmed scrapes with fresh requests should exit 0, got $code"
 contains 'PASS frontend requests/histogram count across 2 confirmed scrapes (6 requests): absent absent -> 3 3 -> 6 6' "$task_temp/output"
 contains 'PASS Gaia P99 latency (1m) by service: frontend=0.02' "$task_temp/output"
-contains 'PASS Nemesis http_rps (2m): 0.02' "$task_temp/output"
 [[ $(sequence) == QCCCQQCCCQQ ]] || fail "requests must follow a confirmed scrape: $(sequence)"
 reset_case
 # Idle: the counter never moves after the requests (e.g. the burst ended before the series' first scrape).
@@ -645,14 +649,14 @@ case_timeout=90s run_code infrastructure/scripts/verify-local-lab.sh --check con
 [[ $code == 1 ]] || fail "counters that never grow should exit 1, got $code"
 contains 'FAIL frontend counters did not grow across two confirmed scrapes (3 requests): 3 3' "$task_temp/output"
 contains 'FAIL agent queries not evaluated' "$task_temp/output"
-absent 'PASS Nemesis http_rps' "$task_temp/output"
+absent 'PASS Gaia P99 latency' "$task_temp/output"
 reset_case
 # Counters grow but the queries never see frontend data: bounded at 4 rounds of 3 requests, then FAIL.
 export MOCK_HTTP_CODE=200 MOCK_COUNTER=scrape MOCK_CONSUMERS=stale ZD_VERIFY_POLL=0
 case_timeout=90s run_code infrastructure/scripts/verify-local-lab.sh --check consumers
 [[ $code == 1 ]] || fail "stale agent queries should exit 1, got $code"
 contains 'across 4 confirmed scrapes (12 requests)' "$task_temp/output"
-contains "FAIL agent queries lack frontend data after the confirmed scrapes: denominator 'frontend=0', latency 'frontend=NaN', Nemesis http_rps '0'" "$task_temp/output"
+contains "FAIL agent queries lack frontend data after the confirmed scrapes: denominator 'frontend=0', latency 'frontend=NaN'" "$task_temp/output"
 [[ $(grep -c '^curl.*127\.0\.0\.1:8080' "$MOCK_LOG") == 12 ]] || fail 'consumer traffic exceeded 12 requests'
 reset_case
 export MOCK_HTTP_CODE=502 MOCK_COUNTER=scrape ZD_VERIFY_POLL=0

@@ -323,20 +323,19 @@ if want_consumers; then
     }
     frontend_value() { tr ' ' '\n' <<<"$1" | sed -n 's/^frontend=//p' | head -1; }
     services() { prom_query "$1" | python_json 'import json,sys; print(" ".join(sorted(json.loads(l)["labels"].get("service","?")+"="+json.loads(l)["value"] for l in sys.stdin if l.strip())))'; }
-    # The agents' own PromQL, read from source; the build scripts already tied the running images to that source.
+    # Gaia's own PromQL, read from source; the build scripts already tied the running image to that source.
     queries=$(zd_agent_queries)
     agent_query() { "$ZD_PYTHON" -c 'import json,sys; print(json.loads(sys.argv[1])[sys.argv[2]])' "$queries" "$1"; }
     # Gaia's error rate is "5xx by service / all by service": the denominator proves the backend metric exists,
     # an empty numerator only means no 5xx in the window (healthy traffic is not expected to produce one).
     error_query=$(agent_query gaia.error_rate_query)
     latency_query=$(agent_query gaia.latency_query)
-    rps_query=$(agent_query nemesis.http_rps)
     [[ $error_query == *' / '* ]] || bad 'Gaia error-rate query is not a ratio'
     numerator=${error_query%% / *}
     denominator=${error_query#* / }
     previous=$(counts)
     history=$previous
-    samples=0 sent=0 consumers=0 refused= backends= latency= rps=
+    samples=0 sent=0 consumers=0 refused= backends= latency=
     for (( round=1; round<=4; round++ )); do
         if ! refused=$(batch); then break; fi
         sent=$((sent + 3))
@@ -347,8 +346,7 @@ if want_consumers; then
         (( samples >= 2 )) || continue
         backends=$(services "$denominator" || true)
         latency=$(services "$latency_query" || true)
-        rps=$(scalar "$rps_query" || printf absent)
-        if above "$(frontend_value "$backends")" 0 && above "$(frontend_value "$latency")" 0 && above "$rps" 0; then
+        if above "$(frontend_value "$backends")" 0 && above "$(frontend_value "$latency")" 0; then
             consumers=1
             break
         fi
@@ -370,16 +368,14 @@ if want_consumers; then
     if (( consumers )); then
         ok "Gaia error-rate denominator (1m) by service: $backends"
         ok "Gaia P99 latency (1m) by service: $latency"
-        ok "Nemesis http_rps (2m): $rps"
     elif (( samples >= 2 )); then
-        bad "agent queries lack frontend data after the confirmed scrapes: denominator '${backends:-}', latency '${latency:-}', Nemesis http_rps '${rps:-absent}'"
+        bad "agent queries lack frontend data after the confirmed scrapes: denominator '${backends:-}', latency '${latency:-}'"
     else
         bad 'agent queries not evaluated: no two confirmed scrapes with fresh requests (rate would be 0, P99 NaN)'
     fi
     fives=$(services "$numerator" || true)
     ratio=$(services "$error_query" || true)
-    nemesis_errors=$(scalar "$(agent_query nemesis.error_rate)" || printf absent)
-    ok "5xx in window: Gaia numerator '${fives:-none}', ratio '${ratio:-none}', Nemesis error_rate '$nemesis_errors' (empty = no 5xx)"
+    ok "5xx in window: Gaia numerator '${fives:-none}', ratio '${ratio:-none}' (empty = no 5xx)"
 fi
 
 zd_log "Run $run_id finished with $failures failure(s)."
