@@ -25,6 +25,7 @@ Before editing, state the issue or outcome, the files and actions in scope, and 
 | `/save`, `lưu lại`, `cuối ngày`, before `/compact` | `.agent/skills/zero-door-checkpoint/SKILL.md` |
 | Run, pause, reopen, close or diagnose an experiment | `.agent/skills/zero-door-lab-run/SKILL.md` |
 | Review request for astra, or a pasted review | `.agent/skills/zero-door-review/SKILL.md` |
+| Draw, change or judge a figure or chart, `vẽ hình`, `biểu đồ` | `.agent/skills/zero-door-figures/SKILL.md` |
 | `/test`, `/verify`, `kiểm tra`, "is it done?" | `.agent/skills/zero-door-verify/SKILL.md` |
 | Commit, push, pull request, Linear write | `.agent/skills/zero-door-publish/SKILL.md` |
 | Provider cyber notice, refusal or model fallback | Section 7, then `docs/runbooks/agent-safeguards.md` |

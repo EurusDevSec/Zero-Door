@@ -94,7 +94,7 @@ done
 
 # 6. Internal files must stay out of Git.
 internal=("$context" .agent/workflows/history_archive.md docs/delivery/NOW.md docs/delivery/NOW-history.md
-    docs/delivery/WORKING-AGREEMENT.md docs/runbooks/agent-safeguards.md local-evidence/x learning/x)
+    docs/delivery/WORKING-AGREEMENT.md docs/runbooks/agent-safeguards.md local-evidence/x learning/x docs/de-tai/x)
 ignored="$(git check-ignore --no-index "${internal[@]}" || true)"
 for path in "${internal[@]}"; do
     [[ $'\n'"$ignored"$'\n' == *$'\n'"$path"$'\n'* ]] || error "internal path is not ignored by Git: $path"

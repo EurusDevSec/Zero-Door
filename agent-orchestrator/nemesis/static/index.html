@@ -1,414 +1,89 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zero Door — AI Autonomous Control Center</title>
-    <meta name="description" content="Zero Door: AI-driven autonomous red-team and SRE control center with real-time Kubernetes war game simulation.">
-    <!-- Tailwind CSS (utility classes) -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Custom Styles -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>ZERO DOOR · Security &amp; Resilience Operations</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 36'%3E%3Cpath fill='%231646ad' d='M17 1 32 6v10q0 12-15 19Q2 28 2 16V6z'/%3E%3Cpath fill='white' d='M10 10h14v3l-9 9h9v3H10v-3l9-9h-9z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="app-shell">
-
-    <!-- ========== TOP NAVIGATION BAR ========== -->
-    <header class="top-nav">
-        <div class="nav-brand">
-            <!-- Hamburger for left sidebar -->
-            <button id="sidebar-toggle-btn" class="nav-icon-btn" onclick="toggleSidebar()" title="Toggle navigation">
-                <i id="sidebar-toggle-icon" class="fa-solid fa-bars text-xs"></i>
-            </button>
-            <!-- Logo & Title -->
-            <div class="nav-logo">Ø</div>
-            <div>
-                <div class="nav-title">ZERO DOOR</div>
-                <div class="nav-subtitle">AI Autonomous SRE &amp; Red-Team</div>
+<body data-view="operator">
+<header>
+  <button id="menu" aria-label="Toggle navigation" aria-controls="dashboard-sidebar" aria-expanded="true" data-icon="menu"></button>
+  <a id="brand" href="#home">
+    <svg viewBox="0 0 34 36" width="32" height="34" aria-hidden="true">
+      <path fill="#5acaff" d="M17 1 32 6v10q0 12-15 19Q2 28 2 16V6z"/>
+      <path fill="#1646ad" d="M17 4 29 8v9q-1 9-12 15Q6 26 5 17V8z"/>
+      <path fill="#fff" d="M10 10h14v3l-9 9h9v3H10v-3l9-9h-9z"/>
+    </svg>ZERO DOOR
+  </a>
+  <span class="subtitle">Security &amp; Resilience Operations</span>
+  <div class="context"><span id="cluster" data-icon="cluster">k3d-zero-door</span><span id="mode" role="status"></span></div>
+</header>
+<div class="shell">
+  <nav id="dashboard-sidebar" aria-label="Primary">
+    <div id="navigation"></div>
+    <div class="foot" data-icon="lock">Read-only console</div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <div id="bar">
+      <div><div id="source"></div><h1 id="title"></h1></div>
+      <div class="actions">
+        <span id="stamp"></span>
+        <button id="refresh" data-icon="refresh" hidden>Refresh</button>
+        <button id="connect" class="primary" hidden>Connect</button>
+        <a id="jump" class="primary" href="#incidents" data-icon="pulse" hidden>View incidents</a>
+      </div>
+    </div>
+    <div id="notice" role="status" hidden></div>
+    <section id="home" hidden>
+      <div id="summary"></div>
+      <div class="workspace">
+        <article class="topology">
+          <div class="panel-title">
+            <h2 data-icon="nodes">Service map</h2>
+            <span class="tag">target-app</span>
+          </div>
+          <div class="scroll">
+            <div id="graph" aria-label="Online Boutique service dependencies">
+              <svg viewBox="0 0 800 342" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M100 171H190V47H300 M190 171H300 M190 171V295H300 M300 47H515 M407 47V171H515 M407 108H610V47H700 M610 108V171H700 M300 171V233H515V295"/>
+                <circle cx="190" cy="171" r="4"/><circle cx="407" cy="47" r="4"/><circle cx="407" cy="108" r="4"/>
+              </svg>
             </div>
-        </div>
-
-        <div class="nav-actions">
-            <span class="status-badge">
-                <span class="status-dot"></span>
-                Static page: no live health claim
-            </span>
-            <span class="cluster-badge">
-                <i class="fa-solid fa-server" style="font-size:9px; margin-right:4px;"></i>Local cluster: zero-door
-            </span>
-            <!-- Toggle Right Chat Panel -->
-            <button id="chat-toggle-btn" class="nav-icon-btn" onclick="toggleRightChat()" title="Toggle Agent Chat">
-                <i class="fa-solid fa-comments text-xs"></i>
-            </button>
-        </div>
-    </header>
-
-    <!-- ========== MAIN CONTENT ROW ========== -->
-    <div class="main-row">
-
-        <!-- ===== LEFT SIDEBAR ===== -->
-        <aside id="dashboard-sidebar" class="sidebar">
-            <!-- Platform Section -->
-            <div class="sidebar-section">
-                <span class="sidebar-label">Platform</span>
-                <button id="menu-overview" class="sidebar-nav-item active" onclick="activateNavItem(this)">
-                    <i class="fa-solid fa-chart-line nav-icon"></i>
-                    <span class="nav-text">Overview &amp; War Game</span>
-                </button>
-                <a href="http://localhost:8080" target="_blank" class="sidebar-nav-item">
-                    <i class="fa-solid fa-globe nav-icon" style="color: #0972d3;"></i>
-                    <span class="nav-text">Boutique App (Target)</span>
-                </a>
-                <button class="sidebar-nav-item" onclick="activateNavItem(this)">
-                    <i class="fa-solid fa-shield-halved nav-icon"></i>
-                    <span class="nav-text">Security Events</span>
-                </button>
-                <button class="sidebar-nav-item" onclick="activateNavItem(this)">
-                    <i class="fa-solid fa-box-archive nav-icon"></i>
-                    <span class="nav-text">Playbooks</span>
-                </button>
-            </div>
-
-            <!-- Monitoring Section -->
-            <div class="sidebar-section">
-                <span class="sidebar-label">Monitoring</span>
-                <a href="http://localhost:3000" target="_blank" class="sidebar-nav-item">
-                    <i class="fa-solid fa-gauge-high nav-icon" style="color: #ec7211;"></i>
-                    <span class="nav-text">Grafana Dashboards</span>
-                </a>
-                <button class="sidebar-nav-item" onclick="activateNavItem(this)">
-                    <i class="fa-solid fa-scroll nav-icon"></i>
-                    <span class="nav-text">Logs &amp; Traces</span>
-                </button>
-                <a href="http://localhost:9090/alerts" target="_blank" class="sidebar-nav-item">
-                    <i class="fa-brands fa-prometheus nav-icon" style="color: #e6522c;"></i>
-                    <span class="nav-text">Prometheus Alerts</span>
-                </a>
-            </div>
-
-            <!-- Footer: Cluster info + User -->
-            <div class="sidebar-footer">
-                <!-- K3d Cluster Info -->
-                <div class="cluster-info-box">
-                    <div class="ci-icon"><i class="fa-solid fa-network-wired"></i></div>
-                    <div class="ci-text">
-                        <span class="ci-label">K3d Cluster</span>
-                        <span class="ci-value">zero-door</span>
-                    </div>
-                </div>
-
-                <!-- User Profile -->
-                <div class="user-box">
-                    <div class="user-avatar">LH</div>
-                    <div class="user-info">
-                        <span class="user-name">Lê Văn Hoàng</span>
-                        <span class="user-role">Quick Account</span>
-                    </div>
-                </div>
-            </div>
-        </aside>
-
-        <!-- ===== MAIN CONTENT AREA ===== -->
-        <main class="content-area">
-            <div class="page-content">
-
-                <!-- ---- PANEL 1: Control & Simulation (left, top) ---- -->
-                <section class="panel-control">
-                    <div class="card" style="height:100%;">
-                        <div class="card-header">
-                            <h2 class="card-title"><i class="fa-solid fa-gamepad"></i> Control &amp; Simulation</h2>
-                        </div>
-                        <div class="card-body" style="padding:12px; display:flex; flex-direction:column; gap:10px; overflow-y:auto;">
-                            <!-- AI Attack -->
-                            <button id="btn-ai-attack" class="btn-primary" onclick="triggerAIAttack()">
-                                <i class="fa-solid fa-brain"></i> Trigger LLM Attack
-                            </button>
-
-                            <div class="divider-or">or manual</div>
-
-                            <!-- Target Service -->
-                            <div class="form-group">
-                                <label class="form-label">Target Service</label>
-                                <select id="select-service" class="form-select">
-                                    <option value="cartservice">cartservice (Cart)</option>
-                                    <option value="frontend">frontend (Gateway)</option>
-                                    <option value="checkoutservice">checkoutservice (Checkout)</option>
-                                    <option value="productcatalogservice">productcatalogservice</option>
-                                </select>
-                            </div>
-
-                            <div class="grid-2col">
-                                <div class="form-group">
-                                    <label class="form-label">Attack Type</label>
-                                    <select id="select-attack-type" class="form-select">
-                                        <option value="CPU_STRESS">CPU Stress</option>
-                                        <option value="HTTP_FLOOD">HTTP Flood</option>
-                                        <option value="POD_KILL">Pod Kill</option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Intensity</label>
-                                    <select id="select-intensity" class="form-select">
-                                        <option value="LOW">Low</option>
-                                        <option value="MEDIUM">Medium</option>
-                                        <option value="HIGH">High</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <button id="btn-manual-attack" class="btn-secondary" onclick="triggerManualAttack()">
-                                <i class="fa-solid fa-bolt" style="color:#6b46c1;"></i> Inject Failure Script
-                            </button>
-
-                            <button id="btn-reset" class="btn-danger" onclick="resetSystem()">
-                                <i class="fa-solid fa-arrow-rotate-left"></i> Reset System (Steady State)
-                            </button>
-
-                            <!-- Platform status -->
-                            <div style="border-top: 1px solid var(--clr-border-divider); padding-top: 8px; margin-top: 2px;">
-                                <div style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--clr-text-secondary); margin-bottom:6px; display:flex; align-items:center; gap:5px;">
-                                    <i class="fa-solid fa-sliders" style="color:#6b46c1;"></i> Platform Status
-                                </div>
-                                <div class="status-kv">
-                                    <span class="kv-key">Nemesis LLM</span>
-                                    <span class="kv-val-purple">Disabled in R1 benchmark</span>
-                                </div>
-                                <div class="status-kv">
-                                    <span class="kv-key">Load Balancer</span>
-                                    <span class="kv-val-blue">Round Robin</span>
-                                </div>
-                                <div class="status-kv">
-                                    <span class="kv-key">Defender</span>
-                                    <span class="kv-val-green">Hephaestus</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ---- PANEL 2: Topology Flow (right, top) ---- -->
-                <section class="panel-topology">
-                    <div class="card" style="height:100%;">
-                        <div class="card-header">
-                            <h2 class="card-title"><i class="fa-solid fa-network-wired"></i> Autonomous War Game Flow</h2>
-                            <span class="card-meta">Real-time topology</span>
-                        </div>
-                        <div class="card-body" style="padding:0; overflow:hidden;">
-                            <div class="topology-wrapper">
-
-                                <!-- ===== TOP ROW: Main Data Flow ===== -->
-                                <div class="topo-flow-row">
-
-                                    <!-- Attacker: Nemesis -->
-                                    <div class="topo-node-group">
-                                        <span class="topo-role-pill role-attacker">Red Team</span>
-                                        <div id="node-nemesis" class="topo-node">
-                                            <span class="topo-node-icon">⚔️</span>
-                                            <span class="topo-node-label">Attacker</span>
-                                            <span class="topo-node-name">Nemesis</span>
-                                        </div>
-                                    </div>
-
-                                    <div class="topo-connector" id="conn-nemesis-kafka"></div>
-
-                                    <!-- Message Bus: Kafka -->
-                                    <div class="topo-node-group">
-                                        <span class="topo-role-pill role-bus">Event Bus</span>
-                                        <div id="node-kafka" class="topo-node">
-                                            <span class="topo-node-icon"><i class="fa-brands fa-buffer" style="color:#6b46c1; font-size:13px;"></i></span>
-                                            <span class="topo-node-label">Message Bus</span>
-                                            <span class="topo-node-name">Kafka</span>
-                                        </div>
-                                    </div>
-
-                                    <div class="topo-connector" id="conn-kafka-target"></div>
-
-                                    <!-- Target: Boutique App -->
-                                    <div class="topo-node-group">
-                                        <span class="topo-role-pill role-target">Target App</span>
-                                        <div id="node-target" class="topo-node node-healthy">
-                                            <span class="topo-node-icon">🛍️</span>
-                                            <span class="topo-node-label">Target Suite</span>
-                                            <span class="topo-node-name">Boutique App</span>
-                                            <div class="monitor-dot" style="justify-content:center;">
-                                                <span class="dot-ping"></span> MONITORED
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="topo-connector" id="conn-target-defender"></div>
-
-                                    <!-- Defender: Hephaestus -->
-                                    <div class="topo-node-group">
-                                        <span class="topo-role-pill role-defender">Blue Team</span>
-                                        <div id="node-hephaestus" class="topo-node">
-                                            <span class="topo-node-icon">🛡️</span>
-                                            <span class="topo-node-label">Defender</span>
-                                            <span class="topo-node-name">Hephaestus</span>
-                                        </div>
-                                    </div>
-
-                                </div><!-- end topo-flow-row -->
-
-                                <!-- ===== BOTTOM ROW: Sub-components ===== -->
-                                <div class="topo-sub-row">
-
-                                    <!-- LLM (under Nemesis) -->
-                                    <div class="topo-sub-cell">
-                                        <div id="node-llm" class="topo-node-sub">
-                                            <span class="topo-node-label">AI Model</span>
-                                            <span class="topo-node-name">Disabled in R1</span>
-                                        </div>
-                                    </div>
-
-                                    <!-- Connector spacer (matches topo-connector width) -->
-                                    <div style="flex:1; min-width:14px; max-width:44px;"></div>
-
-                                    <!-- Chaos Worker (under Kafka) -->
-                                    <div class="topo-sub-cell">
-                                        <div id="node-worker" class="topo-node-sub">
-                                            <span class="topo-node-label">Failure Engine</span>
-                                            <span class="topo-node-name">⚡ Chaos Worker</span>
-                                        </div>
-                                    </div>
-
-                                    <!-- Connector spacer -->
-                                    <div style="flex:1; min-width:14px; max-width:44px;"></div>
-
-                                    <!-- Empty placeholder under Target (no sub-component) -->
-                                    <div style="width:110px; flex-shrink:0;"></div>
-
-                                    <!-- Connector spacer -->
-                                    <div style="flex:1; min-width:14px; max-width:44px;"></div>
-
-                                    <!-- Gaia (under Hephaestus) -->
-                                    <div class="topo-sub-cell">
-                                        <div id="node-gaia" class="topo-node-sub">
-                                            <span class="topo-node-label">Observer</span>
-                                            <span class="topo-node-name">👁️ Gaia Agent</span>
-                                        </div>
-                                    </div>
-
-                                </div><!-- end topo-sub-row -->
-
-
-                            </div><!-- end topology-wrapper -->
-                        </div>
-                    </div>
-                </section>
-
-
-                <!-- ---- PANEL 3: Platform Status (left, bottom) ---- -->
-                <section class="panel-status" style="display: flex; flex-direction: column; gap: 8px; height: 100%;">
-                    <div class="card" style="flex: 1; min-height: 0;">
-                        <div class="card-header">
-                            <h2 class="card-title"><i class="fa-solid fa-chart-line"></i> Microservices Status</h2>
-                            <span class="card-meta">Updates every 5s</span>
-                        </div>
-                        <div class="card-body" style="overflow-y:auto; padding:0;">
-                            <div id="services-container" class="metrics-grid">
-                                <!-- Skeleton loaders -->
-                                <div class="shimmer" style="height:72px;"></div>
-                                <div class="shimmer" style="height:72px;"></div>
-                                <div class="shimmer" style="height:72px;"></div>
-                                <div class="shimmer" style="height:72px;"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- KPI note: the O console computes no KPI (ZER-11) -->
-                    <div class="card" style="flex-shrink: 0;">
-                        <div class="card-header" style="padding: 6px 12px; border-bottom: 1px solid var(--clr-border-divider);">
-                            <h2 class="card-title" style="font-size: 10px; text-transform: uppercase;"><i class="fa-solid fa-chart-bar" style="color: #6b46c1; margin-right: 5px;"></i> KPI (MTTD / MTTR / uptime)</h2>
-                        </div>
-                        <div id="kpi-note" class="card-body" style="padding: 8px 12px; font-size: 11px; line-height: 1.5; color: var(--clr-text-secondary);">
-                            No KPI is computed in this operations console. KPIs come only from sealed scorer
-                            results of a closed run (separate results-reader access), never from heal history or logs.
-                        </div>
-                    </div>
-                </section>
-
-                <!-- ---- PANEL 4: Logs (right, bottom) ---- -->
-                <div class="panel-row2">
-                    <div class="card">
-                        <div class="card-header">
-                            <h2 class="card-title"><i class="fa-solid fa-terminal"></i> Agent Log Console</h2>
-                            <button class="btn-sm" onclick="clearDashboardLogs()">Clear</button>
-                        </div>
-                        <div id="console-logs" class="log-console">
-                            <div class="log-line">
-                                <span class="log-badge badge-system">SYS</span>
-                                <span class="log-msg" style="color:#79c0ff;">Connecting to Zero Door Control Center logs stream...</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Real-time Telemetry Chart -->
-                    <div class="card">
-                        <div class="card-header">
-                            <h2 class="card-title"><i class="fa-solid fa-chart-line"></i> Real-time Telemetry</h2>
-                            <span class="card-meta">Last 60s CPU trend</span>
-                        </div>
-                        <div class="card-body" style="padding:10px; position:relative; height:140px; min-height:140px; max-height:140px;">
-                            <canvas id="telemetryChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-            </div><!-- /.page-content -->
-        </main><!-- /.content-area -->
-
-        <!-- ===== RIGHT CHAT PANEL ===== -->
-        <aside id="agent-chat-drawer" class="chat-panel">
-            <div class="chat-panel-header">
-                <div class="chat-panel-title">
-                    <i class="fa-solid fa-comments"></i> Agent Reasoning Chat
-                </div>
-                <div class="chat-panel-actions">
-                    <button class="btn-sm" onclick="clearAgentChat()">Reset</button>
-                    <button class="nav-icon-btn" onclick="toggleRightChat()" title="Close">
-                        <i class="fa-solid fa-xmark text-xs"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Chat messages: no reasoning is generated in R1 -->
-            <div id="agent-chat-box" class="chat-messages">
-                <!-- Skeleton placeholders -->
-                <div class="chat-entry">
-                    <div class="shimmer" style="width:28px; height:28px; border-radius:50%; flex-shrink:0;"></div>
-                    <div style="flex:1; display:flex; flex-direction:column; gap:4px;">
-                        <div class="shimmer" style="height:12px; width:40%;"></div>
-                        <div class="shimmer" style="height:48px;"></div>
-                    </div>
-                </div>
-                <div class="chat-entry">
-                    <div class="shimmer" style="width:28px; height:28px; border-radius:50%; flex-shrink:0;"></div>
-                    <div style="flex:1; display:flex; flex-direction:column; gap:4px;">
-                        <div class="shimmer" style="height:12px; width:35%;"></div>
-                        <div class="shimmer" style="height:64px;"></div>
-                    </div>
-                </div>
-            </div>
-        </aside>
-
-    </div><!-- /.main-row -->
-
-    <!-- ===== FOOTER ===== -->
-    <footer class="app-footer">
-        ZERO DOOR PLATFORM — DEVSECOPS RESEARCH &amp; EXPERIMENTS © 2026
-    </footer>
-
-</div><!-- /.app-shell -->
-
-<!-- Floating trigger button when chat is collapsed -->
-<button id="chat-drawer-trigger" class="chat-open-trigger" onclick="toggleRightChat()" style="display:none;" title="Open Agent Chat">
-    <i class="fa-solid fa-comments" style="font-size:12px;"></i>
-    <span class="trigger-text">Agent Chat</span>
-</button>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+          </div>
+          <div id="selection"></div>
+        </article>
+        <article id="right"></article>
+      </div>
+      <article id="recent" hidden></article>
+    </section>
+    <section id="services" hidden></section>
+    <section id="incidents" hidden></section>
+    <section id="agents" hidden></section>
+    <section id="checkout" hidden></section>
+    <section id="checks" hidden></section>
+    <section id="events" hidden>
+      <article>
+        <div class="panel-title"><h2 data-icon="logs">Event stream</h2><input type="search" id="filter" placeholder="Filter events" aria-label="Filter events"></div>
+        <p id="log-source" class="caption"></p>
+        <pre id="log"></pre>
+      </article>
+    </section>
+    <section id="delivery" hidden></section>
+    <section id="report" hidden></section>
+  </main>
+</div>
+<dialog id="auth" aria-labelledby="auth-title">
+  <form id="credentials">
+    <h2 id="auth-title">Connect to Nemesis</h2>
+    <label for="token">Operator key</label>
+    <input type="password" id="token" required autocomplete="off">
+    <p>This tab keeps the key in memory until you disconnect. The results reader uses a separate key.</p>
+    <div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary">Connect</button></div>
+  </form>
+</dialog>
 <script src="app.js"></script>
 </body>
 </html>

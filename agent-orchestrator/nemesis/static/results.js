@@ -33,7 +33,7 @@ function show(value, unit) {
     if (value === null || value === undefined || value === "") return node("span", "no data", "na");
     if (typeof value === "number") return node("span", unit ? `${value} ${unit}` : String(value));
     if (Array.isArray(value)) {
-        if (value.some(v => v !== null && typeof v === "object")) return node("span", `${value.length} mục`, "mono");
+        if (value.some(v => v !== null && typeof v === "object")) return node("span", `${value.length} entries`, "mono");
         return node("span", value.length ? value.join(", ") : "[]");
     }
     if (typeof value === "object") return node("span", JSON.stringify(value), "mono");
@@ -51,7 +51,7 @@ function banner(text) { $("banner").textContent = text || ""; }
 async function get(path) {
     let response;
     try {
-        response = await fetch(API + path, { method: "GET", headers: { Authorization: "Bearer " + S.token }, cache: "no-store" });
+        response = await fetch(API + path, { method: "GET", headers: { Authorization: "Bearer " + S.token }, cache: "no-store", redirect: "error", credentials: "omit", mode: "same-origin" });
     } catch (e) {
         throw Object.assign(new Error("NETWORK_ERROR"), { transport: true });  // no HTTP answer at all
     }
@@ -128,65 +128,72 @@ function renderProvenance(v, displayedAt) {
     const list = $("provenance");
     const p = v.provenance || {};
     addKV(list, "run_id", v.run_id);
-    addKV(list, "Nhóm / chế độ", `${v.group} / ${v.mode}`);
+    addKV(list, "Group / mode", `${v.group} / ${v.mode}`);
     addKV(list, "Schema / scorer", `${p.schema} / ${p.scorer_version}`);
     addKV(list, "score.json SHA-256", p.sha256 && p.sha256["score.json"]);
     addKV(list, "incidents.csv SHA-256", p.sha256 && p.sha256["incidents.csv"]);
     addKV(list, "usage.csv SHA-256", p.sha256 && p.sha256["usage.csv"]);
     addKV(list, "options SHA-256", p.options_sha256);
     addKV(list, "Export H / O (export.json SHA-256)", `${(p.inputs || {}).h_export_json_sha256 || "—"} / ${(p.inputs || {}).o_export_json_sha256 || "—"}`);
-    addKV(list, "Đăng ký lúc", p.registered_at);
-    addKV(list, "Scorer ghi artifact lúc", `${p.generated_at} (${p.generated_at_meaning})`);
+    addKV(list, "Registered", p.registered_at);
+    addKV(list, "Scored", `${p.generated_at} (${p.generated_at_meaning})`);
     const d = v.data_time || {};
     if (d.status === "OK") {
-        addKV(list, "Mốc event mới nhất đã chấm", `${new Date(d.latest_ms).toISOString()} (${d.milestone}, ${d.clock_id})`);
+        addKV(list, "Latest scored event", `${new Date(d.latest_ms).toISOString()} (${d.milestone}, ${d.clock_id})`);
         const delay = (displayedAt - d.latest_ms) / 1000;
-        addKV(list, "Độ trễ cập nhật", `${delay.toFixed(1)} s (thời điểm hiển thị − mốc event; đồng hồ trình duyệt)`);
+        addKV(list, "Display delay", `${delay.toFixed(1)} s (display time − event time, browser clock)`);
     } else {
-        addKV(list, "Mốc event mới nhất đã chấm", node("span", `UNKNOWN (${d.reason})`, "na"));
-        addKV(list, "Độ trễ cập nhật", node("span", "UNKNOWN: không có mốc event đã xác minh", "na"));
+        addKV(list, "Latest scored event", node("span", `UNKNOWN (${d.reason})`, "na"));
+        addKV(list, "Display delay", node("span", "UNKNOWN: no verified event timestamp", "na"));
     }
-    addKV(list, "Hiển thị lúc", new Date(displayedAt).toISOString());
-    addKV(list, "Server trả lúc", v.served_at);
+    addKV(list, "Displayed", new Date(displayedAt).toISOString());
+    addKV(list, "Served", v.served_at);
 }
 
 function renderKpi(v) {
     const k = v.kpi || {};
+    const excluded = k.recovery && k.recovery.MTTR === "NOT_EVALUABLE_BY_DESIGN";
     const rows = [["MTTD < 60 s", "mttd"], ["MTTR < 120 s", "mttr_120"], ["MTTR < 180 s", "mttr_180"], ["Reaction < 60 s", "reaction"]].map(([label, key]) => {
         const m = k[key] || {};
+        if (excluded && key.startsWith("mttr_")) return [label, "N/A", "—", "", "", "", "", "", "", "", "", "Recovery excluded by ZER-53 design"];
         return [label, show(m.status), verdict(m.verdict), show(m.N), show(m.passed), show(m.missing), show(m.unobserved),
                 percent(m.rate), show(m.bounds), show(m.mean_observed_s, "s"), show(m.mean_pool), node("span", m.verdict_reason || m.reason || "")];
     });
-    table($("kpi"), ["KPI", "status", "verdict", "N", "passed", "missing", "unobserved", "rate", "bounds", "mean (mô tả)", "mean pool", "ghi chú"], rows);
-    const rates = [["Phục hồi xác minh", "recovered_rate"], ["Thất bại (TIMEOUT)", "failure_rate"], ["Chưa xác định", "unknown_rate"]].map(([label, key]) => {
+    table($("kpi"), ["KPI", "status", "verdict", "N", "passed", "missing", "unobserved", "rate", "bounds", "mean (descriptive)", "mean pool", "notes"], rows);
+    const rates = [["Verified recovery", "recovered_rate"], ["Failure (TIMEOUT)", "failure_rate"], ["Unknown", "unknown_rate"]].map(([label, key]) => {
         const m = k[key];
+        if (excluded) return [label, "Excluded by design", "", "", ""];
         if (!m) return [label, node("span", "no data", "na"), "", "", ""];
         return [label, show(m.status || "OK"), show(m.numerator), show(m.N), percent(m.rate)];
     });
-    table($("rates"), ["Tỷ lệ", "status", "tử số", "N", "rate"], rates);
+    table($("rates"), ["Measure", "status", "numerator", "N", "rate"], rates);
     const c = k.counts || {};
     const counts = $("counts");
-    addKV(counts, "Trạng thái cohort", c.status);
+    addKV(counts, "Cohort status", c.status);
     addKV(counts, "Requested / CONFIRMED / NO_EFFECT / UNKNOWN_EFFECT / N", [c.requested, c.CONFIRMED, c.CONFIRMED_NO_EFFECT, c.UNKNOWN_EFFECT, c.N].map(x => x === undefined || x === null ? "—" : x).join(" / "));
     if (c.cohort) addKV(counts, "Cohort", c.cohort);
-    addKV(counts, "Nhãn", k.labels && Object.keys(k.labels).length ? Object.entries(k.labels).map(([a, b]) => `${a}=${b}`).join(", ") : node("span", "không có incident", "na"));
-    addKV(counts, "Độ phân giải", k.resolution);
+    addKV(counts, "Labels", k.labels && Object.keys(k.labels).length ? Object.entries(k.labels).map(([a, b]) => `${a}=${b}`).join(", ") : node("span", "no incidents", "na"));
+    addKV(counts, "Resolution", k.resolution);
     addKV(counts, "R(t)", k.r_t);
 }
 
 function renderUptime(v) {
+    if (v.uptime && v.uptime.status === "NOT_MEASURED") {
+        table($("uptime"), ["Uptime"], [["Not measured in this study (NOT_MEASURED)"]]);
+        return;
+    }
     const entries = Object.entries(v.uptime || {});
-    if (!entries.length) { $("uptime").appendChild(node("tr", "Không có trial", "na")); return; }
-    table($("uptime"), ["trial_id", "verdict", "W (s)", "U (s)", "lý do"], entries.map(([trial, u]) => [trial, verdict(u.verdict), show(u.W_s), show(u.U_s), show(u.reason)]));
+    if (!entries.length) { $("uptime").appendChild(node("tr", "No trials", "na")); return; }
+    table($("uptime"), ["trial_id", "verdict", "W (s)", "U (s)", "reason"], entries.map(([trial, u]) => [trial, verdict(u.verdict), show(u.W_s), show(u.U_s), show(u.reason)]));
 }
 
 function renderModes(v) {
     const list = $("modes");
-    addKV(list, "Chế độ (nguồn: group của run trong score.json)", `${v.mode} (${v.group})`);
-    if (v.group === "B2" || v.group === "B3") addKV(list, "Producer AI", node("span", "Chưa có producer LLM thật trong R1: chỉ hiện quyết định có trong raw đã chấm", "na"));
+    addKV(list, "Mode (group in score.json)", `${v.mode} (${v.group})`);
+    if (!v.kpi?.recovery && (v.group === "B2" || v.group === "B3")) addKV(list, "Producer AI", node("span", "R1 had no live LLM producer. Only scored decisions are shown.", "na"));
     const mv = v.mode_violations || {};
     addKV(list, "MODE_VIOLATION", `${mv.count} ${mv.count ? JSON.stringify(mv.by_trial) : ""}`);
-    Object.entries(v.decisions || {}).forEach(([name, m]) => addKV(list, "Quyết định " + name,
+    Object.entries(v.decisions || {}).forEach(([name, m]) => addKV(list, "Decision " + name,
         m && !Array.isArray(m) && typeof m === "object" && m.status ? `${m.status}${m.reason ? " — " + m.reason : ""}` : m));
     const u = v.usage || {};
     addKV(list, "Usage (M11)", `${u.status}${u.reason ? " — " + u.reason : ""}`);
@@ -196,11 +203,11 @@ function renderModes(v) {
     addKV(list, "CPU P179", v.cpu_P179 && v.cpu_P179.status);
     addKV(list, "Request success", v.request_success_rate && v.request_success_rate.status);
     Object.entries(v.leak || {}).forEach(([trial, l]) => addKV(list, "Leak " + trial, `${l.result}${l.unknown.length ? " (" + l.unknown.join(", ") + ")" : ""}`));
-    addKV(list, "Cờ run", v.run_flags);
+    addKV(list, "Run flags", v.run_flags);
 }
 
 function renderIncidents(v) {
-    if (!v.incidents.length) { $("incidents").appendChild(node("tr", "Không có incident trong run này", "na")); return; }
+    if (!v.incidents.length) { $("incidents").appendChild(node("tr", "No incidents for this run", "na")); return; }
     // In the CSV an empty list column means "none"; an empty value column means no value (null).
     const lists = new Set(["flags", "missing_reasons"]);
     table($("incidents"), v.incident_columns, v.incidents.map(row => row.map((cell, i) =>
@@ -210,7 +217,7 @@ function renderIncidents(v) {
 function renderDownloads(v) {
     const box = $("downloads");
     ["score.json", "incidents.csv", "usage.csv"].forEach(name => {
-        const b = node("button", "Tải " + name);
+        const b = node("button", "Download " + name);
         b.type = "button";
         b.addEventListener("click", () => download(v.run_id, name));
         box.appendChild(b);
@@ -221,7 +228,7 @@ async function download(runId, name) {
     const session = S.session;
     try {
         const response = await fetch(`${API}/runs/${encodeURIComponent(runId)}/files/${encodeURIComponent(name)}`,
-            { method: "GET", headers: { Authorization: "Bearer " + S.token }, cache: "no-store" });
+            { method: "GET", headers: { Authorization: "Bearer " + S.token }, cache: "no-store", redirect: "error", credentials: "omit", mode: "same-origin" });
         if (!response.ok) throw new Error(`HTTP_${response.status}`);
         const blob = await response.blob();
         if (session !== S.session || !S.view || S.view.run_id !== runId) return;
@@ -233,7 +240,7 @@ async function download(runId, name) {
         $("download-note").textContent = `${name}: SHA-256 ${response.headers.get("X-ZD-SHA256")}`;
     } catch (error) {
         if (session !== S.session) return;
-        $("download-note").textContent = `${name}: tải lỗi (${error.message})`;
+        $("download-note").textContent = `${name}: download failed (${error.message})`;
     }
 }
 
@@ -258,7 +265,7 @@ async function loadRun(runId, refresh) {
         banner("");
         document.body.dataset.run = "";
     }
-    if (!runId) { setState(S.runs.length ? "OK" : "NO_RUNS", S.runs.length ? "Chọn một run" : "Chưa có run nào được đăng ký"); return; }
+    if (!runId) { setState(S.runs.length ? "OK" : "NO_RUNS", S.runs.length ? "Select a run" : "No registered runs"); return; }
     if (!refresh) setState("LOADING", runId);
     try {
         const view = await get("/runs/" + encodeURIComponent(runId));
@@ -269,11 +276,11 @@ async function loadRun(runId, refresh) {
         S.view = view;
         S.viewAt = Date.now();
         banner("");
-        setState("OK", `run ${runId} · lấy lúc ${new Date(S.viewAt).toISOString()}`);
+        setState("OK", `run ${runId} · retrieved ${new Date(S.viewAt).toISOString()}`);
     } catch (error) {
         if (generation !== S.generation || runId !== S.selected) return;
         if (S.view && refresh && transient(error)) {
-            setState("STALE", `lần tải gần nhất lỗi (${error.message}); số liệu đang hiện là của lần thành công lúc ${new Date(S.viewAt).toISOString()}`);
+            setState("STALE", `latest refresh failed (${error.message}); showing last successful refresh at ${new Date(S.viewAt).toISOString()}`);
             return;
         }
         dropView();
@@ -281,13 +288,13 @@ async function loadRun(runId, refresh) {
         setState(state, error.message);
         if (state === "NO_ACCESS") {
             endSession();
-            banner(`Khóa không còn được chấp nhận (${error.message}): đã xóa số liệu, cần kết nối lại.`);
+            banner(`Key rejected (${error.message}): results cleared. Reconnect to continue.`);
         } else if (state === "ARTIFACT_ERROR") {
-            banner(`Artifact không hợp lệ (${error.message}): không hiện số liệu.`);
+            banner(`Invalid artifact (${error.message}): results hidden.`);
         } else if (transient(error)) {
-            banner(`Không tải được run (${error.message}).`);
+            banner(`Unable to load run (${error.message}).`);
         } else {
-            banner(`Run không còn xác minh được (${error.message}): không hiện số liệu.`);
+            banner(`Run cannot be verified (${error.message}): results hidden.`);
         }
     }
 }
@@ -295,6 +302,7 @@ async function loadRun(runId, refresh) {
 // Forget everything read with the current key: in-flight answers, the cached view, the run list and
 // the refresh timer. Used before a (re)connect and when the key stops being accepted.
 function endSession() {
+    S.token = "";
     S.session++;
     S.generation++;
     clearInterval(S.timer);
@@ -316,7 +324,7 @@ async function loadRuns() {
         if (session !== S.session) return false;
         endSession();
         setState(error.status === 401 || error.status === 403 ? "NO_ACCESS" : "ERROR", error.message);
-        banner(error.status === 401 || error.status === 403 ? "Khóa không hợp lệ." : `Không đọc được danh sách run (${error.message}).`);
+        banner(error.status === 401 || error.status === 403 ? "Invalid key." : `Unable to load run list (${error.message}).`);
         return false;
     }
     // A list answered for an earlier key or connect is dropped.
@@ -324,10 +332,10 @@ async function loadRuns() {
     S.runs = body && Array.isArray(body.runs) ? body.runs : [];
     const select = $("run");
     select.textContent = "";
-    select.appendChild(node("option", S.runs.length ? "— chọn run —" : "— không có run —"));
+    select.appendChild(node("option", S.runs.length ? "— select a run —" : "— no runs —"));
     select.firstChild.value = "";
     S.runs.forEach(r => {
-        const o = node("option", `${r.run_id} · ${r.group}/${r.mode} · đăng ký ${r.registered_at}`);
+        const o = node("option", `${r.run_id} · ${r.group}/${r.mode} · registered ${r.registered_at}`);
         o.value = r.run_id;
         select.appendChild(o);
     });
@@ -342,7 +350,7 @@ $("connect").addEventListener("click", async () => {
     const selected = S.selected;
     endSession();
     banner("");
-    setState("LOADING", "đọc danh sách run");
+    setState("LOADING", "loading runs");
     S.token = $("token").value;
     $("token").value = "";
     S.selected = selected;

@@ -106,21 +106,15 @@ Zero-Door/
     cd Zero-Door-hp8001-
     ```
 
-2.  **Mở dashboard của lab đã triển khai**:
-    Mở Bash trong thư mục dự án và chạy:
-    ```bash
-    bash ./start-demo.sh
-    ```
-    Script kiểm tra cluster/dịch vụ, mở các port-forward trên localhost và giữ terminal chạy. Mở **Zero Door Dashboard** tại `http://localhost:9092/dashboard/`. Ctrl+C chỉ dừng các tunnel do lần chạy này tạo; cổng bận sẽ báo lỗi thay vì dừng tiến trình của project khác. Script không dựng cluster, triển khai dịch vụ hoặc cài ingress. Lab mới: làm từng nhóm theo [hướng dẫn Bash](R:/_Projects/Eurus_Workspace/zero_door/docs/runbooks/bash-tooling.md) trước; các chart/image legacy vẫn cần kiểm chứng khi triển khai thật.
+2.  **Mở Cloudscape** trong cửa sổ lab đã duyệt. Khi profile `measurement` sẵn sàng, chạy `bash start-demo.sh --observe` rồi mở `http://127.0.0.1:9093/dashboard/`. Script kết nối cụm có sẵn, giữ nguyên replica của các tác tử. Xem [hướng dẫn dashboard](docs/runbooks/dashboard-and-baselines.md#cloudscape) để phân biệt bản ghi offline, trạng thái trực tiếp và điểm đã khóa.
 
-3.  **Kiểm chứng các kịch bản**:
-    *   **AI Attack**: Click nút **🧠 Trigger Gemini Attack** trên Dashboard để xem AI tự lập kế hoạch và các Agents tự trao đổi cảnh báo.
-    *   **HTTP Flood (DDoS)**: Kích hoạt tấn công vào `frontend`, mở tab `http://localhost:8080/` và nhấn F12 Network tab để thấy trang web bị lag (3000ms), sau khi scale up tự động phục hồi về 500ms.
-    *   **Pod Kill**: Kích hoạt tấn công vào `frontend`, liên tục F5 trang Boutique App trên cổng `8080` sẽ thấy lỗi `502/503` tạm thời và tự động load bình thường trở lại sau **1.34 giây** nhờ Ingress chuyển hướng thông minh.
+3.  **Trình bày bằng chứng.** Kiểm tra Online Boutique, đối chiếu Ready và CPU với Prometheus, rồi xem Grafana. Báo cáo riêng khả năng ngăn chặn, tình trạng dịch vụ và kiểm chứng phục hồi. Xem [phạm vi SQLi](docs/delivery/SCOPE.md).
 
 ---
 
-## 📊 Kết Quả Thực Nghiệm (KPIs)
+## KPI lịch sử của bản demo cũ
+
+> Các con số bên dưới có trước protocol hiện tại. Không dùng làm kết quả của nghiên cứu SQLi.
 
 Hệ thống đã trải qua đợt đánh giá tự động với **40 kịch bản sự cố thực tế**:
 

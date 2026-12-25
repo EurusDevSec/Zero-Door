@@ -38,15 +38,26 @@ def wait_cluster():
     while True:
         try:
             kube('get', 'nodes', '-o', 'name', timeout=20)
-            break
         except (RuntimeError, subprocess.TimeoutExpired) as error:
             transient = isinstance(error, subprocess.TimeoutExpired) or any(
                 text in str(error).lower() for text in
                 ('connection refused', 'was refused', 'deadline exceeded', 'i/o timeout',
-                 'unexpected eof', '(serviceunavailable):'))
+                 'unexpected eof', '(serviceunavailable):',
+                 'the server is currently unable to handle the request'))
             if not transient or time.monotonic() >= deadline:
                 raise
-            time.sleep(3)
+        else:
+            # Ready can survive a stopped k3d node. Wait for the new kubelet's
+            # cgroup before trusting it, within the existing startup deadline.
+            try:
+                check_parent_limits()
+                break
+            except RuntimeError as error:
+                if (not str(error).endswith('cat: /sys/fs/cgroup/kubepods/memory.max: No such file or directory')
+                        or time.monotonic() >= deadline):
+                    raise
+                print('Waiting for kubelet to create kubepods/memory.max', flush=True)
+        time.sleep(3)
     kube('wait', '--for=condition=Ready', 'nodes', '--all', '--timeout=150s', timeout=170)
 
 
@@ -164,7 +175,6 @@ def transition(profile):
             receipt['result'] = 'OFFLINE'
             return
         check_budget(before)
-        check_parent_limits()
         for name in APPS:
             scale('target-app', name, 1)
         scale('monitoring', 'prometheus-grafana', int(profile == 'measurement'))

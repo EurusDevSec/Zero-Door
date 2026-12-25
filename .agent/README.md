@@ -11,6 +11,7 @@ Lớp làm việc chung cho Hoàng, Claude và Codex. Luật bắt buộc ở [A
   QUICKSTART.md               vài câu lệnh Hoàng cần nhớ
   workflows/                  chỉ có trên máy, không lên GitHub
     active_context.md         đang ở đâu, chờ gì, bước kế tiếp (viết lại mỗi lần lưu)
+    review-prompts/           yêu cầu review để Hoàng đưa astra
     history_archive.md        mốc đã qua, mỗi mốc một dòng
     archive/                  bản ghi phiên cũ
   memory/cold_memory.md       bài học kỹ thuật còn dùng lâu dài
@@ -18,7 +19,7 @@ Lớp làm việc chung cho Hoàng, Claude và Codex. Luật bắt buộc ở [A
     context-governance.md     thông tin nào nằm đâu, nạp gì, lưu và nén ra sao
     tools-and-mcp.md          Linear, GitNexus, shell, Docker
     workflow-sources.md       học gì từ repo nào, bỏ gì và vì sao
-  skills/                     sáu việc lặp lại, mỗi việc một quy trình ngắn
+  skills/                     bảy việc lặp lại, mỗi việc một quy trình ngắn
   scripts/check-context.sh    kiểm cấu trúc, link và độ dài
   hooks/guard.cjs             chặn cứng vài lệnh nguy hiểm; nối ở .claude/settings.json
 ```
@@ -35,6 +36,7 @@ chạy đã đóng và Hoàng đồng ý. Muốn tắt hook, xóa mục `hooks` 
 |---|---|
 | Đang làm gì, bước kế tiếp | `workflows/active_context.md` |
 | Đợt thí nghiệm đã chạy ra sao | `local-evidence/<issue>/<đợt>-run-log.md`, chỉ ghi thêm |
+| Bài báo, báo cáo Word, biểu mẫu, lời thầy, hồ sơ nộp | `docs/de-tai/DOC_TRUOC_TIEN.md`, chỉ có trên máy |
 | Trạng thái, AC, hạn của issue | Linear |
 | Phạm vi nghiên cứu | `docs/delivery/SCOPE.md` |
 | Cách phối hợp, khi nào Done | `docs/delivery/WORKFLOW.md`, `WORKING-AGREEMENT.md` |
@@ -52,6 +54,7 @@ Mỗi thông tin chỉ có một nơi gốc; nơi khác chỉ trỏ tới.
 | `zero-door-checkpoint` | lưu lại, cuối ngày, trước khi nén hoặc đổi dự án |
 | `zero-door-lab-run` | chạy, tạm dừng, mở lại, đóng một đợt thí nghiệm |
 | `zero-door-review` | viết prompt cho astra, xử lý review nhận về |
+| `zero-door-figures` | vẽ hoặc sửa hình, biểu đồ cho bài báo, báo cáo, slide, poster |
 | `zero-door-verify` | kiểm mã, tài liệu, số liệu trước khi nói là xong |
 | `zero-door-publish` | commit, push, PR, Linear |
 

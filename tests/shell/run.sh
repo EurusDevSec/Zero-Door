@@ -478,6 +478,28 @@ kill "$task_unrelated"; wait "$task_unrelated" 2>/dev/null || true; task_unrelat
 pass 'Supervisor cleans up its own tunnel on TERM and preserves an unrelated process'
 
 reset_case
+cat >"$task_temp/bin/python-observer" <<'MOCK'
+#!/usr/bin/env bash
+[[ $2 != -c ]] || exit 0
+[[ $1 == -B && $2 == */demo_observer.py ]] || exit 92
+echo "$$" >>"$MOCK_PIDS"
+trap 'exit 0' TERM INT
+while :; do sleep 0.1; done
+MOCK
+chmod +x "$task_temp/bin/python-observer"
+PYTHON="$task_temp/bin/python-observer" start_supervisor start-demo.sh --observe
+contains '<svc/prometheus-operated> <9090:9090> <--address=127.0.0.1>' "$MOCK_LOG"
+contains '<svc/prometheus-grafana> <3000:80> <--address=127.0.0.1>' "$MOCK_LOG"
+contains '<svc/frontend> <18080:80> <--address=127.0.0.1>' "$MOCK_LOG"
+contains '127.0.0.1:9093/dashboard/' "$MOCK_LOG"
+absent 'nemesis' "$MOCK_LOG"
+absent 'hephaestus' "$MOCK_LOG"
+absent '<scale>' "$MOCK_LOG"
+absent '<apply>' "$MOCK_LOG"
+stop_supervisor
+pass 'Observer uses existing monitoring forwards without shared actors or cluster writes'
+
+reset_case
 export MOCK_PORT_BUSY=1
 run_fail start-demo.sh --nemesis-only
 contains 'address already in use' "$task_temp/output"

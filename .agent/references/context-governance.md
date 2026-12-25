@@ -20,6 +20,7 @@ produce and authority boundary without reading history.
 | Durable technical lessons | `.agent/memory/cold_memory.md` | Add only what will matter again |
 | Finished milestones | `.agent/workflows/history_archive.md` (local only) | One line each |
 | Issue outcome, AC, status, owner, dates | Linear Zero Door | Query live |
+| Paper, Word report, forms, advisor input, submitted files | `docs/de-tai/` (local only); start at `DOC_TRUOC_TIEN.md` | Four layers: sources, settled facts, current drafts, submitted |
 | Scope and commitments | `docs/delivery/SCOPE.md` | Changes only with Hoang's decision |
 | Collaboration, Ready/Done | `docs/delivery/WORKFLOW.md`, `docs/delivery/WORKING-AGREEMENT.md` | Read on demand |
 | Technical design, findings, handoff | the issue note under `docs/delivery/milestones/` | Read on demand |
@@ -39,7 +40,7 @@ Linear, Git and the issue note.
 | Intent | Load |
 |---|---|
 | Question or status | Active context and the one source that supports the answer |
-| Document or paper work | Active context, the issue note section, the cited evidence |
+| Document or paper work | Active context, `docs/de-tai/DOC_TRUOC_TIEN.md`, the issue note section, the cited evidence |
 | Code change or review | The issue AC, the touched source and its direct consumers, the relevant tests |
 | Lab, model or other runtime work | Run log, protocol, approval terms, live RAM/containers/hashes |
 | Provider notice, refusal or model fallback | `docs/runbooks/agent-safeguards.md`, before any retry |

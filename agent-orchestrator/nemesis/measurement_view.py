@@ -252,17 +252,29 @@ def check_document(document, entry):
     # Only the fields that build_view, data_time, the CSV rows and the page consume; the values inside
     # them are passed through as scored.
     kpi, findings, leak, uptime = metrics["kpi"], run["findings"], run.get("leak"), metrics.get("uptime")
-    shape = [type(kpi.get(k)) is dict for k in KPI_OBJECTS] + [optional(kpi.get(k), dict) for k in ("failure_rate", "unknown_rate")]
+    formal = document.get("method_version") == "zer53-formal-v3"
+    if formal:
+        # ZER-53 excludes recovery by design. Never infer this from absent legacy fields.
+        excluded = "NOT_EVALUABLE_BY_DESIGN"
+        digest = document["inputs"].get("formal_evidence_sha256")
+        shape = [type(kpi.get(k)) is dict for k in ("mttd", "reaction", "counts", "labels")]
+        shape += [type(digest) is str and SHA256.fullmatch(digest),
+                  kpi.get("recovery") == dict.fromkeys(("MTTR", "TotalRecovery", "M7", "M8"), excluded),
+                  not kpi.keys() & {"mttr_120", "mttr_180", "recovered_rate", "failure_rate", "unknown_rate"},
+                  uptime == {"status": "NOT_MEASURED"}]
+    else:
+        shape = [type(kpi.get(k)) is dict for k in KPI_OBJECTS] + [optional(kpi.get(k), dict) for k in ("failure_rate", "unknown_rate")]
     shape += [optional(findings.get(k), list) for k in ("mode_violations", "quarantined_mode_violations")]
     shape += [optional(run.get("run_flags"), list), optional(run.get("mode_findings"), dict), optional(leak, dict),
               optional(metrics.get("decisions"), dict), optional(uptime, dict)]
     if type(leak) is dict:
         shape += [optional(v.get("findings"), list) and optional(v.get("unknown"), list) for v in leak.values() if type(v) is dict]
-    if type(uptime) is dict:
+    if not formal and type(uptime) is dict:
         shape += [type(u) is dict for u in uptime.values()]
     for r in run["incidents"]:
         shape.append(type(r) is dict and type(r.get("flags")) is list and type(r.get("missing_reasons")) is list
-                     and optional(r.get("milestones"), dict) and ("uncertainty_ms" not in r or type(r["uncertainty_ms"]) is dict))
+                     and optional(r.get("milestones"), dict) and ("uncertainty_ms" not in r or type(r["uncertainty_ms"]) is dict)
+                     and (not formal or (r.get("mttr") == excluded and r.get("total") is None)))
     if not all(shape):
         raise ResultError("ARTIFACT_MALFORMED", 422)
     try:

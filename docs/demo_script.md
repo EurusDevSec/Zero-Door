@@ -1,5 +1,5 @@
-# 🎬 KỊCH BẢN DEMO BẢO VỆ ĐỀ TÀI: ZERO DOOR
-> **Tài liệu hướng dẫn thuyết trình & thực hành từng bước (Phiên bản mới nhất — tích hợp Ingress & AWS Cloudscape Dashboard)**
+# Kịch bản ZERO DOOR cũ
+> **Chỉ dùng để đối chiếu lịch sử.** Các nút và KPI bên dưới thuộc giao diện trước đây. Khi demo bản SQLi dùng [Cloudscape hiện hành](runbooks/dashboard-and-baselines.md#cloudscape). Không làm theo các bước bên dưới trên cụm nghiên cứu.
 > *Dành cho EurusDevSec & hp8001 báo cáo trước Hội đồng nghiệm thu*
 
 ---
