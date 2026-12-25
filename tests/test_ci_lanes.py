@@ -1,10 +1,14 @@
 """Offline checks that the docs lane, the mutant shards and the final CI gate cannot drop a check."""
+import contextlib
 import json
 from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
+import types
 import unittest
+from unittest.mock import patch
 
 import yaml
 
@@ -25,10 +29,11 @@ class Lanes(unittest.TestCase):
     def test_only_known_prose_skips_the_pipeline(self):
         self.assertEqual("docs", lane("AGENTS.md", ".agent/hooks/guard.cjs", ".claude/settings.json", "docs/delivery/README.md",
                                       "docs/archive/agent-2026-07/rules/PLAN.md", ".gitignore"))
+        self.assertEqual("docs", lane("docs/README.md", "docs/study/methodology.md"))
         for path in ("tests/test_command_guards.py", "agent-orchestrator/gaia/main.py", "chaos-worker/go.mod", "services/sqli-fixture/app.py",
                      "infrastructure/manifests/gaia-deployment.yaml", ".github/workflows/ci.yml", ".github/scripts/ci-lane.sh", ".gitattributes",
                      "docs/evidence/ZER-37/fixtures.json", "docs/design/r1-event-contract.md", "docs/runbooks/dashboard-and-baselines.md",
-                     "docs/experiments/raw_data/a.csv", "rebuild-nemesis.sh", "new-file", "docs/deliveryx/a.md", "x/AGENTS.md"):
+                     "docs/experiments/raw_data/a.csv", "rebuild-nemesis.sh", "new-file", "docs/deliveryx/a.md", "docs/studyx/a.md", "docs/other.md", "x/AGENTS.md"):
             with self.subTest(path=path):
                 self.assertEqual("full", lane(path))
                 self.assertEqual("full", lane("AGENTS.md", path, "CLAUDE.md"))
@@ -72,6 +77,38 @@ class Lanes(unittest.TestCase):
         called |= {path.name for path in (ROOT / "tests").glob("test_measurement_*.py")}
         self.assertEqual(set(), {path.name for path in (ROOT / "tests").glob("test_*.py")} - called)
 
+    def test_split_dashboard_suite_runs_every_class_once_on_every_dependency_set(self):
+        job = JOBS["r1-dashboard-runtime"]
+        run = next(step["run"] for step in job["steps"] if "test_dashboard_baseline_runtime.py" in step.get("run", ""))
+        self.assertIn("tests/test_dashboard_baseline_runtime.py ${{ matrix.classes }}", run)
+        self.assertTrue(any("--require-hashes -r tests/requirements-command-${{ matrix.pins }}.lock" in s.get("run", "")
+                            for s in job["steps"]))
+        matrix = job["strategy"]["matrix"]
+        self.assertEqual({"pins", "classes"}, set(matrix))  # no include/exclude: every combination runs
+        self.assertEqual(["guards", "hephaestus", "nemesis"], sorted(matrix["pins"]))
+        source = (ROOT / "tests/test_dashboard_baseline_runtime.py").read_text(encoding="utf-8")
+        with_tests = [name for name, body in re.findall(r"^class (\w+)\(.*?\):\n(.*?)(?=^\S|\Z)", source, re.M | re.S)
+                      if re.search(r"^    (?:async )?def test_", body, re.M)]
+        self.assertEqual(sorted(with_tests), sorted(" ".join(matrix["classes"]).split()))
+
+    def test_images_are_published_from_the_cache_of_the_build_that_was_checked(self):
+        def build(job):
+            return next(s["with"] for s in JOBS[job]["steps"] if s.get("uses", "").startswith("docker/build-push-action@"))
+        built = {v["image"]: (v["context"], v["file"]) for v in JOBS["r1-image-build"]["strategy"]["matrix"]["include"]}
+        published = {v["image"]: (v["context"], v["file"]) for v in JOBS["publish-images"]["strategy"]["matrix"]["include"]}
+        self.assertEqual({"chaos-worker", "gaia", "hephaestus", "nemesis"}, set(published))
+        self.assertLessEqual(published.items(), built.items())
+        self.assertEqual("type=gha,scope=${{ matrix.image }}", build("publish-images")["cache-from"])
+        self.assertEqual("type=gha,scope=${{ matrix.image }}", build("r1-image-build")["cache-from"])
+        self.assertIs(True, build("publish-images")["push"])
+        self.assertIs(False, build("r1-image-build")["push"])
+
+    def test_downloaded_linter_is_checked_before_it_runs(self):
+        run = next(s["run"] for s in JOBS["go-build"]["steps"] if "golangci-lint\" run" in s.get("run", ""))
+        self.assertRegex(run, r"[0-9a-f]{64}")
+        self.assertLess(run.index("sha256sum --check"), run.index("tar "))
+        self.assertLess(run.index("tar "), run.index("golangci-lint\" run"))
+
     def test_shards_cover_every_mutant_exactly_once(self):
         mutants = shards.load().MUTANTS
         selected = JOBS["r1-measurement-mutants"]["strategy"]["matrix"]["shard"]
@@ -82,6 +119,49 @@ class Lanes(unittest.TestCase):
         for bad in ("0/4", "5/4", "1/999"):
             with self.assertRaises(ValueError):
                 shards.select(mutants, bad)
+        self.assertLessEqual(set(shards.SECONDS), set(mutants))
+        loads = [sum(shards.seconds(name) for name in shards.select(mutants, shard)) for shard in selected]
+        self.assertLess(max(loads), 100, loads)
+
+    def test_a_mutant_counts_as_caught_only_if_the_failure_goes_away_without_it(self):
+        state = {"rule": True, "environment": True}
+
+        class Suite(unittest.TestCase):
+            def test_rule(self):
+                for case in ("a", "b"):
+                    with self.subTest(case=case):
+                        self.assertTrue(state["rule"])
+
+            def test_environment(self):
+                self.assertTrue(state["environment"])
+
+        class BrokenSetup(unittest.TestCase):
+            @classmethod
+            def setUpClass(cls):
+                assert state["environment"]
+
+            def test_anything(self):
+                pass
+
+        @contextlib.contextmanager
+        def break_rule():
+            state["rule"] = False
+            try:
+                yield
+            finally:
+                state["rule"] = True
+
+        module = types.ModuleType("zd_fake_suite")
+        module.Suite, module.BrokenSetup = Suite, BrokenSetup
+        for case in (Suite, BrokenSetup):
+            case.__module__, case.__qualname__ = "zd_fake_suite", case.__name__
+        with patch.dict(sys.modules, {"zd_fake_suite": module}):
+            self.assertEqual("CAUGHT", shards.judge(["zd_fake_suite.Suite"], break_rule)["verdict"])
+            self.assertEqual("SURVIVED", shards.judge(["zd_fake_suite.Suite"], contextlib.nullcontext)["verdict"])
+            state["environment"] = False
+            self.assertEqual("CONTROL_FAILED", shards.judge(["zd_fake_suite.Suite"], break_rule)["verdict"])
+            self.assertEqual("CONTROL_FAILED", shards.judge(["zd_fake_suite.BrokenSetup"], break_rule)["verdict"])
+        self.assertEqual("CONTROL_FAILED", shards.judge(["zd_no_such_module"], break_rule)["verdict"])
 
 
 if __name__ == "__main__":

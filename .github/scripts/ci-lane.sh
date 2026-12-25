@@ -11,7 +11,7 @@ while IFS= read -r path; do
         '') continue ;;
         # Inputs or products of the tests stay "full": docs/evidence, docs/design, docs/runbooks, docs/experiments.
         .agent/* | .claude/* | AGENTS.md | CLAUDE.md | README.md | LICENSE | .gitignore) lane=docs ;;
-        docs/archive/* | docs/delivery/* | docs/handoff/* | docs/research/* | docs/reviews/*) lane=docs ;;
+        docs/README.md | docs/archive/* | docs/delivery/* | docs/handoff/* | docs/research/* | docs/reviews/* | docs/study/*) lane=docs ;;
         .github/CONTRIBUTING.md | .github/PULL_REQUEST_TEMPLATE.md | .github/copilot-instructions.md) lane=docs ;;
         *) echo full; exit 0 ;;
     esac
