@@ -136,11 +136,18 @@ go test ./...
 
 ## Documentation
 
-Most project documents are written in Vietnamese.
+Start with the study guide, which is in English. Most other documents are working records in Vietnamese; the [documentation index](docs/README.md) lists them.
 
-| Document | Contents |
+| Study guide | Contents |
 | --- | --- |
-| [Research scope](docs/delivery/SCOPE.md) | What is studied, what was dropped and why |
+| [Research questions and scope](docs/study/research-questions.md) | What is studied, compared and left out |
+| [Methodology](docs/study/methodology.md) | Trial design, measures, analysis and threats to validity |
+| [Reproducibility](docs/study/reproducibility.md) | What you can repeat, and how |
+| [Data and evidence](docs/study/data-and-evidence.md) | Published records and rules for using them |
+
+| Technical reference | Contents |
+| --- | --- |
+| [Research scope](docs/delivery/SCOPE.md) | The scope decision and the original commitments |
 | [Event contract](docs/design/r1-event-contract.md) · [Measurement design](docs/design/r1-measurement.md) | Event schema, metric definitions and scoring rules |
 | [Command guards](docs/runbooks/r1-command-guards.md) | Authentication, limits and decision modes |
 | [SQLi executor](docs/runbooks/sqli-executor.md) · [SQLi fixture](services/sqli-fixture/README.md) | The scenario and its safety limits |
