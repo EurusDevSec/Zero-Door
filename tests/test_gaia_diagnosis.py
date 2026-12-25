@@ -341,6 +341,16 @@ class Cases(unittest.IsolatedAsyncioTestCase):
         await self.poll_logs(module, lambda _: [self.log_hit("GET /?q=' UNION SELECT 2")])
         self.assertEqual(2, len(published))
 
+    async def test_sqli_is_detected_whatever_its_letter_case(self):
+        for text in ("' UNION SELECT 1", "' union select 1", "' UnIoN sElEcT 1", "' or '1'='1", "ERROR near ' union select 1"):
+            with self.subTest(text):
+                module, published = self.load_gaia()
+                await self.poll_logs(module, lambda _: [self.log_hit("GET /?q=" + text)])
+                self.assertEqual(["CRITICAL"], [e["payload"]["severity"] for e in published])
+        module, published = self.load_gaia()
+        await self.poll_logs(module, lambda _: [self.log_hit("credit union selected for order 1")])
+        self.assertEqual([], published)
+
     async def test_resending_an_unsent_error_alert_does_not_replace_the_sqli_alert(self):
         module, published = self.load_gaia()
         client, deliver, down = module.r1_detector.client, module.r1_detector.client.publish, [True]

@@ -1,5 +1,6 @@
 import os
 import json
+import re
 import threading
 import time
 import asyncio
@@ -38,6 +39,8 @@ alert_cooldowns: Dict[Tuple[str, str, str], float] = {}
 
 LOG_QUERY_LIMIT = 50
 SQLI_PATTERNS = ("UNION SELECT", "OR '1'='1")
+# SQL ignores letter case. The word must end there, so prose such as "union selected" is not an attack.
+SQLI_TEXT = re.compile("|".join(re.escape(pattern) + r"\b" for pattern in SQLI_PATTERNS), re.IGNORECASE)
 LOG_PATTERNS = ("ERROR", "Exception", "OOMKilled") + SQLI_PATTERNS
 
 # Clients
@@ -361,7 +364,7 @@ def search_logs(es, patterns):
     return es.search(index="zero-door-logs-*", body=query_body).get("hits", {}).get("hits", [])
 
 def is_sqli(message: str) -> bool:
-    return any(pattern in message for pattern in SQLI_PATTERNS)
+    return SQLI_TEXT.search(message) is not None
 
 async def poll_elasticsearch_logs():
     logger.info("Starting Elasticsearch logs polling...")
