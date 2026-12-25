@@ -1,5 +1,7 @@
 # Phase 5 — War Game Experiments Runbook
 
+> **Đã lưu trữ 25/12/2026.** Runner cũ `experiment_runner*.py` không còn dùng. Code nằm ở [legacy-2026-07](../archive/legacy-2026-07/README.md). Nội dung dưới đây chỉ để tra cứu.
+
 > **Trạng thái**: ✅ HOÀN THÀNH  
 > **Ngày thực hiện**: 2026-06-25  
 > **Tổng số runs**: 40 (E1–E4 × AUTO + MANUAL × 5 lần/mode)

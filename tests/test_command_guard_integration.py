@@ -1,4 +1,4 @@
-"""Actual FastAPI entrypoints through ASGI with fake Kafka/model/Kubernetes only.
+"""Actual FastAPI entrypoints through ASGI with a fake Kafka only.
 
 No startup hooks or external services run. Each test admits at most one bounded command.
 """
@@ -7,14 +7,17 @@ from copy import deepcopy
 import importlib.util
 import json
 import os
+import re
 from pathlib import Path
 import sys
 import tempfile
+import time
 from types import SimpleNamespace
 import unittest
 import uuid
-from unittest.mock import AsyncMock, Mock, patch
+from unittest.mock import Mock, patch
 import httpx
+import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "agent-orchestrator"))
@@ -27,6 +30,118 @@ def load(name):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+class KafkaLifecycleTests(unittest.IsolatedAsyncioTestCase):
+    """The producer connects off the request path, exists once and is closed with the process."""
+    def setUp(self):
+        self.modules = [load("nemesis"), load("hephaestus")]
+
+    def fake_kafka(self, module, connect_s=0.0, error=None):
+        made = []
+        class Producer:
+            def __init__(self, **_):
+                time.sleep(connect_s)
+                if error is not None:
+                    raise error
+                self.closed = False
+                made.append(self)
+            def close(self, timeout=None):
+                self.closed = True
+        patcher = patch.object(module, "KafkaProducer", Producer)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        return made
+
+    async def health(self, module):
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=module.app), base_url="http://offline") as client:
+            started = time.monotonic()
+            body = (await client.get("/healthz")).json()
+            return body, time.monotonic() - started
+
+    async def test_health_answers_at_once_while_the_broker_is_down(self):
+        for module in self.modules:
+            with self.subTest(module.__name__):
+                self.fake_kafka(module, connect_s=1.0, error=RuntimeError("no broker"))
+                for _ in range(2):
+                    body, elapsed = await self.health(module)
+                    self.assertIs(False, body["kafka_connected"])
+                    self.assertLess(elapsed, 0.5)  # Kubernetes gives a probe one second
+
+    async def test_health_reports_the_broker_once_connected(self):
+        for module in self.modules:
+            with self.subTest(module.__name__):
+                made = self.fake_kafka(module)
+                for _ in range(100):
+                    if (await self.health(module))[0]["kafka_connected"]:
+                        break
+                    await asyncio.sleep(0.01)
+                self.assertIs(True, (await self.health(module))[0]["kafka_connected"])
+                self.assertEqual(1, len(made))
+
+    async def test_concurrent_first_use_creates_one_producer(self):
+        for module in self.modules:
+            with self.subTest(module.__name__):
+                made = self.fake_kafka(module, connect_s=0.1)
+                got = await asyncio.gather(*(asyncio.to_thread(module.get_kafka_producer) for _ in range(4)))
+                self.assertEqual(1, len(made))
+                self.assertEqual({id(made[0])}, {id(producer) for producer in got})
+
+    async def test_shutdown_stops_the_consumer_and_closes_the_producer(self):
+        for module in self.modules:
+            with self.subTest(module.__name__):
+                made, consumers = self.fake_kafka(module), []
+                class Consumer:
+                    def __init__(self, *_, **__):
+                        self.closed = False
+                        consumers.append(self)
+                    def poll(self, **_):
+                        time.sleep(0.02)
+                        return {}
+                    def close(self):
+                        self.closed = True
+                with patch.object(module, "KafkaConsumer", Consumer):
+                    await module.app.router.startup()
+                    module.get_kafka_producer()
+                    await asyncio.sleep(0.1)
+                    await asyncio.wait_for(module.app.router.shutdown(), 5)
+                    self.assertTrue(made[0].closed)
+                    self.assertTrue(all(consumer.closed for consumer in consumers))
+                    self.assertEqual(module.__name__ == "zer12_nemesis", bool(consumers))
+
+
+class RetiredCodeTests(unittest.TestCase):
+    """The direct healer and the scenario model were disabled first and then removed. They must not come back unnoticed."""
+
+    def documents(self, name):
+        text = (ROOT / f"infrastructure/manifests/{name}-deployment.yaml").read_text(encoding="utf-8")
+        return list(yaml.safe_load_all(text))
+
+    def test_services_import_no_cluster_client_or_model_sdk(self):
+        for name, retired in (("hephaestus", "kubernetes"), ("nemesis", "openai")):
+            with self.subTest(name):
+                folder = ROOT / "agent-orchestrator" / name
+                source = (folder / "main.py").read_text(encoding="utf-8")
+                self.assertIsNone(re.search(rf"^\s*(import|from) {retired}\b", source, re.M))
+                for pins in ("requirements.txt", "requirements.lock"):
+                    self.assertIsNone(re.search(rf"^{retired}==", (folder / pins).read_text(encoding="utf-8"), re.M))
+
+    def test_empty_history_routes_are_gone(self):
+        for name, retired in (("hephaestus", {"/heal/history", "/cooldowns", "/network-policies"}), ("nemesis", {"/api/heal-history"})):
+            self.assertEqual(set(), retired & {route.path for route in load(name).app.routes})
+
+    def test_hephaestus_has_no_cluster_permission(self):
+        self.assertEqual({"ServiceAccount", "ConfigMap", "Deployment", "Service", "Ingress"},
+                         {document["kind"] for document in self.documents("hephaestus")})
+
+    def test_configured_variables_are_read_by_the_image(self):
+        packages = [ROOT / "agent-orchestrator" / name for name in ("nemesis", "hephaestus", "event_pipeline")]
+        source = "".join(path.read_text(encoding="utf-8") for package in packages for path in package.glob("*.py"))
+        for name in ("nemesis", "hephaestus"):
+            for document in self.documents(name):
+                if document["kind"] in {"ConfigMap", "Secret"}:
+                    # MAX_REPLICAS is not read by the agent: r1-baselines.yaml takes its scale bound from it.
+                    self.assertEqual([], [key for key in document["data"] if key != "MAX_REPLICAS" and f'"{key}"' not in source])
 
 
 class EntrypointTests(unittest.IsolatedAsyncioTestCase):
@@ -42,17 +157,13 @@ class EntrypointTests(unittest.IsolatedAsyncioTestCase):
         self.write_policy()
         self.environment = patch.dict(os.environ, {"ZD_COMMAND_POLICY_FILE": str(self.policy_file),
             "ZD_OPERATOR_TOKEN_FILE": str(self.directory / "operator.json"), "ZD_COMMAND_SIGNER_FILE": str(self.directory / "signer.json"),
-            "ZD_COMMAND_LEDGER_FILE": str(self.directory / "claims.sqlite"), "ZD_EVENT_URL": "", "OPENAI_API_KEY": "", "GEMINI_API_KEYS": ""})
+            "ZD_COMMAND_LEDGER_FILE": str(self.directory / "claims.sqlite"), "ZD_EVENT_URL": "", "OPENAI_API_KEY": ""})
         self.environment.start()
         self.nemesis, self.healer = load("nemesis"), load("hephaestus")
         self.producer = Mock()
         self.producer.send.return_value.get.return_value = None
-        self.plan = AsyncMock(return_value=dict(attackType="HTTP_FLOOD", targetService="frontend", durationSec=3600, concurrency=100))
         self.guards = [patch.object(self.nemesis, "get_kafka_producer", return_value=self.producer),
-                       patch.object(self.nemesis, "generate_attack_plan_from_llm", self.plan),
-                       patch.object(self.healer, "init_k8s", side_effect=AssertionError("no Kubernetes")),
-                       patch.object(self.healer, "KafkaConsumer", side_effect=AssertionError("no legacy broker")),
-                       patch.object(self.healer, "action_scale_up", side_effect=AssertionError("no healing"))]
+                       patch.object(self.healer, "KafkaConsumer", side_effect=AssertionError("no legacy broker"))]
         for guard in self.guards:
             guard.start()
         self.headers = {"Authorization": "Bearer " + self.operator["secret"], "Idempotency-Key": str(uuid.uuid4())}
@@ -77,8 +188,6 @@ class EntrypointTests(unittest.IsolatedAsyncioTestCase):
 
     def no_effects(self):
         self.producer.send.assert_not_called()
-        self.plan.assert_not_called()
-        self.healer.action_scale_up.assert_not_called()
 
     async def test_missing_or_wrong_operator_before_publish_and_model(self):
         for headers in [{}, {"Authorization": "Bearer wrong"}, {"Authorization": "Bearer " + FIXTURE["key"]["secret"]}]:
@@ -111,7 +220,6 @@ class EntrypointTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(1, self.producer.send.call_count)
         conflict = await self.post(self.nemesis, "/attack/trigger", dict(self.body, durationSec=10))
         self.assertEqual(409, conflict.status_code, conflict.text)
-        self.plan.assert_not_called()
         self.policy["context"]["trial_id"] = "trl_" + "f" * 32
         self.write_policy()
         changed_context = await self.post(self.nemesis, "/attack/trigger", self.body)
@@ -145,7 +253,6 @@ class EntrypointTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(409, retry.status_code)
             self.assertIn("OUTCOME_UNKNOWN", retry.text)
         self.assertEqual(1, self.producer.send.call_count)
-        self.plan.assert_not_called()
 
     async def test_benchmark_model_scenario_generation_is_blocked_in_all_groups(self):
         for group in ["B2", "B3", "B0", "BM", "B1"]:
@@ -178,7 +285,6 @@ class EntrypointTests(unittest.IsolatedAsyncioTestCase):
                                     headers=dict(self.headers, **{"Idempotency-Key": str(uuid.uuid4())}))
         self.assertEqual(200, fresh.status_code, fresh.text)
         self.assertEqual(1, self.producer.send.call_count)
-        self.plan.assert_not_called()
 
     async def test_ledger_failure_after_send_reports_unknown_without_replay(self):
         from nemesis.command_guard import Ledger, Refused
@@ -191,7 +297,6 @@ class EntrypointTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("OUTCOME_UNKNOWN", retry.text)
         self.assertEqual(1, self.producer.send.call_count)
         self.producer.send.return_value.get.assert_called_once_with(timeout=10)
-        self.plan.assert_not_called()
 
     async def test_disabled_config_and_ledger_failure_no_effects(self):
         self.policy["enabled"] = False; self.write_policy()
@@ -215,34 +320,9 @@ class EntrypointTests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(409, response.status_code, response.text)
                 if group == "BM":
                     self.assertIn("R1_EXECUTOR_DISABLED", response.text)
-        with self.assertRaises(ValueError):
-            self.healer.process_alert({"type": "HIGH_CPU", "affectedService": "frontend"})
         self.healer._kafka_consumer_thread()  # Legacy path returns before creating a broker client.
         asyncio_result = await self.post(self.healer, "/experiment/reset", {})
         self.assertEqual(409, asyncio_result.status_code)
-        self.no_effects()
-
-    async def test_native_model_key_is_not_in_url_or_response_log(self):
-        fixture_key = "public-fixture-not-a-real-key-00000000"
-        response = Mock(status_code=200)
-        response.json.return_value = {"candidates": [{"content": {"parts": [{"text": "ok"}]}}]}
-        fake = AsyncMock()
-        fake.post.return_value = response
-        manager = AsyncMock()
-        manager.__aenter__.return_value = fake
-        with patch.object(self.nemesis.httpx, "AsyncClient", return_value=manager):
-            self.assertEqual("ok", await self.nemesis.call_gemini_native(fixture_key, "offline-model", "fixture", "fixture"))
-            args = fake.post.call_args
-            self.assertNotIn(fixture_key, args.args[0])
-            self.assertNotIn("?key=", args.args[0])
-            self.assertEqual(fixture_key, args.kwargs["headers"]["x-goog-api-key"])
-            response.status_code = 503
-            response.text = "DO_NOT_LOG_RAW_RESPONSE"
-            with patch.object(self.nemesis.logger, "error") as log:
-                with self.assertRaises(RuntimeError):
-                    await self.nemesis.call_gemini_native(fixture_key, "offline-model", "fixture", "fixture")
-                self.assertNotIn(response.text, str(log.call_args_list))
-                self.assertNotIn(fixture_key, str(log.call_args_list))
         self.no_effects()
 
     async def test_operator_credentials_cannot_cross_fault_and_heal_roles(self):

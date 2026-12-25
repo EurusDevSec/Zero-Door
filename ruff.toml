@@ -1,0 +1,27 @@
+# Lint only, never a formatter: a mass reformat would change files whose hashes are recorded in evidence.
+target-version = "py311"
+extend-exclude = [
+    "docs",
+    # Charts for the July 2026 data set, no longer maintained.
+    "infrastructure/scripts/analysis.py",
+]
+
+[lint]
+# Syntax errors, undefined or unused names, and asyncio tasks that nobody keeps a reference to.
+select = ["E9", "F", "RUF006"]
+
+# Recorded study inputs: evidence refers to these exact bytes, so their unused imports stay.
+[lint.per-file-ignores]
+"infrastructure/scripts/r1_baseline_runtime.py" = ["F401"]
+"infrastructure/scripts/verify-event-actors.py" = ["F401"]
+"infrastructure/scripts/verify-event-pipeline.py" = ["F401"]
+"services/sqli-fixture/app.py" = ["F401"]
+"tests/test_command_guards.py" = ["F401"]
+"tests/test_dashboard_measurement.py" = ["F401"]
+"tests/test_dashboard_modes.py" = ["F401"]
+"tests/test_event_actor_verifier.py" = ["F401"]
+"tests/test_event_pipeline.py" = ["F401"]
+"tests/test_hephaestus_consumer.py" = ["F401"]
+"tests/test_nemesis_session.py" = ["F401"]
+"tests/test_sqli_fixture_http.py" = ["F401"]
+"tests/test_sqli_pipeline.py" = ["F401"]

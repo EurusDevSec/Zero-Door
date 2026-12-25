@@ -1,5 +1,7 @@
 import os
 import json
+import re
+import threading
 import time
 import asyncio
 import logging
@@ -32,16 +34,24 @@ COOLDOWN_PERIOD = int(os.getenv("COOLDOWN_PERIOD", "60"))
 app = FastAPI(title="Gaia Agent - Observer & Monitor")
 
 # State store for deduplication
-# Key: (affectedService, anomalyType), Value: timestamp of last sent alert
-alert_cooldowns: Dict[Tuple[str, str], float] = {}
+# Key: (affectedService, anomalyType, severity), Value: timestamp of last sent alert
+alert_cooldowns: Dict[Tuple[str, str, str], float] = {}
+
+LOG_QUERY_LIMIT = 50
+SQLI_PATTERNS = ("UNION SELECT", "OR '1'='1")
+# SQL ignores letter case. The word must end there, so prose such as "union selected" is not an attack.
+SQLI_TEXT = re.compile("|".join(re.escape(pattern) + r"\b" for pattern in SQLI_PATTERNS), re.IGNORECASE)
+LOG_PATTERNS = ("ERROR", "Exception", "OOMKilled") + SQLI_PATTERNS
 
 # Clients
 kafka_producer = None
+kafka_producer_lock = threading.Lock()
 es_client = None
 r1_client = Client.from_env("detector")
 r1_detector = Detector(r1_client) if r1_client else None
 diagnosis_engine = diagnosis_journal = monitoring_task = None
 diagnosis_tasks = set()
+alert_lock = asyncio.Lock()  # Both polls publish from worker threads; the cooldowns and the detector take one at a time.
 diagnosis_scheduled = 0
 if r1_client:
     PROMETHEUS_URL = r1_client.url + "/prometheus"
@@ -51,19 +61,33 @@ def get_kafka_producer():
     if r1_client:
         return None  # R1 O agents have no direct path to the legacy H/O broker.
     global kafka_producer
-    if kafka_producer is None:
-        try:
-            kafka_producer = KafkaProducer(
-                bootstrap_servers=KAFKA_BOOTSTRAP_SERVERS.split(","),
-                value_serializer=lambda v: json.dumps(v).encode("utf-8"),
-                acks="all",
-                request_timeout_ms=5000,
-                retries=3
-            )
-            logger.info("Kafka Producer initialized successfully.")
-        except Exception as e:
-            logger.error(f"Failed to initialize Kafka Producer: {e}")
-    return kafka_producer
+    with kafka_producer_lock:
+        if kafka_producer is None:
+            try:
+                kafka_producer = KafkaProducer(
+                    bootstrap_servers=KAFKA_BOOTSTRAP_SERVERS.split(","),
+                    value_serializer=lambda v: json.dumps(v).encode("utf-8"),
+                    acks="all",
+                    request_timeout_ms=5000,
+                    retries=3
+                )
+                logger.info("Kafka Producer initialized successfully.")
+            except Exception as e:
+                logger.error(f"Failed to initialize Kafka Producer: {e}")
+        return kafka_producer
+
+def kafka_ready() -> bool:
+    """Report what is known now. A missing connection is retried in the background, so a probe never waits for Kafka."""
+    if kafka_producer is None and not kafka_producer_lock.locked():
+        threading.Thread(target=get_kafka_producer, daemon=True).start()
+    return kafka_producer is not None
+
+def close_kafka_producer():
+    global kafka_producer
+    with kafka_producer_lock:
+        producer, kafka_producer = kafka_producer, None
+    if producer is not None:
+        producer.close(timeout=5)
 
 def get_es_client():
     global es_client
@@ -103,7 +127,8 @@ def send_system_log(level: str, message: str):
 
 def publish_alert(alert_type: str, service: str, metric_name: str, current_value: float, threshold: float, description: str, severity: str = "WARNING", suggested_action: str = "NONE"):
     now = time.time()
-    cooldown_key = (service, alert_type)
+    # Severity is part of the key: a plain ERROR line (WARNING) must not silence an SQL injection (CRITICAL).
+    cooldown_key = (service, alert_type, severity)
     
     # Deduplication check
     if cooldown_key in alert_cooldowns:
@@ -113,7 +138,12 @@ def publish_alert(alert_type: str, service: str, metric_name: str, current_value
             return
 
     if r1_detector:
-        detected = r1_detector.publish(alert_type, service, metric_name, current_value, threshold, description, severity)
+        alert = (alert_type, service, metric_name, current_value, threshold, description, severity)
+        detected = r1_detector.publish(*alert)
+        if detected["payload"]["severity"] != severity:
+            # The detector resent an older alert whose delivery was unknown; this one still has to go out.
+            alert_cooldowns[(service, alert_type, detected["payload"]["severity"])] = now
+            detected = r1_detector.publish(*alert)
         alert_cooldowns[cooldown_key] = now
         return detected
             
@@ -144,10 +174,11 @@ def publish_alert(alert_type: str, service: str, metric_name: str, current_value
     else:
         logger.warning(f"[Local Alert - Kafka Offline] {description}")
 
-def observe_alert(*args, log_evidence=None, **kwargs):
-    """Publish detection first; bounded diagnosis tasks never delay the next poll."""
+async def observe_alert(*args, log_evidence=None, **kwargs):
+    """Publish detection first, off the event loop; bounded diagnosis tasks never delay the next poll."""
     global diagnosis_scheduled
-    detected = publish_alert(*args, **kwargs)
+    async with alert_lock:
+        detected = await asyncio.to_thread(publish_alert, *args, **kwargs)
     if detected is None or diagnosis_engine is None:
         return detected
     if diagnosis_scheduled >= diagnosis_engine.adapter.budget.max_calls:
@@ -193,7 +224,8 @@ async def query_prometheus(client: httpx.AsyncClient, query: str):
 
 async def poll_prometheus_metrics():
     logger.info("Starting Prometheus metrics polling...")
-    async with httpx.AsyncClient() as client:
+    # Building a client loads the CA bundle (about 0.16 s), so it stays off the event loop too.
+    async with await asyncio.to_thread(httpx.AsyncClient) as client:
         # 1. Check CPU Spikes (group by pod and container to resolve container name overlap)
         cpu_query = 'sum(rate(container_cpu_usage_seconds_total{namespace="target-app", container!=""}[2m])) by (pod, container)'
         cpu_data = await query_prometheus(client, cpu_query)
@@ -209,7 +241,7 @@ async def poll_prometheus_metrics():
                 threshold = limit * 0.8
                 
                 if val > threshold:
-                    observe_alert(
+                    await observe_alert(
                         alert_type="HIGH_CPU",
                         service=service,
                         metric_name="cpu_usage_percent",
@@ -235,7 +267,7 @@ async def poll_prometheus_metrics():
                 threshold_bytes = limit_bytes * 0.8
                 
                 if val > threshold_bytes:
-                    observe_alert(
+                    await observe_alert(
                         alert_type="HIGH_MEMORY",
                         service=service,
                         metric_name="memory_working_set_bytes",
@@ -257,7 +289,7 @@ async def poll_prometheus_metrics():
                 service = res.get("metric", {}).get("service")
                 val = float(res.get("value", [0, "0"])[1])
                 if val > 0.05:
-                    observe_alert(
+                    await observe_alert(
                         alert_type="HIGH_ERROR_RATE",
                         service=service,
                         metric_name="http_5xx_rate",
@@ -279,7 +311,7 @@ async def poll_prometheus_metrics():
                 val = float(res.get("value", [0, "0"])[1])
                 # val is in seconds, if > 1.0 (1000ms)
                 if val > 1.0:
-                    observe_alert(
+                    await observe_alert(
                         alert_type="HIGH_LATENCY",
                         service=service,
                         metric_name="http_p99_latency_ms",
@@ -301,7 +333,7 @@ async def poll_prometheus_metrics():
                 container = res.get("metric", {}).get("container")
                 val = float(res.get("value", [0, "0"])[1])
                 if val > 3.0:
-                    observe_alert(
+                    await observe_alert(
                         alert_type="POD_CRASH",
                         service=container,
                         metric_name="restart_count_5m",
@@ -312,46 +344,43 @@ async def poll_prometheus_metrics():
                         suggested_action="RESTART"
                     )
 
+def search_logs(es, patterns):
+    """Recent target-app log lines containing any of the patterns, at most LOG_QUERY_LIMIT."""
+    # Search zero-door-logs-* for documents in the last interval (using 2x interval to account for propagation lag)
+    query_body = {
+        "query": {
+            "bool": {
+                "must": [
+                    {"term": {"kubernetes.namespace_name.keyword": "target-app"}},
+                    {"range": {"@timestamp": {"gte": f"now-{POLL_INTERVAL * 2}s", "lte": "now"}}}
+                ],
+                "should": [{"match_phrase": {"message": pattern}} for pattern in patterns],
+                "minimum_should_match": 1
+            }
+        },
+        "size": LOG_QUERY_LIMIT
+    }
+    # We index under logstash format: zero-door-logs-*
+    return es.search(index="zero-door-logs-*", body=query_body).get("hits", {}).get("hits", [])
+
+def is_sqli(message: str) -> bool:
+    return SQLI_TEXT.search(message) is not None
+
 async def poll_elasticsearch_logs():
     logger.info("Starting Elasticsearch logs polling...")
-    es = get_es_client()
+    es = await asyncio.to_thread(get_es_client)
     if es is None:
         logger.warning("Elasticsearch is offline. Skipping log analysis.")
         return
 
     try:
-        # Search zero-door-logs-* for documents in the last interval (using 2x interval to account for propagation lag)
-        query_body = {
-            "query": {
-                "bool": {
-                    "must": [
-                        {"term": {"kubernetes.namespace_name.keyword": "target-app"}},
-                        {
-                            "range": {
-                                "@timestamp": {
-                                    "gte": f"now-{POLL_INTERVAL * 2}s",
-                                    "lte": "now"
-                                }
-                            }
-                        }
-                    ],
-                    "should": [
-                        {"match_phrase": {"message": "ERROR"}},
-                        {"match_phrase": {"message": "Exception"}},
-                        {"match_phrase": {"message": "OOMKilled"}},
-                        {"match_phrase": {"message": "UNION SELECT"}},
-                        {"match_phrase": {"message": "OR '1'='1"}}
-                    ],
-                    "minimum_should_match": 1
-                }
-            },
-            "size": 50
-        }
-        
-        # We index under logstash format: zero-door-logs-*
-        res = es.search(index="zero-door-logs-*", body=query_body)
-        hits = res.get("hits", {}).get("hits", [])
+        hits = await asyncio.to_thread(search_logs, es, LOG_PATTERNS)
         logger.info(f"Elasticsearch log query returned {len(hits)} hits.")
+        if len(hits) >= LOG_QUERY_LIMIT:
+            logger.warning(f"Elasticsearch log query reached its limit of {LOG_QUERY_LIMIT}; some lines were not read.")
+            hits = await asyncio.to_thread(search_logs, es, SQLI_PATTERNS) + hits
+        # SQL injection first, so a failure while publishing a lesser alert cannot skip it.
+        hits.sort(key=lambda hit: not is_sqli(hit.get("_source", {}).get("message", "")))
         
         # Track matches by pod
         for hit in hits:
@@ -373,7 +402,7 @@ async def poll_elasticsearch_logs():
                 reason = "OOMKilled event detected in container logs."
                 alert_type = "HIGH_MEMORY"
                 severity = "CRITICAL"
-            elif "UNION SELECT" in log_msg or "OR '1'='1" in log_msg:
+            elif is_sqli(log_msg):
                 anomaly_detected = True
                 reason = "SQL Injection payload pattern detected in container logs."
                 severity = "CRITICAL"
@@ -385,7 +414,7 @@ async def poll_elasticsearch_logs():
                     reason = f"Application error/exception occurred: {log_msg[:100]}"
             
             if anomaly_detected:
-                observe_alert(
+                await observe_alert(
                     alert_type=alert_type,
                     service=container_name,
                     metric_name="log_pattern_match",
@@ -402,16 +431,19 @@ async def poll_elasticsearch_logs():
 async def monitoring_loop():
     logger.info("Gaia monitoring loop started.")
     # Send initialization message
-    send_system_log("INFO", "Gaia Agent initialized and beginning monitoring loops.")
+    await asyncio.to_thread(send_system_log, "INFO", "Gaia Agent initialized and beginning monitoring loops.")
     
     while True:
         try:
             # Poll metrics and logs concurrently
-            await asyncio.gather(
+            results = await asyncio.gather(
                 poll_prometheus_metrics(),
                 poll_elasticsearch_logs(),
                 return_exceptions=True
             )
+            for name, result in zip(("Prometheus", "Elasticsearch"), results):
+                if isinstance(result, BaseException):
+                    logger.error(f"{name} poll failed: {type(result).__name__}: {result}")
         except Exception as e:
             logger.error(f"Error in monitoring loop execution: {e}")
             
@@ -443,6 +475,7 @@ async def shutdown_event():
     await asyncio.gather(*pending, return_exceptions=True)
     if diagnosis_journal is not None:
         diagnosis_journal.close()
+    await asyncio.to_thread(close_kafka_producer)
 
 @app.get("/")
 def read_root():
@@ -457,11 +490,9 @@ def healthz():
     if r1_client:
         return {"status": "UP", "transport": "r1-o-gateway", "kafka_connected": None,
                 "elasticsearch_connected": es_client is not None}
-    kafka_ok = get_kafka_producer() is not None
-    es_ok = get_es_client() is not None
     return {
         "status": "UP",
-        "kafka_connected": kafka_ok,
-        "elasticsearch_connected": es_ok,
+        "kafka_connected": kafka_ready(),
+        "elasticsearch_connected": es_client is not None,  # the polling loop connects and reconnects
         "prometheus_endpoint": PROMETHEUS_URL
     }

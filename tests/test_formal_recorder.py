@@ -1,5 +1,4 @@
 """Synthetic capture only: no provider, Docker, Kubernetes, or network."""
-import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -11,7 +10,7 @@ from builder import HOST, iso
 from event_pipeline.contract import Producer, new_id
 from event_pipeline.formal_capture import METHOD
 from event_pipeline.store import Archive
-from measurement.formal import AUDIT_SURFACES, PROTOCOL_SHA256, read_audit_artifacts, audit_trial
+from measurement.formal import AUDIT_SURFACES, PROTOCOL_SHA256, read_audit_artifacts
 from measurement.formal_recorder import CaptureError, Recorder
 from measurement.raw import load
 

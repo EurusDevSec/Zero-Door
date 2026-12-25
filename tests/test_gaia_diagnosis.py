@@ -9,6 +9,8 @@ import socket
 import sys
 import tempfile
 import threading
+import time
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -291,7 +293,7 @@ class Cases(unittest.IsolatedAsyncioTestCase):
         before = canonical(published[0])
         self.assertEqual("HIGH_CPU", published[0]["payload"]["rule_id"])
         # Another detector result can be published while inference is still blocked.
-        module.observe_alert("HIGH_MEMORY", "cartservice", "memory", 300., 200., "Offline second sample")
+        await module.observe_alert("HIGH_MEMORY", "cartservice", "memory", 300., 200., "Offline second sample")
         self.assertEqual(2, len(published))
         self.fake.release.set()
         await asyncio.gather(*list(module.diagnosis_tasks))
@@ -314,14 +316,150 @@ class Cases(unittest.IsolatedAsyncioTestCase):
         self.assertEqual("ERROR sample from owned fixture", obs["evidence"]["log"]["message"])
         self.assertEqual(published[0]["ts_event"], self.rows[-1]["detected_at"])
         module.diagnosis_engine = None
-        module.observe_alert("HIGH_CPU", "other", "cpu", 90., 80., "Offline metric")
+        await module.observe_alert("HIGH_CPU", "other", "cpu", 90., 80., "Offline metric")
         self.assertEqual(2, len(published))
         self.assertEqual(1, len(self.fake.requests))
+
+    @staticmethod
+    def log_hit(message):
+        return {"_source": {"message": message, "@timestamp": "2026-10-29T00:00:00.000Z", "kubernetes": {
+            "namespace_name": "target-app", "pod_name": "frontend-a-b", "container_name": "server"}}}
+
+    async def poll_logs(self, module, search):
+        class ES:
+            def search(self, body, **_):
+                return {"hits": {"hits": search(body)}}
+        with patch.object(module, "get_es_client", return_value=ES()):
+            await module.poll_elasticsearch_logs()
+
+    async def test_plain_error_does_not_silence_sqli_alert_of_same_container(self):
+        module, published = self.load_gaia()
+        await self.poll_logs(module, lambda _: [self.log_hit("ERROR cart timeout")])
+        await self.poll_logs(module, lambda _: [self.log_hit("GET /?q=' UNION SELECT 1")])
+        self.assertEqual(["WARNING", "CRITICAL"], [e["payload"]["severity"] for e in published])
+        # The cooldown itself still holds for a repeat of the same kind.
+        await self.poll_logs(module, lambda _: [self.log_hit("GET /?q=' UNION SELECT 2")])
+        self.assertEqual(2, len(published))
+
+    async def test_sqli_is_detected_whatever_its_letter_case(self):
+        for text in ("' UNION SELECT 1", "' union select 1", "' UnIoN sElEcT 1", "' or '1'='1", "ERROR near ' union select 1"):
+            with self.subTest(text):
+                module, published = self.load_gaia()
+                await self.poll_logs(module, lambda _: [self.log_hit("GET /?q=" + text)])
+                self.assertEqual(["CRITICAL"], [e["payload"]["severity"] for e in published])
+        module, published = self.load_gaia()
+        await self.poll_logs(module, lambda _: [self.log_hit("credit union selected for order 1")])
+        self.assertEqual([], published)
+
+    async def test_resending_an_unsent_error_alert_does_not_replace_the_sqli_alert(self):
+        module, published = self.load_gaia()
+        client, deliver, down = module.r1_detector.client, module.r1_detector.client.publish, [True]
+        def publish(event):
+            if down[0]:
+                raise TimeoutError("PUBLISH_RECEIPT_UNKNOWN")
+            deliver(event)
+        client.publish = publish
+        with self.assertRaises(TimeoutError):
+            module.publish_alert("SUSPICIOUS_LOG", "server", "log", 1., 0., "plain error", "WARNING")
+        down[0] = False
+        module.publish_alert("SUSPICIOUS_LOG", "server", "log", 1., 0., "sqli", "CRITICAL")
+        # ZR9-08: the envelope with an unknown outcome is resent first; the new alert must still follow it.
+        self.assertEqual(["WARNING", "CRITICAL"], [e["payload"]["severity"] for e in published])
+
+    async def test_flood_of_error_logs_does_not_crowd_out_sqli(self):
+        module, published = self.load_gaia()
+        store = [self.log_hit("ERROR noise %d" % n) for n in range(200)] + [self.log_hit("GET /?q=' UNION SELECT 1")]
+        def search(body):
+            phrases = [c["match_phrase"]["message"] for c in body["query"]["bool"]["should"]]
+            return [h for h in store if any(p in h["_source"]["message"] for p in phrases)][:body["size"]]
+        with self.assertLogs(module.logger, "WARNING") as logs:
+            await self.poll_logs(module, search)
+        self.assertIn("CRITICAL", [e["payload"]["severity"] for e in published])
+        self.assertTrue(any("limit" in line for line in logs.output))  # a truncated result is never silent
+
+    async def test_failed_poll_is_logged_and_does_not_stop_the_other_poll(self):
+        module, _ = self.load_gaia()
+        ran = asyncio.Event()
+        async def broken():
+            raise RuntimeError("detector unavailable")
+        async def healthy():
+            ran.set()
+        with patch.object(module, "poll_prometheus_metrics", broken), \
+                patch.object(module, "poll_elasticsearch_logs", healthy), \
+                self.assertLogs(module.logger, "ERROR") as logs:
+            loop = asyncio.create_task(module.monitoring_loop())
+            await asyncio.wait_for(ran.wait(), 1)
+            await asyncio.sleep(.05)
+            loop.cancel()
+            with self.assertRaises(asyncio.CancelledError):
+                await loop
+        self.assertTrue(any("detector unavailable" in line for line in logs.output))
+
+    async def longest_stall(self, coroutine):
+        """Longest time the event loop could not run anything else while the coroutine ran."""
+        task, longest = asyncio.create_task(coroutine), 0
+        while not task.done():
+            before = time.monotonic()
+            await asyncio.sleep(.01)
+            longest = max(longest, time.monotonic() - before)
+        await task
+        return longest
+
+    async def test_slow_elasticsearch_and_event_gateway_do_not_block_the_event_loop(self):
+        module, published = self.load_gaia()
+        publish, active, most = module.r1_detector.client.publish, [0], [0]
+        def slow_publish(event):
+            active[0] += 1
+            most[0] = max(most[0], active[0])
+            time.sleep(.3)
+            publish(event)
+            active[0] -= 1
+        module.r1_detector.client.publish = slow_publish
+        def slow_client():
+            time.sleep(.3)
+            return SimpleNamespace(search=lambda **_: time.sleep(.3) or {"hits": {"hits": [self.log_hit("ERROR cart timeout")]}})
+        async def query(_client, text):
+            return {"status": "success", "data": {"result": [
+                {"metric": {"pod": "frontend-123-abc", "container": "server"}, "value": [0, ".2"]}
+                ] if "cpu_usage_seconds_total" in text else []}}
+        async def both():
+            await asyncio.gather(module.poll_prometheus_metrics(), module.poll_elasticsearch_logs())
+        with patch.object(module, "get_es_client", slow_client), patch.object(module, "query_prometheus", query):
+            self.assertLess(await self.longest_stall(both()), .2)
+        self.assertEqual({"HIGH_CPU", "SUSPICIOUS_LOG"}, {e["payload"]["rule_id"] for e in published})
+        self.assertEqual(1, most[0])  # alerts still leave one at a time
+
+    async def test_health_answers_at_once_and_shutdown_closes_the_producer(self):
+        module, _ = self.load_gaia()
+        module.r1_client = module.r1_detector = None
+        made, up = [], [False]
+        class SlowKafka:
+            def __init__(self, **_):
+                time.sleep(.5)
+                if not up[0]:
+                    raise RuntimeError("no broker")
+                self.closed = False
+                made.append(self)
+            def close(self, timeout=None):
+                self.closed = True
+        def slow_elasticsearch(*_, **__):
+            time.sleep(.5)
+            raise RuntimeError("no elasticsearch")
+        with patch.object(module, "KafkaProducer", SlowKafka), patch.object(module, "Elasticsearch", slow_elasticsearch):
+            started = time.monotonic()
+            health = module.healthz()
+            self.assertLess(time.monotonic() - started, .3)
+            self.assertEqual((False, False), (health["kafka_connected"], health["elasticsearch_connected"]))
+            up[0] = True
+            await asyncio.to_thread(module.get_kafka_producer)
+            self.assertIs(True, module.healthz()["kafka_connected"])
+            await module.shutdown_event()
+        self.assertEqual([True], [producer.closed for producer in made])
 
     async def test_shutdown_drains_cancelled_model_before_closing_journal(self):
         module, _ = self.load_gaia()
         module.diagnosis_engine = self.engine("SLOW")
-        module.observe_alert("HIGH_CPU", "frontend", "cpu", 90., 80., "Offline")
+        await module.observe_alert("HIGH_CPU", "frontend", "cpu", 90., 80., "Offline")
         await self.fake.started.wait()
         closed, rows = [], self.rows
         class JournalStub:
@@ -379,12 +517,12 @@ class Cases(unittest.IsolatedAsyncioTestCase):
                 closed.append(True)
         module.diagnosis_journal = JournalStub()
         try:
-            module.observe_alert("HIGH_CPU", "frontend", "cpu", 90., 80., "Offline")
+            await module.observe_alert("HIGH_CPU", "frontend", "cpu", 90., 80., "Offline")
             async def entered_wait():
                 while not entered.is_set():
                     await asyncio.sleep(.001)
             await asyncio.wait_for(entered_wait(), 1)
-            module.observe_alert("HIGH_MEMORY", "cartservice", "memory", 300., 200., "Offline next sample")
+            await module.observe_alert("HIGH_MEMORY", "cartservice", "memory", 300., 200., "Offline next sample")
             self.assertEqual(2, len(published))
             shutdown = asyncio.create_task(module.shutdown_event())
             await asyncio.sleep(.01)

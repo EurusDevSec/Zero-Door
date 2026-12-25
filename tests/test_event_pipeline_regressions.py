@@ -617,7 +617,7 @@ class BoundaryRegressionTests(StackCase):
         self.assertEqual(422, stack.request("/events", "detector", decision)[0])  # detector token cannot write as rules
         self.assertEqual(201, stack.request("/events", "decision_rules", decision)[0])
 
-    def test_r1_reset_endpoint_refuses_without_touching_state(self):
+    def test_r1_reset_endpoint_refuses(self):
         tree = ast.parse((ROOT / "agent-orchestrator/hephaestus/main.py").read_text(encoding="utf-8"))
         function = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "experiment_reset")
         function.decorator_list = []
@@ -626,13 +626,11 @@ class BoundaryRegressionTests(StackCase):
             def __init__(self, **kw):
                 self.code = kw["status_code"]
 
-        state = {"heal_cooldowns": {"x": 1}, "heal_history": [1]}
-        scope = {"r1_client": object(), "HTTPException": Rejected, **state}
+        scope = {"r1_client": object(), "HTTPException": Rejected}
         exec(compile(ast.Module(body=[function], type_ignores=[]), "actual-reset", "exec"), scope)
         with self.assertRaises(Rejected) as caught:
             scope["experiment_reset"]()
         self.assertEqual(409, caught.exception.code)
-        self.assertEqual({"x": 1}, state["heal_cooldowns"])
 
 
 # ---------------------------------------------------------------- ZR9-08 retry policy

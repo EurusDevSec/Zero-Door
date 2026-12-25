@@ -77,9 +77,15 @@ jobs:
           python-version: '3.11.9'
       - name: Install local tooling test dependency
         run: python -m pip install --require-hashes -r tests/requirements-yaml.lock
+      - name: Lint Python (ruff.toml; checks only, never reformats)
+        run: |
+          python -m pip install --require-hashes -r tests/requirements-lint.lock
+          ruff check --no-cache .
       - name: Test local tooling without Docker or Kubernetes access
         shell: bash
         run: bash tests/shell/run.sh
+      - name: Test the local lab resource profile offline
+        run: python -B tests/test_local_lab_profile.py
       - name: Test Nemesis consumer responsiveness and cleanup offline
         run: python tests/test_nemesis_consumer.py
       - name: Test bounded LLM backend probe offline without API credentials
@@ -175,6 +181,10 @@ jobs:
           python -B docs/evidence/ZER-37/verify_release.py
       - name: Test actual Gaia/Hephaestus R1 paths, per-actor keys and the Elasticsearch proxy
         run: python -B tests/test_event_agents.py
+      - name: Test the read-only observer and the bounded demos offline (fake Kafka, Kubernetes and model)
+        run: |
+          python -B tests/test_cloudscape.py
+          python -B tests/test_demo_checkout.py
       - name: Test dashboard results (scorer artifact only) and MANUAL/RULES/AI/B0 mode entrypoints offline
         run: |
           python -B tests/test_dashboard_measurement.py
@@ -475,6 +485,13 @@ jobs:
           go vet ./...
           echo "✓ go vet passed"
 
+      - name: Lint and check formatting (chaos-worker/.golangci.yml)
+        run: |
+          # The linter needs a newer Go than the worker; this pinned toolchain builds the linter only.
+          GOTOOLCHAIN=go1.23.12 go install github.com/golangci/golangci-lint/cmd/golangci-lint@v1.64.8
+          cd chaos-worker
+          golangci-lint run --timeout 5m ./...
+
       - name: Run Gosec SAST Scan
         run: |
           go install github.com/securego/gosec/v2/cmd/gosec@v2.19.0
@@ -540,8 +557,8 @@ jobs:
           context: ./chaos-worker
           push: true
           tags: ghcr.io/eurusdevsec/zero-door/chaos-worker:${{ github.sha }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=chaos-worker
+          cache-to: type=gha,mode=max,scope=chaos-worker
 
       # 2. Build and Push Gaia
       - name: Build & Push Gaia Agent
@@ -551,8 +568,8 @@ jobs:
           file: ./agent-orchestrator/gaia/Dockerfile
           push: true
           tags: ghcr.io/eurusdevsec/zero-door/gaia:${{ github.sha }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=gaia
+          cache-to: type=gha,mode=max,scope=gaia
 
       # 3. Build and Push Nemesis
       - name: Build & Push Nemesis Agent
@@ -562,8 +579,8 @@ jobs:
           file: ./agent-orchestrator/nemesis/Dockerfile
           push: true
           tags: ghcr.io/eurusdevsec/zero-door/nemesis:${{ github.sha }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=nemesis
+          cache-to: type=gha,mode=max,scope=nemesis
 
       # 4. Build and Push Hephaestus
       - name: Build & Push Hephaestus Agent
@@ -573,8 +590,8 @@ jobs:
           file: ./agent-orchestrator/hephaestus/Dockerfile
           push: true
           tags: ghcr.io/eurusdevsec/zero-door/hephaestus:${{ github.sha }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=hephaestus
+          cache-to: type=gha,mode=max,scope=hephaestus
 
   # One result for the whole run: the only check a branch rule needs to require.
   # In the docs lane the other jobs are skipped on purpose; in the full lane a skipped job is a failure.

@@ -10,7 +10,7 @@ Trang chính dùng HTML, CSS và JS trong `agent-orchestrator/nemesis/static/`. 
 | Lab đã được duyệt, profile `measurement` đang chạy | `bash start-demo.sh --observe`, mở `http://127.0.0.1:9093/dashboard/` | Dùng Python của Nemesis trên máy chủ. Không bật bốn tác nhân dùng chung. Không có API ghi, khóa vận hành, dữ liệu nghiên cứu hay quyền đọc điểm. |
 | Deployment Nemesis đã có và đang chạy | `bash start-demo.sh --nemesis-only`, mở `http://127.0.0.1:9092/dashboard/` | Cần khóa operator khi đọc trạng thái và nhật ký. Số replica ở API này là số hiện có. Trang điểm dùng khóa reader riêng. |
 
-Chỉ dùng hai đường cuối trong cửa sổ runtime được duyệt. Trên máy khác, đặt `PYTHON` trỏ tới bản Python cài phụ thuộc Nemesis nếu không có venv mặc định. Script không tạo cụm, bật profile hay thay replica. Đường không có tham số vẫn đòi cả hai agent cũ.
+Chỉ dùng hai đường cuối trong cửa sổ runtime được duyệt. Trên máy khác, chạy `bash infrastructure/scripts/setup-demo-env.sh` một lần để tạo `.venv-demo`, hoặc đặt `PYTHON` trỏ tới bản Python có đủ phụ thuộc. Script không tạo cụm, bật profile hay thay replica. Đường không có tham số vẫn đòi cả hai agent cũ.
 
 Trong chế độ quan sát, browser yêu cầu một lần khi mở, mỗi 15 giây khi hiển thị, và khi bấm làm mới. Mỗi lần đọc 5 truy vấn Prometheus, 1 đầu dò sức khỏe trực tiếp tới frontend và 1 tới Grafana. Xem giá trị Ready của deployment và CPU trung bình 2 phút. Dấu gạch ngang là thiếu dữ liệu. Kafka JMX chỉ cho biết khả năng thu thập metric. Mở Boutique qua Traefik ở cổng 8080, chọn một sản phẩm rồi đối chiếu bộ đếm sau kỳ thu thập. Nguồn khác cũng có thể làm tăng bộ đếm.
 
@@ -45,8 +45,7 @@ Runbook này mô tả phần đã làm, cách kiểm offline và kế hoạch ru
   - `nemesis-deployment.yaml` hiện không mount root kết quả hay khóa reader. Vì vậy operator BM không xem được S trong lúc run.
 - **API cũ trả lỗi thật:**
   - `/api/status` trả null kèm trạng thái nguồn (OK/PARTIAL/ERROR) khi Prometheus lỗi. Giá trị 0 chỉ khi Prometheus trả 0.
-  - `/api/heal-history` trả 503/502 khi upstream lỗi, không trả danh sách rỗng.
-  - `/api/logs` ghi rõ nguồn nào lỗi.
+  - `/api/logs` chỉ chứa log của Nemesis. `/api/heal-history` đã gỡ ngày 25/12/2026 vì Hephaestus không còn lịch sử vá lỗi.
   - `/api/chat` không còn ghép câu "reasoning" cố định: AI chưa có producer nên trả UNAVAILABLE.
   - Log và text không tin cậy được render bằng `textContent`.
 - **Mode MANUAL=BM, RULES=B1, AI=B2.** B3 là AI_SINGLE, B0 là K8S_BASELINE. Mode lấy từ `group` của run trong `score.json` (nguồn raw), query không đổi được.
