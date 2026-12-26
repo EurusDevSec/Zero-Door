@@ -12,6 +12,7 @@ from .contract import Producer, canonical, valid_id
 # carries another producer, harness or evaluator key is refused, so one actor cannot write as another.
 ACTOR_KEYS = {"detector": {"detector", "reader"}, "decision_rules": {"decision_rules", "reader"},
               "decision_llm": {"decision_llm", "reader"},
+              "executor": {"executor", "reader"},
               "operator_console": {"operator_console", "reader"}}
 
 
