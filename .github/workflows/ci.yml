@@ -361,7 +361,7 @@ jobs:
           - image: gaia
             context: ./agent-orchestrator
             file: ./agent-orchestrator/gaia/Dockerfile
-            smoke: '-c "import sys; sys.path.insert(0, \"/app\"); import main; import event_pipeline.llm; import gaia.diagnosis_cli; import gaia.http_flood; import gaia.low_cpu; assert gaia.diagnosis_cli.main() == 0"'
+            smoke: '-c "import sys; sys.path.insert(0, \"/app\"); import main; import event_pipeline.llm; import gaia.diagnosis_cli; import gaia.http_flood; import gaia.low_cpu; import gaia.cpu_rule; assert gaia.diagnosis_cli.main() == 0"'
             entrypoint: '--entrypoint /usr/bin/python3'
           - image: hephaestus
             context: ./agent-orchestrator
