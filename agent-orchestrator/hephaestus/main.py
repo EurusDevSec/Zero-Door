@@ -80,6 +80,7 @@ DECISION_MATRIX = {
     ("HIGH_CPU",        "CRITICAL"): "RESTART",
     ("HIGH_MEMORY",     "WARNING"):  "RESTART",
     ("HIGH_MEMORY",     "CRITICAL"): "RESTART",
+    ("LOW_CPU",         "INFO"):     "SCALE_DOWN",
     ("HIGH_ERROR_RATE", "WARNING"):  "SCALE_UP",
     ("HIGH_ERROR_RATE", "CRITICAL"): "ROLLBACK",
     ("POD_CRASH",       "WARNING"):  "RESTART",

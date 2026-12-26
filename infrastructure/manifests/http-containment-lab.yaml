@@ -1,0 +1,111 @@
+# ZER-43 HTTP flood lab: who may see the ingress log and who may block an address. Not part of the stock setup.
+# Gaia reads the log of one pod. The enforcer edits one ConfigMap and refreshes one pod. Neither can create,
+# delete or list anything. hephaestus-sa, which records decisions, still has no Kubernetes permission at all.
+# The lab must run Traefik as pod kube-system/traefik with block.yaml mounted in its file-provider directory,
+# and must pin the created ConfigMap UID and the pod UID in the enforcer's config file. Gaia's traefik_service and the
+# enforcer's service and match must describe the same single route, or one application's traffic would be judged and
+# blocked for another. patch on the pod is wider than the one annotation it is used for; Kubernetes cannot narrow it.
+# zd-claim-ingress holds the ID of the one enforcer that may act. Clear it only after its process is gone;
+# the next process then needs a new state file and an empty block list, because it cleans up only what it claimed.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: zd-ingress-block
+  namespace: kube-system
+  labels:
+    zero-door.io/containment-scope: http-flood-lab
+data:
+  rules.json: "[]"
+  block.yaml: |-
+    {"http": {"middlewares": {"zd-deny": {"ipAllowList": {"sourceRange": ["255.255.255.255/32"]}}}}}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: hephaestus-enforcer-sa
+  namespace: zero-door
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: zd-ingress-log-reader
+  namespace: kube-system
+rules:
+  - apiGroups: [""]
+    resources: ["pods/log"]
+    resourceNames: ["traefik"]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: zd-ingress-log-reader
+  namespace: kube-system
+subjects:
+  - kind: ServiceAccount
+    name: gaia-sa
+    namespace: zero-door
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: zd-ingress-log-reader
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: zd-ingress-block-writer
+  namespace: kube-system
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["zd-ingress-block"]
+    verbs: ["get", "update"]
+  - apiGroups: [""]
+    resources: ["pods"]
+    resourceNames: ["traefik"]
+    verbs: ["get", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: zd-ingress-block-writer
+  namespace: kube-system
+subjects:
+  - kind: ServiceAccount
+    name: hephaestus-enforcer-sa
+    namespace: zero-door
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: zd-ingress-block-writer
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: zd-claim-ingress
+  namespace: zero-door
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: zd-claim-ingress
+  namespace: zero-door
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["zd-claim-ingress"]
+    verbs: ["get", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: zd-claim-ingress
+  namespace: zero-door
+subjects:
+  - kind: ServiceAccount
+    name: hephaestus-enforcer-sa
+    namespace: zero-door
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: zd-claim-ingress

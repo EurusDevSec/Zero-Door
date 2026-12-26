@@ -49,7 +49,8 @@ kafka_producer_lock = threading.Lock()
 es_client = None
 r1_client = Client.from_env("detector")
 r1_detector = Detector(r1_client) if r1_client else None
-diagnosis_engine = diagnosis_journal = monitoring_task = None
+diagnosis_engine = diagnosis_journal = monitoring_task = flood_observer = None
+low_cpu = None
 diagnosis_tasks = set()
 alert_lock = asyncio.Lock()  # Both polls publish from worker threads; the cooldowns and the detector take one at a time.
 diagnosis_scheduled = 0
@@ -222,6 +223,30 @@ async def query_prometheus(client: httpx.AsyncClient, query: str):
         logger.error(f"Error querying Prometheus: {e}")
     return None
 
+async def check_low_cpu(client, cpu_data):
+    def value(data):
+        """The number of a sum() query, 0.0 for no matching series, None when the query failed."""
+        if not data or data.get("status") != "success":
+            return None
+        rows = data.get("data", {}).get("result", [])
+        return float(rows[0]["value"][1]) if rows else 0.0
+    config, cores = low_cpu.c, {}
+    if cpu_data and cpu_data.get("status") == "success":
+        for row in cpu_data.get("data", {}).get("result", []):
+            labels = row.get("metric", {})
+            if get_service_name(labels.get("pod"), labels.get("container")) == config["service"]:
+                cores[labels.get("pod")] = cores.get(labels.get("pod"), 0.0) + float(row["value"][1])
+    served, failed = [value(await query_prometheus(client, q)) for q in low_cpu.queries()]
+    if failed is None:
+        served = None  # unknown errors are not "no errors"
+    share = low_cpu.observe(cores, served, failed, time.monotonic())
+    if share is not None:
+        await observe_alert(
+            alert_type="LOW_CPU", service=config["service"], metric_name="cpu_usage_percent", current_value=share, threshold=50.0,
+            description=f"All {config['replicas']} replicas of service '{config['service']}' together used {share}% of one replica's CPU limit, healthy, for {config['sustain_sec']} s.",
+            severity="INFO", suggested_action="SCALE_DOWN")
+
+
 async def poll_prometheus_metrics():
     logger.info("Starting Prometheus metrics polling...")
     # Building a client loads the CA bundle (about 0.16 s), so it stays off the event loop too.
@@ -251,6 +276,10 @@ async def poll_prometheus_metrics():
                         severity="WARNING",
                         suggested_action="SCALE_UP"
                     )
+
+        # 1b. Spare replicas (opt-in): needs CPU of every replica and proof that the service is healthy
+        if low_cpu is not None:
+            await check_low_cpu(client, cpu_data)
 
         # 2. Check Memory Spikes (group by pod and container)
         memory_query = 'sum(container_memory_working_set_bytes{namespace="target-app", container!=""}) by (pod, container)'
@@ -451,7 +480,7 @@ async def monitoring_loop():
 
 @app.on_event("startup")
 async def startup_event():
-    global diagnosis_engine, diagnosis_journal, monitoring_task
+    global diagnosis_engine, diagnosis_journal, monitoring_task, flood_observer, low_cpu
     config_path = os.getenv("ZD_GAIA_DIAGNOSIS_CONFIG")
     if config_path:
         from gaia.diagnosis_cli import open_diagnoser, read_json
@@ -460,11 +489,24 @@ async def startup_event():
                 or config["context"]["trial_id"] != r1_client.trial):
             raise ValueError("GAIA_EXPLICIT_O_CONTEXT_REQUIRED")
         diagnosis_engine, diagnosis_journal = open_diagnoser(config, os.environ["ZD_GAIA_DIAGNOSIS_OUTPUT"])
+    flood_path = os.getenv("ZD_HTTP_FLOOD_CONFIG")
+    if flood_path:  # opt-in: reads the ingress log with this pod's own Role
+        from event_pipeline.incluster import InCluster
+        from gaia.http_flood import HttpFloodObserver, read_config
+        if r1_client is None:
+            raise ValueError("HTTP_FLOOD_REQUIRES_O_CLIENT")
+        flood_observer = HttpFloodObserver(r1_client, InCluster(), read_config(Path(flood_path).read_text()))
+        flood_observer.start()
+    if os.getenv("ZD_LOW_CPU_CONFIG"):
+        from gaia.low_cpu import LowCpu, read_config as read_low_cpu
+        low_cpu = LowCpu(read_low_cpu(Path(os.environ["ZD_LOW_CPU_CONFIG"]).read_text()), POLL_INTERVAL)
     monitoring_task = asyncio.create_task(monitoring_loop())
 
 
 @app.on_event("shutdown")
 async def shutdown_event():
+    if flood_observer is not None:
+        await asyncio.to_thread(flood_observer.close)
     # Stop admission before draining/cancelling the owned model tasks and journal.
     if monitoring_task is not None:
         monitoring_task.cancel()
@@ -489,7 +531,8 @@ def read_root():
 def healthz():
     if r1_client:
         return {"status": "UP", "transport": "r1-o-gateway", "kafka_connected": None,
-                "elasticsearch_connected": es_client is not None}
+                "elasticsearch_connected": es_client is not None,
+                **({"http_flood": dict(flood_observer.state)} if flood_observer else {})}
     return {
         "status": "UP",
         "kafka_connected": kafka_ready(),

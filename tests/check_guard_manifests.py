@@ -53,7 +53,7 @@ def check(documents):
 
 
 if __name__ == "__main__":
-    for name in ("chaos-worker.yaml", "nemesis-deployment.yaml", "hephaestus-deployment.yaml", "command-guard-config.yaml"):
+    for name in ("chaos-worker.yaml", "nemesis-deployment.yaml", "hephaestus-deployment.yaml", "command-guard-config.yaml", "http-containment-lab.yaml", "workload-enforcer-lab.yaml"):
         documents = list(yaml.safe_load_all((ROOT / "infrastructure/manifests" / name).read_text()))
         check(documents)
         print(name, "OpenAPI field/type PASS", len(documents), "resources")

@@ -192,6 +192,10 @@ jobs:
           python -B docs/evidence/ZER-37/verify_release.py
       - name: Test actual Gaia/Hephaestus R1 paths, per-actor keys and the Elasticsearch proxy
         run: python -B tests/test_event_agents.py
+      - name: Test the HTTP flood path from ingress log to block list offline (fake Kubernetes API)
+        run: python -B tests/test_http_flood_containment.py
+      - name: Test scale and rollback from Gaia alert to Deployment change offline (fake Kubernetes API)
+        run: python -B tests/test_workload_enforcement.py
       - name: Test the read-only observer and the bounded demos offline (fake Kafka, Kubernetes and model)
         run: |
           python -B tests/test_cloudscape.py
@@ -357,12 +361,12 @@ jobs:
           - image: gaia
             context: ./agent-orchestrator
             file: ./agent-orchestrator/gaia/Dockerfile
-            smoke: '-c "import sys; sys.path.insert(0, \"/app\"); import main; import event_pipeline.llm; import gaia.diagnosis_cli; assert gaia.diagnosis_cli.main() == 0"'
+            smoke: '-c "import sys; sys.path.insert(0, \"/app\"); import main; import event_pipeline.llm; import gaia.diagnosis_cli; import gaia.http_flood; import gaia.low_cpu; assert gaia.diagnosis_cli.main() == 0"'
             entrypoint: '--entrypoint /usr/bin/python3'
           - image: hephaestus
             context: ./agent-orchestrator
             file: ./agent-orchestrator/hephaestus/Dockerfile
-            smoke: '-c "import sys; sys.path.insert(0, \"/app\"); import main; import hephaestus.sqli_action_state; import hephaestus.recovery; import event_pipeline.llm"'
+            smoke: '-c "import sys; sys.path.insert(0, \"/app\"); import main; import hephaestus.sqli_action_state; import hephaestus.recovery; import hephaestus.http_containment; import hephaestus.workload; import event_pipeline.llm"'
             entrypoint: '--entrypoint /usr/bin/python3'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

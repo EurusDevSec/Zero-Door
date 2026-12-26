@@ -1,0 +1,145 @@
+# ZER-44/47 lab: who may scale the frontend and who may roll it back. Not part of the stock setup.
+#
+# Two accounts, one per process. hephaestus-scaler-sa can change only the replica count (scale subresource).
+# hephaestus-rollback-sa needs update on the Deployment, and Kubernetes cannot narrow that to one field: with this
+# account anything in the pod template can be changed (image, command, environment, mounts, service account), which means
+# running code of choice in target-app. Bind it only in an isolated lab, only while a rollback is being tested.
+# Listing ReplicaSets and autoscalers covers the whole namespace; list cannot be limited to one name.
+# hephaestus-sa, which records decisions, still has no Kubernetes permission at all.
+#
+# The zd-claim-* ConfigMaps hold the ID of the one enforcer that may act. Clear one only after its process is gone;
+# the next process then needs a new state file, because a state file claims its scope once.
+# Do not combine with target-app-hpa.yaml or r1-baselines.yaml: the scaler refuses while an autoscaler targets frontend.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: hephaestus-scaler-sa
+  namespace: zero-door
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: hephaestus-rollback-sa
+  namespace: zero-door
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: zd-claim-scale
+  namespace: zero-door
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: zd-claim-scale
+  namespace: zero-door
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["zd-claim-scale"]
+    verbs: ["get", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: zd-claim-scale
+  namespace: zero-door
+subjects:
+  - kind: ServiceAccount
+    name: hephaestus-scaler-sa
+    namespace: zero-door
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: zd-claim-scale
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: zd-claim-rollback
+  namespace: zero-door
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: zd-claim-rollback
+  namespace: zero-door
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["zd-claim-rollback"]
+    verbs: ["get", "update"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: zd-claim-rollback
+  namespace: zero-door
+subjects:
+  - kind: ServiceAccount
+    name: hephaestus-rollback-sa
+    namespace: zero-door
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: zd-claim-rollback
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: zd-workload-scaler
+  namespace: target-app
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["frontend"]
+    verbs: ["get"]
+  - apiGroups: ["apps"]
+    resources: ["deployments/scale"]
+    resourceNames: ["frontend"]
+    verbs: ["update"]
+  - apiGroups: ["autoscaling"]
+    resources: ["horizontalpodautoscalers"]
+    verbs: ["list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: zd-workload-scaler
+  namespace: target-app
+subjects:
+  - kind: ServiceAccount
+    name: hephaestus-scaler-sa
+    namespace: zero-door
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: zd-workload-scaler
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: zd-workload-rollback
+  namespace: target-app
+rules:
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["frontend"]
+    verbs: ["get", "update"]
+  - apiGroups: ["apps"]
+    resources: ["replicasets"]
+    verbs: ["list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: zd-workload-rollback
+  namespace: target-app
+subjects:
+  - kind: ServiceAccount
+    name: hephaestus-rollback-sa
+    namespace: zero-door
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: zd-workload-rollback

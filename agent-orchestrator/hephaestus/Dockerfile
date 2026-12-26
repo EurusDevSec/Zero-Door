@@ -19,6 +19,9 @@ COPY hephaestus/command_guard.py /hephaestus/command_guard.py
 # Prepared components only; this does not enable production execution.
 COPY hephaestus/sqli_containment.py /hephaestus/sqli_containment.py
 COPY hephaestus/sqli_action_state.py /hephaestus/sqli_action_state.py
+# Each runs only as its own process, from /: python3 -m hephaestus.workload --config <file>, or hephaestus.http_containment.
+# The service never starts them. Each needs ZD_ENFORCER_STATE_FILE on its own persistent volume, one replica, strategy Recreate.
+COPY hephaestus/enforcer.py hephaestus/http_containment.py hephaestus/workload.py /hephaestus/
 # Explicit functional entrypoint; no automatic activation by the service.
 COPY hephaestus/recovery.py /hephaestus/recovery.py
 COPY nemesis/command_guard.py /nemesis/command_guard.py

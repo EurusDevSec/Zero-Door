@@ -4,6 +4,9 @@ No R1 action is executed until a separate approved guard/executor is wired in.
 No action status is synthesized from the legacy API-only success messages.
 """
 from copy import deepcopy
+import json
+import os
+from pathlib import Path
 
 from .client import permanent
 from .contract import canonical, new_id, now, validate
@@ -36,12 +39,46 @@ class Detector:
         return event
 
 
+PARAMS = {"SCALE_UP": {"replicas"}, "SCALE_DOWN": {"replicas"}, "ROLLBACK": {"revision"}, "BLOCK_IP": {"ttl_s"}}
+
+
+class ActionParams:
+    """Pinned operating parameters that complete a rules proposal for one service when it is recorded.
+
+    They are lab configuration (replica limits, block time, the release verified as good), never ground truth of a
+    trial. BLOCK_IP also names the address that the detector recorded. Other services keep the bare proposal, which
+    an enforcer refuses.
+    """
+    def __init__(self, raw):
+        c = json.loads(raw)
+        if (type(c) is not dict or set(c) != {"service", "actions"} or type(c["service"]) is not str or type(c["actions"]) is not dict or not c["actions"]
+                or any(kind not in PARAMS or type(values) is not dict or set(values) != PARAMS[kind] for kind, values in c["actions"].items())):
+            raise ValueError("RULES_PARAMS_CONFIG")
+        for kind, values in c["actions"].items():
+            value = next(iter(values.values()))
+            if not (type(value) is str and value if kind == "ROLLBACK" else type(value) is int and value > 0):
+                raise ValueError("RULES_PARAMS_CONFIG")
+        self.service, self.actions = c["service"], c["actions"]
+
+    def __call__(self, action, target):
+        params = {"service": target["service"]}
+        if target["service"] == self.service and action in self.actions:
+            params.update(self.actions[action])
+            if action == "BLOCK_IP":
+                params["sources"] = [target["source_ip"]] if type(target.get("source_ip")) is str else []
+        return params
+
+
 class RulesConsumer:
-    def __init__(self, client, decide, *, journal_path=None, clock=None, resolve_o=None, resolver_sha256=None):
+    def __init__(self, client, decide, *, journal_path=None, clock=None, resolve_o=None, resolver_sha256=None, params=None):
         if ((resolve_o is None) != (resolver_sha256 is None)
                 or resolve_o is not None and (not callable(resolve_o) or not is_sha256(resolver_sha256))):
             raise ValueError("invalid O resolver and pin")
         self.client, self.decide = client, decide
+        path = os.getenv("ZD_RULES_PARAMS_FILE")  # opt-in: complete proposals for the enforcers
+        if params is None and path:
+            params = ActionParams(Path(path).read_text())
+        self.params = params or (lambda action, target: {"service": target["service"]})
         self.resolve_o, self.resolver_sha256 = resolve_o, resolver_sha256
         self.journal = DecisionJournal(journal_path, **({"clock": clock} if clock else {}))
 
@@ -86,7 +123,7 @@ class RulesConsumer:
                     "stage": "PROPOSAL", "decision_source": "RULES",
                     "inputs": [{"event_id": event["event_id"], "received_at": received_at}],
                     "response_kind": "ACTION" if action else "NO_ACTION",
-                    "proposal": {"action_type": action, "params": {"service": event["target"]["service"]}} if action else None,
+                    "proposal": {"action_type": action, "params": self.params(action, event["target"])} if action else None,
                     "fallback": False, "fallback_of": None, "prompt_version": None, "prompt_sha256": None,
                     "evidence_package_version": "o-envelope/1.0.0",
                 }, "o.decision", target=event["target"], decision_id=new_id("dec"), causation_id=event["event_id"])
