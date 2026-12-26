@@ -19,6 +19,7 @@ from kafka import KafkaProducer
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from event_pipeline.client import Client
 from event_pipeline.adapters import Detector
+from gaia.cpu_rule import CpuRule
 
 # Setup logging
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - [%(levelname)s] - %(message)s")
@@ -51,6 +52,7 @@ r1_client = Client.from_env("detector")
 r1_detector = Detector(r1_client) if r1_client else None
 diagnosis_engine = diagnosis_journal = monitoring_task = flood_observer = None
 low_cpu = None
+cpu_rule = CpuRule()
 diagnosis_tasks = set()
 alert_lock = asyncio.Lock()  # Both polls publish from worker threads; the cooldowns and the detector take one at a time.
 diagnosis_scheduled = 0
@@ -252,8 +254,7 @@ async def poll_prometheus_metrics():
     # Building a client loads the CA bundle (about 0.16 s), so it stays off the event loop too.
     async with await asyncio.to_thread(httpx.AsyncClient) as client:
         # 1. Check CPU Spikes (group by pod and container to resolve container name overlap)
-        cpu_query = 'sum(rate(container_cpu_usage_seconds_total{namespace="target-app", container!=""}[2m])) by (pod, container)'
-        cpu_data = await query_prometheus(client, cpu_query)
+        cpu_data = await query_prometheus(client, cpu_rule.query)
         if cpu_data and cpu_data.get("status") == "success":
             results = cpu_data.get("data", {}).get("result", [])
             for res in results:
@@ -262,7 +263,7 @@ async def poll_prometheus_metrics():
                 val = float(res.get("value", [0, "0"])[1])
                 
                 service = get_service_name(pod, container)
-                limit = 0.125 if service == "redis-cart" else 0.200
+                limit = cpu_rule.limit(service)
                 threshold = limit * 0.8
                 
                 if val > threshold:
@@ -480,7 +481,7 @@ async def monitoring_loop():
 
 @app.on_event("startup")
 async def startup_event():
-    global diagnosis_engine, diagnosis_journal, monitoring_task, flood_observer, low_cpu
+    global diagnosis_engine, diagnosis_journal, monitoring_task, flood_observer, low_cpu, cpu_rule
     config_path = os.getenv("ZD_GAIA_DIAGNOSIS_CONFIG")
     if config_path:
         from gaia.diagnosis_cli import open_diagnoser, read_json
@@ -497,6 +498,8 @@ async def startup_event():
             raise ValueError("HTTP_FLOOD_REQUIRES_O_CLIENT")
         flood_observer = HttpFloodObserver(r1_client, InCluster(), read_config(Path(flood_path).read_text()))
         flood_observer.start()
+    if os.getenv("ZD_CPU_RULE_CONFIG"):
+        cpu_rule = CpuRule(Path(os.environ["ZD_CPU_RULE_CONFIG"]).read_text())
     if os.getenv("ZD_LOW_CPU_CONFIG"):
         from gaia.low_cpu import LowCpu, read_config as read_low_cpu
         low_cpu = LowCpu(read_low_cpu(Path(os.environ["ZD_LOW_CPU_CONFIG"]).read_text()), POLL_INTERVAL)

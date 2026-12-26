@@ -24,6 +24,7 @@ sys.path[:0] = [str(ROOT / "agent-orchestrator"), str(ROOT / "tests")]
 from agent_chain import AgentChain, FakeClaims
 from event_pipeline.adapters import ActionParams, RulesConsumer
 from event_pipeline.incluster import ApiError
+from gaia.cpu_rule import CpuRule
 from gaia.low_cpu import LowCpu, read_config as read_low_cpu
 from hephaestus import workload
 from hephaestus.enforcer import ActionJournal, OtherExecutor
@@ -757,6 +758,31 @@ class GaiaLowCpu(unittest.TestCase):
         self.assertEqual([], self.polls(make(), [.004] * 3, None, None, 6))
         self.assertEqual([], self.polls(make(), [.004] * 3, 10.0, 1.0, 6))
         self.assertEqual({("HIGH_CPU", "WARNING", 95.0)}, set(self.polls(make(), [.19, .0, .0], 10.0, None, 2)))
+
+    def test_a_configured_limit_and_window_reach_the_poll(self):
+        try:
+            from gaia import main as gaia
+        except ModuleNotFoundError as error:
+            self.skipTest(f"{error.name} is not installed")
+        self.assertEqual([], self.polls(None, [.09], None, None, 1))  # 45% of the default 0.2 cores
+        with patch.object(gaia, "cpu_rule", CpuRule('{"window_sec": 30, "limits": {"frontend": 0.1}}')):
+            self.assertEqual([("HIGH_CPU", "WARNING", 90.0)], self.polls(None, [.09], None, None, 1))
+
+
+class GaiaCpuRule(unittest.TestCase):
+    def test_the_default_is_the_rule_used_until_now(self):
+        rule = CpuRule()
+        self.assertEqual('sum(rate(container_cpu_usage_seconds_total{namespace="target-app", container!=""}[2m])) by (pod, container)', rule.query)
+        self.assertEqual((0.125, 0.2), (rule.limit("redis-cart"), rule.limit("frontend")))
+
+    def test_a_configuration_replaces_only_what_it_names(self):
+        rule = CpuRule('{"window_sec": 30, "limits": {"frontend": 0.1}}')
+        self.assertIn("[30s]", rule.query)
+        self.assertEqual((0.125, 0.1, 0.2), (rule.limit("redis-cart"), rule.limit("frontend"), rule.limit("cartservice")))
+        for bad in ({"window_sec": 5, "limits": {}}, {"window_sec": True, "limits": {}}, {"window_sec": 30}, {"window_sec": 30, "limits": {"a": True}},
+                    {"window_sec": 30, "limits": {"a": 0}}, {"window_sec": 30, "limits": {'a"}': 1}}, {"window_sec": 30, "limits": [], "x": 1}, []):
+            with self.assertRaises(ValueError):
+                CpuRule(json.dumps(bad))
 
 
 if __name__ == "__main__":
