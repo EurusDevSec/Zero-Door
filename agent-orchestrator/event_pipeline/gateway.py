@@ -228,9 +228,11 @@ def server(gateway, address):
             if not role:
                 return self.reply(401, {"error": "UNAUTHORIZED"})
             # H has NO remote read API. Offline evaluator opens H archive under a separate OS identity.
-            if gateway.archive.plane != "O" or role not in {"reader", "detector", "decision_rules", "operator_console"}:
+            # The model's process may read the permitted measurements with its own key, and events only with the reader key.
+            measures = parsed.path == "/prometheus/api/v1/query" and role in {"detector", "decision_llm"}
+            if gateway.archive.plane != "O" or not measures and role not in {"reader", "detector", "decision_rules", "operator_console"}:
                 return self.reply(403, {"error": "FORBIDDEN"})
-            if parsed.path == "/prometheus/api/v1/query" and role == "detector" and gateway.telemetry:
+            if measures and gateway.telemetry:
                 try:
                     params = parse_qs(parsed.query)
                     if set(params) != {"query"} or len(params["query"]) != 1:
