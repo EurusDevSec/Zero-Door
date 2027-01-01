@@ -7,8 +7,10 @@ The model picks one action from the list that the configuration allows for that 
 never supplies an address, a replica count, a revision or a duration: ActionParams completes the proposal from pinned
 configuration and from the detector's own record. The prompt holds alert names, numbers and the state of the service as
 Kubernetes reports it, never log text, and it says only whether a source address is known, not which one. The state says
-whether the running release is the verified one, which is also false for a new release that works. Reading it takes an account
-that may get the Deployment and list ReplicaSets. When it cannot be read the model is told so and may abstain.
+whether the running release is the verified one, which is also false for a new release that works. It therefore also says how
+many requests fail right now: an alert about latency or CPU does not carry that number, and without it an overloaded new
+release looks like a faulty one. Reading the state takes an account that may get the Deployment and list ReplicaSets, and a
+gateway whose list of permitted queries holds telemetry.request_queries(). What cannot be read is said so to the model, which may abstain.
 
 Every alert ends in one recorded decision, or is skipped because the same alert on the same target led to an action less than
 COOLDOWN ago. Without a usable answer the decision is TIMEOUT, REFUSAL or SCHEMA_INVALID. The rules process may then decide
@@ -39,6 +41,7 @@ from event_pipeline.contract import canonical, new_id, now, validate
 from event_pipeline.decision_journal import DecisionJournal
 from event_pipeline.incluster import InCluster
 from event_pipeline.llm import Adapter, BudgetExceeded, HttpxTransport, Limits, RunBudget
+from event_pipeline.telemetry import request_queries
 from hephaestus.enforcer import timestamp
 from hephaestus.workload import template_sha256
 
@@ -94,9 +97,9 @@ def answer_model(actions):
 
 
 class ServiceState:
-    """What a person on call would look up first: replicas and release of the alerted service. Reads only."""
-    def __init__(self, api, config, clock=time.time):
-        self.api, self.clock, self.params = api, clock, config["params"].services
+    """What a person on call would look up first: replicas, release and failing requests of the alerted service. Reads only."""
+    def __init__(self, api, config, measure, clock=time.time):
+        self.api, self.measure, self.clock, self.params = api, measure, clock, config["params"].services
         self.workloads = {(w["namespace"], w["service"]): w for w in config["workloads"]}
 
     def __call__(self, target):
@@ -110,8 +113,17 @@ class ServiceState:
                 and any(o["uid"] == doc["metadata"]["uid"] for o in r["metadata"].get("ownerReferences", []))]
         return {"replicas": doc["spec"].get("replicas", 1), "replicas_available": doc.get("status", {}).get("availableReplicas", 0),
                 **{name: allowed[a]["replicas"] for name, a in (("min_replicas", "SCALE_DOWN"), ("max_replicas", "SCALE_UP")) if a in allowed},
+                "requests_failed_percent_last_minute": self.failing(w),
                 "running_release_is_the_verified_one": running == w["verified_sha256"],
                 "running_release_first_deployed_seconds_ago": round(self.clock() - timestamp(sets[0]["metadata"]["creationTimestamp"])) if len(sets) == 1 else None}
+
+    def failing(self, w):
+        try:
+            served, failed = (self.measure(q) for q in request_queries(w["namespace"], w["service"]))
+        except Exception as error:
+            logger.error("SERVICE_REQUESTS %s", type(error).__name__)
+            return "not available"
+        return round(failed / served * 100, 2) if served > 0 else "not available"  # no requests are not "no failures"
 
 
 def seconds(event):
@@ -267,7 +279,7 @@ class LlmConsumer:
             "stage": "PROPOSAL", "decision_source": "LLM", "inputs": [{"event_id": event["event_id"], "received_at": received or now()}],
             "response_kind": kind, "proposal": {"action_type": action, "params": self.c["params"](action, event["target"])} if action else None,
             "fallback": False, "fallback_of": None, "prompt_version": PROMPT_VERSION, "prompt_sha256": prompt_sha256,
-            "evidence_package_version": "hephaestus-alert-state/2", "reason_code": reason, "decision_latency_ms": latency_ms},
+            "evidence_package_version": "hephaestus-alert-state/3", "reason_code": reason, "decision_latency_ms": latency_ms},
             "o.decision", target=event["target"], decision_id=decision_id or new_id("dec"), causation_id=event["event_id"])
 
     def send_calls(self, key, recorded):
@@ -297,7 +309,7 @@ def main():
     if not state or state == ":memory:":
         parser.error("ZD_LLM_STATE_FILE must name a file on a volume that survives restarts")
     consumer = LlmConsumer(client, config, HttpxTransport(os.environ.pop("OPENAI_API_KEY", "")), journal_path=state,
-                           state=ServiceState(InCluster(), config))
+                           state=ServiceState(InCluster(), config, client.measure))
     while True:
         try:
             consumer.poll()

@@ -4,6 +4,7 @@ import os
 import time
 from pathlib import Path
 from urllib.error import HTTPError
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from .contract import Producer, canonical, valid_id
@@ -53,6 +54,16 @@ class Client:
                           headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"})
         with urlopen(request, timeout=5) as response:
             return json.load(response)
+
+    def measure(self, query):
+        """The number of a sum() query that the gateway permits, 0.0 when no series matches it."""
+        request = Request(self.url + "/prometheus/api/v1/query?" + urlencode({"query": query}), headers={"Authorization": "Bearer " + self.token})
+        with urlopen(request, timeout=5) as response:
+            answer = json.load(response)
+        if answer.get("status") != "success":
+            raise ValueError("MEASUREMENT_FAILED")
+        rows = answer["data"]["result"]
+        return float(rows[0]["value"][1]) if rows else 0.0
 
     def records(self):
         cursor = 0

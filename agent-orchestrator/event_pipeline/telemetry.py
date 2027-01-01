@@ -71,6 +71,12 @@ def check_query(query, depth=0, budget=None):
         raise ValueError("UNSUPPORTED_LOG_QUERY")
 
 
+def request_queries(namespace, service):
+    """Requests per second that reach the service through the ingress, and those of them answered with a server error."""
+    name = f'service=~"{namespace}-{service}-[^-]+@kubernetes"'
+    return tuple(f"sum(rate(traefik_service_requests_total{{{name}{code}}}[1m]))" for code in ("", ', code=~"5.."'))
+
+
 class Telemetry:
     def __init__(self, prometheus, elasticsearch, queries):
         self.prometheus = prometheus.rstrip("/")
