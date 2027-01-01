@@ -248,6 +248,7 @@ class Enforcer:
     def decisions(self):
         mine = [e for e in (r["envelope"] for r in self.client.records()) if e.get("trial_id") == self.client.trial]
         detections = {e["event_id"]: e for e in mine if e["event_type"] == "DETECTED"}
+        decided = {e["decision_id"]: e for e in mine if e["event_type"] == "DECISION"}
         acted = {e["action_id"] for e in mine if e["event_type"] in {"HEAL_STARTED", "API_ACCEPTED", "ACTION_COMPLETED"}}
         for decision in mine:
             proposal = decision["payload"].get("proposal") if decision["event_type"] == "DECISION" else None
@@ -259,7 +260,7 @@ class Enforcer:
             try:
                 if action in acted and self.journal.event(action, "HEAL_STARTED")[0] is None:
                     raise Refused("STATE_LOST", 409)
-                self.act(decision, detections, action)
+                self.act(decision, detections, action, decided.get(decision["payload"]["fallback_of"]))
             except Refused as error:
                 log("REFUSED", {"decision_id": decision["decision_id"], "reason": error.reason})
                 if self.journal.event(action, "HEAL_STARTED")[1] == "RECORDED":
@@ -298,7 +299,8 @@ class Enforcer:
                 return
         self.complete(action, "TIMEOUT", {"name": name, "checked": action in self.seen, "satisfied": False, "observed": self.seen.get(action)})
 
-    def act(self, decision, detections, action):
+    def act(self, decision, detections, action, prior=None):
+        """Carry out one recorded decision. prior is the model's failed decision when the rules decided as its fallback."""
         full = self.client.context()
         context = {k: full[k] for k in ("run_id", "trial_id", "group")}
         inputs = decision["payload"]["inputs"]
@@ -326,7 +328,9 @@ class Enforcer:
             answered = {"ts_event": stamp(intent["at"])} if intent and intent["state"] == "DONE" else {}  # else the time of recognition
             self.journal.store(action, "API_ACCEPTED", self.client.producer.event(full, "API_ACCEPTED", dict(result, api=self.actuator.API, response_ref=self.actuator.ref), "o.action", **ids, **answered), "ACCEPTED")
             self.publish(action, "API_ACCEPTED")
-        ModeGate.dispatch(context, decision, "decision_rules", "AUTO", executor=execute)
+        # The gateway ties source_component to the writer's own key, and ModeGate admits each source in its group only.
+        source = decision["source_component"] if decision["source_component"] == "decision_llm" else "decision_rules"
+        ModeGate.dispatch(context, decision, source, "AUTO", executor=execute, fallback_decision=prior)
 
 
 def run(description, read_config, build):

@@ -22,6 +22,9 @@ COPY hephaestus/sqli_action_state.py /hephaestus/sqli_action_state.py
 # Each runs only as its own process, from /: python3 -m hephaestus.workload --config <file>, or hephaestus.http_containment.
 # The service never starts them. Each needs ZD_ENFORCER_STATE_FILE on its own persistent volume, one replica, strategy Recreate.
 COPY hephaestus/enforcer.py hephaestus/http_containment.py hephaestus/workload.py /hephaestus/
+# Decisions by a model, also its own process: python3 -m hephaestus.llm_decider --config <file>. Needs ZD_LLM_STATE_FILE on its
+# own volume, one replica, the decision_llm key and OPENAI_API_KEY. The service holds neither.
+COPY hephaestus/llm_decider.py /hephaestus/
 # Explicit functional entrypoint; no automatic activation by the service.
 COPY hephaestus/recovery.py /hephaestus/recovery.py
 COPY nemesis/command_guard.py /nemesis/command_guard.py

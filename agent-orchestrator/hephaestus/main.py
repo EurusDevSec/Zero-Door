@@ -126,7 +126,8 @@ def _kafka_consumer_thread(stop=None):
             consumer_state.update(status="FAILED", last_error=type(error).__name__)
             logger.error("Decision state unavailable: %s", type(error).__name__)
             return
-        rules = GuardedRules(r1_client, adapter)
+        # Opt-in: in B2 the rules decide an alert only after llm_decider recorded that the model gave no usable answer.
+        rules = GuardedRules(r1_client, adapter, fallback=os.getenv("ZD_RULES_FALLBACK") == "1")
         audited = None
         stop = stop or threading.Event()
         try:

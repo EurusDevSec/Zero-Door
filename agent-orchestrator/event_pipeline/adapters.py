@@ -39,6 +39,7 @@ class Detector:
         return event
 
 
+MODEL_FAILURES = {"TIMEOUT", "REFUSAL", "SCHEMA_INVALID"}  # what ModeGate takes as the reason for a fallback
 PARAMS = {"SCALE_UP": {"replicas"}, "SCALE_DOWN": {"replicas"}, "ROLLBACK": {"revision"}, "BLOCK_IP": {"ttl_s"}}
 
 
@@ -72,6 +73,26 @@ class ActionParams:
         return params
 
 
+def send_reserved(client, journal, key, row):
+    """One attempt to record a reserved decision. Returns the error that stopped it, or None."""
+    pending = journal.attempt(key)
+    if pending is None:
+        return None
+    try:
+        receipt = client.publish(pending)
+        if (not isinstance(receipt, dict) or receipt.get("status") not in {"RECORDED", "DUPLICATE", "SEALED_DUPLICATE"}
+                or receipt.get("event_id") != pending["event_id"]):
+            raise TimeoutError("DECISION_RECEIPT_UNKNOWN")
+    except Exception as error:
+        if permanent(error):
+            journal.finish(key, "REFUSED", str(error.code))
+        elif row["attempts"] + 1 >= journal.MAX_ATTEMPTS:
+            journal.finish(key, "UNKNOWN", type(error).__name__)
+        return error
+    journal.finish(key, "RECORDED")
+    return None
+
+
 class RulesConsumer:
     def __init__(self, client, decide, *, journal_path=None, clock=None, resolve_o=None, resolver_sha256=None, params=None):
         if ((resolve_o is None) != (resolver_sha256 is None)
@@ -88,7 +109,8 @@ class RulesConsumer:
     def close(self):
         self.journal.close()
 
-    def poll(self):
+    def poll(self, group="B1"):
+        """Decide the alerts of a B1 trial, or in B2 only those for which the model gave no usable answer."""
         records = list(self.client.records())
         events, errors = [], []
         for record in records:
@@ -99,7 +121,7 @@ class RulesConsumer:
             events.append(event)
         # Durable dedup survives consumer restarts. This adapter emits decisions only.
         completed = [event for event in events if event.get("event_type") == "DECISION"
-                and event.get("trial_id") == self.client.trial and event.get("group") == "B1"
+                and event.get("trial_id") == self.client.trial and event.get("group") == group
                 and not validate(event, "O", "decision_rules") and event["payload"]["stage"] == "PROPOSAL"]
         done = {item["event_id"] for event in completed for item in event["payload"]["inputs"]}
         for event in completed:
@@ -107,6 +129,11 @@ class RulesConsumer:
                 row = self.journal.get(item["event_id"])
                 if row and canonical(event).decode() == row["envelope"]:
                     self.journal.finish(item["event_id"], "RECORDED")
+        failed = {} if group == "B1" else {item["event_id"]: event["decision_id"] for event in events
+                  if event.get("event_type") == "DECISION" and event.get("trial_id") == self.client.trial
+                  and event["group"] == group and not validate(event, "O", "decision_llm")
+                  and event["payload"]["stage"] == "PROPOSAL" and event["payload"]["response_kind"] in MODEL_FAILURES
+                  for item in event["payload"]["inputs"]}
         sent = False  # One bounded HTTP publish per tick; no batch can monopolize the owner.
         for event in events:
             if event["event_type"] != "DETECTED" or event["trial_id"] != self.client.trial \
@@ -115,8 +142,8 @@ class RulesConsumer:
             if validate(event, "O", "detector"):
                 errors.append(ValueError("invalid detector envelope"))
                 continue
-            if event["group"] != "B1":
-                continue  # B2/B3 need a genuine LLM result/fallback; B0/BM never auto-decide.
+            if event["group"] != group or group != "B1" and event["event_id"] not in failed:
+                continue  # B2 needs the recorded failure of its model first; B0/BM never auto-decide.
             def build():
                 received_at = now()
                 p = event["payload"]
@@ -127,7 +154,7 @@ class RulesConsumer:
                     "inputs": [{"event_id": event["event_id"], "received_at": received_at}],
                     "response_kind": "ACTION" if action else "NO_ACTION",
                     "proposal": {"action_type": action, "params": self.params(action, event["target"])} if action else None,
-                    "fallback": False, "fallback_of": None, "prompt_version": None, "prompt_sha256": None,
+                    "fallback": event["event_id"] in failed, "fallback_of": failed.get(event["event_id"]), "prompt_version": None, "prompt_sha256": None,
                     "evidence_package_version": "o-envelope/1.0.0",
                 }, "o.decision", target=event["target"], decision_id=new_id("dec"), causation_id=event["event_id"])
                 if ctx["method_version"] == METHOD and action == "BLOCK_IP":
@@ -143,23 +170,14 @@ class RulesConsumer:
                 continue
             if sent:
                 continue
-            pending = self.journal.attempt(event["event_id"])
-            if pending is None:
+            if row["status"] != "PENDING":
                 continue
-            sent = True
-            try:
-                receipt = self.client.publish(pending)
-                if (not isinstance(receipt, dict) or receipt.get("status") not in {"RECORDED", "DUPLICATE", "SEALED_DUPLICATE"}
-                        or receipt.get("event_id") != pending["event_id"]):
-                    raise TimeoutError("DECISION_RECEIPT_UNKNOWN")
-            except Exception as error:
-                if permanent(error):
-                    self.journal.finish(event["event_id"], "REFUSED", str(error.code))
-                elif row["attempts"] + 1 >= self.journal.MAX_ATTEMPTS:
-                    self.journal.finish(event["event_id"], "UNKNOWN", type(error).__name__)
+            error = send_reserved(self.client, self.journal, event["event_id"], row)
+            status = self.journal.get(event["event_id"])["status"]
+            sent = error is not None or status == "RECORDED"  # an expired decision sends nothing
+            if error:
                 errors.append(error)
-            else:
-                self.journal.finish(event["event_id"], "RECORDED")
+            elif status == "RECORDED":
                 done.add(event["event_id"])
         if errors:
             raise errors[0]

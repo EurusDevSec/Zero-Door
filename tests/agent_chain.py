@@ -49,7 +49,7 @@ class AgentChain(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.archive = Archive(Path(self.temp.name) / "O", "O")
         self.addCleanup(self.archive.close)
-        self.keys = {role: (role + "-test-token").ljust(48, "x") for role in ("harness", "detector", "decision_rules", "executor", "reader")}
+        self.keys = {role: (role + "-test-token").ljust(48, "x") for role in ("harness", "detector", "decision_rules", "decision_llm", "executor", "reader")}
         self.gateway = Gateway(self.archive, self.keys)
         self.http = server(self.gateway, ("127.0.0.1", 0))
         threading.Thread(target=self.http.serve_forever, args=(0.02,), daemon=True).start()
