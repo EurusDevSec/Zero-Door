@@ -5,18 +5,15 @@ command was sent or which address is a customer. Only requests that the ingress 
 a busy customer above the configured rate is reported like any other source. Requests already answered 403 by the ingress are not counted,
 so a contained source goes quiet and is reported again if it still floods after the block has expired.
 """
-from collections import Counter, defaultdict, deque
+from collections import Counter, defaultdict
 import ipaddress
 import json
-import logging
 import re
-import threading
 import time
 
-from event_pipeline.client import permanent
 from event_pipeline.contract import new_id
+from gaia.ingress_log import IngressLogObserver
 
-logger = logging.getLogger("gaia-http-flood")
 RULE_VERSION = "gaia-http-flood/1"
 MAX_SOURCES = 1024  # per second; a wider spread of addresses is dropped and counted, never stored without bound
 LIMITS = {"window_sec": (2, 60), "min_rate": (1, 1000), "min_active_sec": (1, 60), "repeat_sec": (10, 600)}
@@ -77,36 +74,10 @@ def parse(line):
         return None
 
 
-class HttpFloodObserver:
+class HttpFloodObserver(IngressLogObserver):
     def __init__(self, client, api, config, clock=time.time):
-        self.client, self.api, self.config, self.clock = client, api, config, clock
-        self.window, self.lock, self.stop = FloodWindow(config), threading.Lock(), threading.Event()
-        self.waiting, self.threads = deque(), []
-        self.state = {"log": "CONNECTING", "reported": 0, "last_error": None}
-
-    def start(self):
-        for target in (self.read_loop, self.publish_loop):
-            thread = threading.Thread(target=target, daemon=True)
-            self.threads.append(thread)
-            thread.start()
-
-    def close(self):
-        self.stop.set()
-        self.threads and self.threads[1].join(12)  # the reader may sit in a blocking read; it is a daemon
-
-    def read_loop(self):
-        while not self.stop.is_set():
-            try:
-                for line in self.api.follow_log(self.config["namespace"], self.config["pod"], lambda: self.state.update(log="OPEN")):
-                    self.observe(line)
-                    if self.stop.is_set():
-                        return
-            except Exception as error:
-                if not isinstance(error, TimeoutError):  # a quiet log is not an error
-                    self.state.update(last_error=type(error).__name__)
-                    logger.error("Ingress log unavailable: %s", error)
-            self.state.update(log="CONNECTING")
-            self.stop.wait(0.5)
+        super().__init__(client, api, config, clock)
+        self.window = FloodWindow(config)
 
     def observe(self, line):
         row = parse(line)
@@ -114,32 +85,14 @@ class HttpFloodObserver:
             with self.lock:
                 self.window.add(row[0], int(self.clock()))
 
-    def publish_loop(self):
-        while not self.stop.wait(0.5):
-            try:
-                self.tick()
-            except Exception as error:
-                self.state.update(last_error=type(error).__name__)
-                logger.error("HTTP flood detection not recorded: %s", type(error).__name__)
-
-    def tick(self):
+    def found(self):
         with self.lock:
-            found = self.window.due(int(self.clock()))
-        if found:
-            context, c = self.client.context(), self.config
-            for source, rate in found:
-                self.waiting.append(self.client.producer.event(context, "DETECTED", {
-                    "rule_id": "SUSPICIOUS_LOG", "rule_version": RULE_VERSION, "signature": "HTTP_FLOOD/" + source,
-                    "metric": "ingress_requests_per_second", "value": round(rate, 2), "threshold": c["min_rate"], "severity": "CRITICAL",
-                    "description": f"{source} averaged {rate:.0f} requests/s to {c['target']['service']} at the ingress over {c['window_sec']} s"},
-                    "o.alert", target=dict(c["target"], flow=None, source_ip=source), alert_id=new_id("alt")))
-        while self.waiting:
-            try:
-                self.client.publish(self.waiting[0])  # an unknown outcome keeps the same envelope for the next tick
-            except Exception as error:
-                if permanent(error):
-                    self.waiting.popleft()
-                raise
-            event = self.waiting.popleft()
-            self.state["reported"] += 1
-            logger.warning("HTTP flood reported: %s", event["payload"]["description"])
+            due = self.window.due(int(self.clock()))
+        if not due:
+            return []
+        context, c = self.client.context(), self.config
+        return [self.client.producer.event(context, "DETECTED", {
+            "rule_id": "SUSPICIOUS_LOG", "rule_version": RULE_VERSION, "signature": "HTTP_FLOOD/" + source,
+            "metric": "ingress_requests_per_second", "value": round(rate, 2), "threshold": c["min_rate"], "severity": "CRITICAL",
+            "description": f"{source} averaged {rate:.0f} requests/s to {c['target']['service']} at the ingress over {c['window_sec']} s"},
+            "o.alert", target=dict(c["target"], flow=None, source_ip=source), alert_id=new_id("alt")) for source, rate in due]

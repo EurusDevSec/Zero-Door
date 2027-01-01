@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZERO DOOR · Gaia · Tấn công và phòng thủ</title>
+<style>
+:root{--bg:#f3f6fa;--ink:#152338;--muted:#56687f;--edge:#d9e1ec;--navy:#0d2038;--attack:#b52936;--defence:#155bc5;--good:#087651;font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0;background:var(--bg)}
+header{background:var(--navy);color:#fff;padding:12px 24px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}header b{letter-spacing:1.2px;font-size:17px}header span{color:#c6d3e4;font-size:13px}#link{margin-left:auto}
+main{max-width:1180px;margin:0 auto;padding:18px 24px}
+#tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}#tiles div{background:#fff;border:1px solid var(--edge);border-radius:10px;padding:10px 16px}#tiles small{display:block;color:var(--muted);font-size:12.5px}#tiles strong{font-size:21px;font-weight:650}
+.attack{color:var(--attack)}.defence{color:var(--defence)}.good{color:var(--good)}
+.row,.head{display:grid;grid-template-columns:1fr 112px 1fr;align-items:center}
+.head{position:sticky;top:0;background:var(--bg);padding:8px 0;font-weight:650;z-index:1}.head :first-child{text-align:right}.head :nth-child(2),.time{text-align:center;color:var(--muted);font-size:12.5px;font-weight:400}
+.card{background:#fff;border:1px solid var(--edge);border-radius:8px;padding:6px 12px;margin:3px 0;overflow-wrap:anywhere}.left{border-right:4px solid var(--attack);text-align:right}.right{border-left:4px solid var(--defence);grid-column:3}
+#empty{text-align:center;color:var(--muted);padding:40px 0}#full{color:var(--attack)}
+@media(max-width:700px){#tiles{grid-template-columns:1fr 1fr}.row,.head{grid-template-columns:1fr 74px 1fr}main{padding:12px}}
+</style></head><body>
+<header><b>ZERO DOOR</b><span>Gaia · tấn công và phòng thủ theo thời gian thực</span><span id="link" role="status">đang nối</span></header>
+<main>
+<div id="tiles"><div><small>Lệnh tấn công của Nemesis</small><strong id="commands" class="attack">0</strong></div><div><small>Gaia phát hiện</small><strong id="detected" class="defence">0</strong></div><div><small>Hephaestus thi hành</small><strong id="actions" class="defence">0</strong></div><div><small>Yêu cầu bị chặn ở cổng vào</small><strong id="blocked" class="good">0</strong></div></div>
+<p id="full" hidden>Trang đã đủ số dòng tối đa, các sự kiện sau không được hiện.</p>
+<div class="head"><span class="attack">Tấn công</span><span>giờ</span><span class="defence">Phòng thủ</span></div>
+<div id="rows"><p id="empty">Chưa có sự kiện nào.</p></div>
+</main>
+<script>
+const $ = id => document.getElementById(id), box = $("rows"), counts = {COMMAND: 0, DETECTED: 0, API_ACCEPTED: 0, INGRESS_403: 0};
+const names = {attack: "nguồn tấn công", defence: "nguồn phòng thủ"}, tile = {COMMAND: "commands", DETECTED: "detected", API_ACCEPTED: "actions", INGRESS_403: "blocked"};
+let next = 0;
+const clock = at => new Date(at * 1000).toLocaleTimeString("vi-VN", {hour12: false}) + "." + String(Math.floor(at * 1000 % 1000)).padStart(3, "0");
+function add(d) {
+  $("empty")?.remove();
+  const row = document.createElement("div"), card = document.createElement("div"), time = document.createElement("div"), left = d.side === "ATTACK";
+  row.className = "row"; row.dataset.at = d.at; row.dataset.no = d.no; card.className = "card " + (left ? "left" : "right"); card.textContent = d.actor + " · " + d.text; time.className = "time"; time.textContent = clock(d.at);
+  if (left) row.append(card, time); else row.append(document.createElement("span"), time, card);
+  // newest first, by the time of the event: a row that arrives late still goes where it belongs
+  let below = box.firstElementChild; while (below && +below.dataset.at > d.at) below = below.nextElementSibling;
+  box.insertBefore(row, below);
+  if (d.kind in counts) $(tile[d.kind]).textContent = ++counts[d.kind];
+}
+async function poll() {
+  let wait = 250;
+  try {
+    const answer = await fetch("dashboard/rows?after=" + next, {cache: "no-store"}); if (!answer.ok) throw 0;
+    const got = await answer.json(); got.rows.forEach(add); next += got.rows.length; $("full").hidden = !got.full;
+    if (got.rows.length === 500) wait = 0;
+    const down = Object.keys(names).filter(k => got.sources[k] !== "OPEN").map(k => names[k]); $("link").textContent = down.length ? "chưa có " + down.join(", ") : "đang theo dõi cả hai phía";
+  } catch { $("link").textContent = "mất kết nối, đang thử lại"; }
+  setTimeout(poll, wait);
+}
+poll();
+</script></body></html>
