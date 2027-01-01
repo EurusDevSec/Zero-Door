@@ -43,27 +43,30 @@ PARAMS = {"SCALE_UP": {"replicas"}, "SCALE_DOWN": {"replicas"}, "ROLLBACK": {"re
 
 
 class ActionParams:
-    """Pinned operating parameters that complete a rules proposal for one service when it is recorded.
+    """Pinned operating parameters that complete a rules proposal when it is recorded: one service, or a list of them.
 
     They are lab configuration (replica limits, block time, the release verified as good), never ground truth of a
     trial. BLOCK_IP also names the address that the detector recorded. Other services keep the bare proposal, which
     an enforcer refuses.
     """
     def __init__(self, raw):
-        c = json.loads(raw)
-        if (type(c) is not dict or set(c) != {"service", "actions"} or type(c["service"]) is not str or type(c["actions"]) is not dict or not c["actions"]
-                or any(kind not in PARAMS or type(values) is not dict or set(values) != PARAMS[kind] for kind, values in c["actions"].items())):
-            raise ValueError("RULES_PARAMS_CONFIG")
-        for kind, values in c["actions"].items():
-            value = next(iter(values.values()))
-            if not (type(value) is str and value if kind == "ROLLBACK" else type(value) is int and value > 0):
+        given = json.loads(raw)
+        self.services = {}
+        for c in given if type(given) is list and given else [given]:
+            if (type(c) is not dict or set(c) != {"service", "actions"} or type(c["service"]) is not str or type(c["actions"]) is not dict or not c["actions"]
+                    or c["service"] in self.services
+                    or any(kind not in PARAMS or type(values) is not dict or set(values) != PARAMS[kind] for kind, values in c["actions"].items())):
                 raise ValueError("RULES_PARAMS_CONFIG")
-        self.service, self.actions = c["service"], c["actions"]
+            for kind, values in c["actions"].items():
+                value = next(iter(values.values()))
+                if not (type(value) is str and value if kind == "ROLLBACK" else type(value) is int and value > 0):
+                    raise ValueError("RULES_PARAMS_CONFIG")
+            self.services[c["service"]] = c["actions"]
 
     def __call__(self, action, target):
-        params = {"service": target["service"]}
-        if target["service"] == self.service and action in self.actions:
-            params.update(self.actions[action])
+        params, actions = {"service": target["service"]}, self.services.get(target["service"], {})
+        if action in actions:
+            params.update(actions[action])
             if action == "BLOCK_IP":
                 params["sources"] = [target["source_ip"]] if type(target.get("source_ip")) is str else []
         return params

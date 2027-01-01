@@ -11,7 +11,8 @@ from pathlib import Path
 from datetime import datetime, timezone
 from typing import Dict, Tuple
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
 import httpx
 from elasticsearch import Elasticsearch
 from kafka import KafkaProducer
@@ -50,7 +51,7 @@ kafka_producer_lock = threading.Lock()
 es_client = None
 r1_client = Client.from_env("detector")
 r1_detector = Detector(r1_client) if r1_client else None
-diagnosis_engine = diagnosis_journal = monitoring_task = flood_observer = None
+diagnosis_engine = diagnosis_journal = monitoring_task = flood_observer = sqli_observer = dashboard = None
 low_cpu = None
 cpu_rule = CpuRule()
 diagnosis_tasks = set()
@@ -481,7 +482,7 @@ async def monitoring_loop():
 
 @app.on_event("startup")
 async def startup_event():
-    global diagnosis_engine, diagnosis_journal, monitoring_task, flood_observer, low_cpu, cpu_rule
+    global diagnosis_engine, diagnosis_journal, monitoring_task, flood_observer, sqli_observer, dashboard, low_cpu, cpu_rule
     config_path = os.getenv("ZD_GAIA_DIAGNOSIS_CONFIG")
     if config_path:
         from gaia.diagnosis_cli import open_diagnoser, read_json
@@ -498,6 +499,21 @@ async def startup_event():
             raise ValueError("HTTP_FLOOD_REQUIRES_O_CLIENT")
         flood_observer = HttpFloodObserver(r1_client, InCluster(), read_config(Path(flood_path).read_text()))
         flood_observer.start()
+    dashboard_path = os.getenv("ZD_GAIA_DASHBOARD_CONFIG")
+    if dashboard_path:  # opt-in: shows the attack side too, so never next to a model that is being measured
+        from gaia.dashboard import Dashboard, read_config as read_dashboard
+        if r1_client is None or config_path:
+            raise ValueError("DASHBOARD_REQUIRES_O_CLIENT_WITHOUT_DIAGNOSIS")
+        dashboard = Dashboard(r1_client, read_dashboard(Path(dashboard_path).read_text()))
+        dashboard.start()
+    sqli_path = os.getenv("ZD_SQLI_LOG_CONFIG")
+    if sqli_path:  # opt-in: reads the ingress log with this pod's own Role
+        from event_pipeline.incluster import InCluster
+        from gaia.sqli_log import SqliLogObserver, read_config as read_sqli
+        if r1_client is None:
+            raise ValueError("SQLI_LOG_REQUIRES_O_CLIENT")
+        sqli_observer = SqliLogObserver(r1_client, InCluster(), read_sqli(Path(sqli_path).read_text()), blocked=dashboard.blocked if dashboard else None)
+        sqli_observer.start()
     if os.getenv("ZD_CPU_RULE_CONFIG"):
         cpu_rule = CpuRule(Path(os.environ["ZD_CPU_RULE_CONFIG"]).read_text())
     if os.getenv("ZD_LOW_CPU_CONFIG"):
@@ -508,8 +524,9 @@ async def startup_event():
 
 @app.on_event("shutdown")
 async def shutdown_event():
-    if flood_observer is not None:
-        await asyncio.to_thread(flood_observer.close)
+    for observer in (flood_observer, sqli_observer, dashboard):
+        if observer is not None:
+            await asyncio.to_thread(observer.close)
     # Stop admission before draining/cancelling the owned model tasks and journal.
     if monitoring_task is not None:
         monitoring_task.cancel()
@@ -535,10 +552,29 @@ def healthz():
     if r1_client:
         return {"status": "UP", "transport": "r1-o-gateway", "kafka_connected": None,
                 "elasticsearch_connected": es_client is not None,
-                **({"http_flood": dict(flood_observer.state)} if flood_observer else {})}
+                **({"http_flood": dict(flood_observer.state)} if flood_observer else {}),
+                **({"sqli_log": dict(sqli_observer.state)} if sqli_observer else {}),
+                **({"dashboard": dict(dashboard.state)} if dashboard else {})}
     return {
         "status": "UP",
         "kafka_connected": kafka_ready(),
         "elasticsearch_connected": es_client is not None,  # the polling loop connects and reconnects
         "prometheus_endpoint": PROMETHEUS_URL
     }
+
+
+# The page is one file without outside resources; rows are written as text, never as HTML.
+PAGE_POLICY = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
+@app.get("/dashboard", response_class=HTMLResponse)
+def dashboard_page():
+    if dashboard is None:
+        raise HTTPException(404, "DASHBOARD_DISABLED")
+    page = Path(sys.modules[type(dashboard).__module__].__file__).with_name("dashboard.html")
+    return HTMLResponse(page.read_text(encoding="utf-8"), headers={"Content-Security-Policy": PAGE_POLICY, "Cache-Control": "no-store"})
+
+@app.get("/dashboard/rows")
+def dashboard_rows(after: int = 0):
+    if dashboard is None:
+        raise HTTPException(404, "DASHBOARD_DISABLED")
+    return {**dashboard.feed.after(max(after, 0)), "sources": dict(dashboard.state), "now": time.time()}
