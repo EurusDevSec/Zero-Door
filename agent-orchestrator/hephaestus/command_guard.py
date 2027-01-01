@@ -1,6 +1,6 @@
 """Mode gate for authenticated O decisions. Production R1 execution remains disabled."""
 from nemesis.command_guard import Refused, context_valid
-from event_pipeline.contract import validate
+from event_pipeline.contract import FORMAL_METHOD, validate
 
 
 class ModeGate:
@@ -49,9 +49,9 @@ class ModeGate:
 
 
 class GuardedRules:
-    """Run the locked rules adapter only for the trusted B1 trial context."""
-    def __init__(self, client, rules):
-        self.client, self.rules = client, rules
+    """Run the locked rules adapter for the trusted B1 trial context and, when asked to, as the fallback in B2."""
+    def __init__(self, client, rules, fallback=False):
+        self.client, self.rules, self.fallback = client, rules, fallback
         self.skipped = None  # the group whose trusted context disabled auto-decision, for the ops audit
 
     def poll(self):
@@ -63,6 +63,9 @@ class GuardedRules:
         if context["group"] == "B1":
             self.skipped = None
             return self.rules.poll()
+        if context["group"] == "B2" and self.fallback and ctx.get("method_version") != FORMAL_METHOD:
+            self.skipped = None
+            return self.rules.poll("B2")
         # B0/BM do not auto-decide; B2/B3 require a real LLM/fallback producer.
         self.skipped = context["group"]
         return None
