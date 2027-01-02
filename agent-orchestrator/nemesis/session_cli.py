@@ -51,7 +51,8 @@ class KafkaExecutor:
     authentication protocol. Matching IDs/shape are necessary, not proof of MAC.
     """
     def __init__(self, guard, key, ledger, servers, *, producer=KafkaProducer,
-                 consumer=KafkaConsumer, clock=time.monotonic):
+                 consumer=KafkaConsumer, clock=time.monotonic, blocked=False):
+        self.blocked = blocked  # scenarios keep going after HTTP 403; single sessions do not
         self.guard, self.key, self.ledger = guard, key, ledger
         self.servers = servers
         # Functional sessions use their own topic pair, never formal run topics.
@@ -141,7 +142,7 @@ class KafkaExecutor:
                             continue
                         if type(value) is dict and value.get("commandId") == command["commandId"]:
                             from nemesis.session import result_valid
-                            result_valid(value, command, self.guard.policy["sqli"]["maxSends"])
+                            result_valid(value, command, self.guard.policy["sqli"]["maxSends"], blocked=self.blocked)
                             self.ledger.complete(command["commandId"], value)
                             return value
             raise Refused("EXECUTOR_OUTCOME_UNKNOWN", 503)
