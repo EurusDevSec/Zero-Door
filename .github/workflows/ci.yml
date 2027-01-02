@@ -284,6 +284,7 @@ jobs:
         run: |
           python -B tests/test_nemesis_session.py
           python -B tests/test_nemesis_session_io.py
+          python -B tests/test_nemesis_scenario.py
 
   r2-fixture:
     name: R2 fixture offline (${{ matrix.agent }})

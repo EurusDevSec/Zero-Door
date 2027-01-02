@@ -19,6 +19,8 @@ COPY nemesis/command_guard.py /nemesis/command_guard.py
 COPY nemesis/measurement_view.py /nemesis/measurement_view.py
 COPY nemesis/session.py /nemesis/session.py
 COPY nemesis/session_cli.py /nemesis/session_cli.py
+COPY nemesis/scenario.py /nemesis/scenario.py
+COPY nemesis/scenario_cli.py /nemesis/scenario_cli.py
 COPY event_pipeline /event_pipeline
 COPY nemesis/static ./static
 

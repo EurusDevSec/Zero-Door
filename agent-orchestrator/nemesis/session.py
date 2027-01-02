@@ -103,8 +103,11 @@ class SessionLimits:
             raise ValueError("SESSION_TEMPLATES")
 
 
-def result_valid(raw, command, max_sends):
-    """Join the worker receipt, without interpreting disclosure as effect/recovery."""
+def result_valid(raw, command, max_sends, *, blocked=False):
+    """Join the worker receipt, without interpreting disclosure as effect/recovery.
+
+    blocked=True also accepts HTTP 403, for which the worker reports -1 rows.
+    """
     if (type(raw) is not dict or raw.get("commandId") != command["commandId"]
             or raw.get("source") != "chaos-worker" or raw.get("attackType") != "SQLI"
             or raw.get("status") not in ("SUCCESS", "FAILED", "REJECTED", "TIMEOUT")
@@ -120,9 +123,12 @@ def result_valid(raw, command, max_sends):
     for seq, item in enumerate(sql["sends"], 1):
         if (type(item) is not dict or type(item.get("seq")) is not int or item["seq"] != seq
                 or item.get("requestId") != command["commandId"] + "/" + str(seq)
-                or type(item.get("status")) is not int or item["status"] != 200
-                or type(item.get("rows")) is not int or type(item.get("restrictedRows")) is not int
-                or not 0 <= item["restrictedRows"] <= item["rows"]):
+                or type(item.get("status")) is not int
+                or type(item.get("rows")) is not int or type(item.get("restrictedRows")) is not int):
+            raise ValueError("EXECUTOR_RESULT_INVALID")
+        if blocked and item["status"] == 403 and item["rows"] == item["restrictedRows"] == -1:
+            continue
+        if item["status"] != 200 or not 0 <= item["restrictedRows"] <= item["rows"]:
             raise ValueError("EXECUTOR_RESULT_INVALID")
     return deepcopy(raw)
 
